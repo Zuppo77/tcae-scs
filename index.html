@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Online para TCAE SCS</title>
+  <meta name="description" content="Consigue tu plaza de TCAE en el Servicio Canario de Salud. Más de 1.500 preguntas tipo test, 24 tests por temas y 20 simulacros de examen del temario oficial del SCS.">
+
+  <!-- Favicon original -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5E8C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='22'%3ESCS%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Test Online para TCAE SCS">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.tcaetestonlinescs.com/">
+  <meta property="og:description" content="Prepara las oposiciones de TCAE en el Servicio Canario de Salud con más de 1.500 preguntas tipo test y 20 simulacros de examen.">
+  <meta property="og:image" content="https://www.tcaetestonlinescs.com/img/Portada.jpg">
+
+  <!-- Google Analytics original (G-VD5NGJ9M2Y) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VD5NGJ9M2Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VD5NGJ9M2Y');
+  </script>
+
+  <!-- Tipografía Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            scs: {
+              dark: '#0F5E8C',
+              main: '#1E6C93',
+              light: '#EBF5FA',
+            },
+            accent: '#0D9488',
+            free: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-scs-main selection:text-white">
+
+  <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo y marca -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <img
+            src="img/logo.jpg"
+            alt="Logo Test Online TCAE SCS"
+            class="h-10 w-10 rounded-lg object-contain bg-white border border-slate-100 p-0.5 shadow-sm group-hover:scale-105 transition-transform"
+            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%230F5E8C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='26'%3ESCS%3C/text%3E%3C/svg%3E'"
+          >
+          <span class="font-display font-bold text-base sm:text-lg text-slate-900 tracking-tight">
+            Test Online <span class="text-scs-dark">TCAE SCS</span>
+          </span>
+        </a>
+
+        <!-- Enlaces de navegación (Escritorio) -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#inicio" class="hover:text-scs-dark transition-colors">Inicio</a>
+          <a href="#ventajas" class="hover:text-scs-dark transition-colors">Ventajas</a>
+          <a href="#temas" class="hover:text-scs-dark transition-colors">Tests por temas</a>
+          <a href="#simulacros" class="hover:text-scs-dark transition-colors">Simulacros</a>
+        </nav>
+
+        <!-- Botón CTA derecha + Menú hamburguesa móvil -->
+        <div class="flex items-center gap-3">
+          <a href="#acceso" class="hidden sm:inline-flex items-center gap-2 bg-scs-dark hover:bg-scs-main text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all">
+            <span>Solicitar acceso · 25 €</span>
+          </a>
+
+          <!-- Botón menú móvil -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-600 hover:text-scs-dark hover:bg-slate-100 transition-colors"
+          >
+            <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Inicio</a>
+      <a href="#ventajas" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Ventajas</a>
+      <a href="#temas" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Tests por temas</a>
+      <a href="#simulacros" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Simulacros</a>
+      <div class="pt-2">
+        <a href="#acceso" class="mobile-link block w-full text-center bg-scs-dark hover:bg-scs-main text-white font-semibold px-4 py-3 rounded-xl shadow-sm transition-colors">
+          Solicitar acceso · 25 €
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SECCIÓN HERO (PORTADA) ==================== -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-white via-[#F4F9FC] to-[#F8FAFC] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Columna izquierda: Texto y CTAs -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-scs-light border border-scs-main/20 text-scs-dark text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              Temario Oficial SCS · +1.500 preguntas
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight tracking-tight">
+              Consigue tu plaza de <span class="text-scs-dark">TCAE</span> en el Servicio Canario de Salud
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+              ¿Estás preparando las oposiciones y buscas un material realmente completo y actualizado? Practica con nuestra colección de tests diseñados a partir del <strong class="text-slate-800 font-semibold">temario oficial del SCS</strong>.
+            </p>
+
+            <!-- Botones de prueba gratuita -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfy2Z3UrpyB8CeJMxJ_7aKP8-XF3cGXsGG9X7WWo5FVYhVg0A/viewform?usp=sharing&ouid=116189079231090752712"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-scs-dark hover:bg-scs-main text-white font-semibold px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-center"
+              >
+                <span>Probar Tema 1 gratis</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScJpvrPzlB_rHaxUzphahFFlrmEfOUbgQL4SptSk4IgF8ecpA/viewform?usp=sharing&ouid=116189079231090752712"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-scs-light text-scs-dark border-2 border-scs-dark/30 hover:border-scs-dark font-semibold px-6 py-3.5 rounded-xl transition-all text-center"
+              >
+                <span>Probar Simulacro 1 gratis</span>
+              </a>
+            </div>
+
+            <!-- Nota rápida de confianza -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-500">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-free" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Sin publicidad
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-free" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Pago único 25 €/año
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-free" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Móvil, tablet u ordenador
+              </span>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Imagen principal -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 bg-white">
+              <img
+                src="img/Portada.jpg"
+                alt="Profesionales de TCAE frente al edificio del Servicio Canario de la Salud"
+                class="w-full h-auto object-cover"
+                onerror="this.src='https://placehold.co/1280x720/0F5E8C/FFFFFF?text=Test+Online+TCAE+SCS'"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN VENTAJAS (3x2) ==================== -->
+    <section id="ventajas" class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-accent">Todo lo que necesitas para aprobar</span>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-slate-900">
+            ¿Qué ponemos a tu disposición?
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base">
+            Material estructurado, limpio y pensado para aprovechar cada rato libre de estudio.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Ventaja 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-scs-light text-scs-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tests por unidades</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Repasa cada tema con cuestionarios exhaustivos de 50 preguntas centrados en el temario oficial.
+            </p>
+          </div>
+
+          <!-- Ventaja 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-accent flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Simulacros de examen</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              20 simulacros completos enfocados al proceso selectivo extraordinario de estabilización.
+            </p>
+          </div>
+
+          <!-- Ventaja 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-free flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Plataforma sin publicidad</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Guarda tu progreso, pausa los cuestionarios y continúa más tarde justo donde lo dejaste.
+            </p>
+          </div>
+
+          <!-- Ventaja 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-scs-light text-scs-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Más de 1.500 preguntas tipo test</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Incluidas las publicadas por el Servicio Canario de Salud (BOC nº 255, de 29 de diciembre de 2022).
+            </p>
+          </div>
+
+          <!-- Ventaja 5 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-accent flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Acceso cómodo y flexible</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Solo necesitas una cuenta de Gmail para practicar desde móvil, tablet u ordenador en cualquier momento.
+            </p>
+          </div>
+
+          <!-- Ventaja 6 -->
+          <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-free flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pago único de 25 €</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Acceso durante 1 año completo, sin cuotas mensuales, sin renovaciones automáticas ni suscripciones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN TESTS POR UNIDADES (24 TEMAS) ==================== -->
+    <section id="temas" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado y buscador -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-scs-main">Temario oficial completo</span>
+            <h2 class="mt-1.5 font-display font-bold text-2xl sm:text-3xl text-slate-900">
+              Tests por unidades
+            </h2>
+            <p class="mt-2 text-slate-600 text-sm sm:text-base">
+              24 cuestionarios específicos de 50 preguntas. El <strong class="text-emerald-700 font-semibold">Tema 01 es gratis</strong> para que lo pruebes.
+            </p>
+          </div>
+
+          <!-- Buscador en tiempo real -->
+          <div class="w-full md:w-96">
+            <label for="buscador-temas" class="sr-only">Buscar por número de tema o palabra clave</label>
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                </svg>
+              </div>
+              <input
+                id="buscador-temas"
+                type="search"
+                placeholder="Buscar tema (ej: higiene, 14, úlceras, RCP...)"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-[#F8FAFC] focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-scs-main/30 focus:border-scs-main transition-all"
+              >
+            </div>
+            <p id="contador-temas" class="mt-2 text-xs font-medium text-slate-500 text-right">
+              Mostrando 24 de 24 temas
+            </p>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de 24 temas (renderizada dinámicamente con JS) -->
+        <div id="grid-temas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tarjetas inyectadas por script -->
+        </div>
+
+        <!-- Estado vacío cuando no hay resultados -->
+        <div id="sin-resultados" class="hidden text-center py-12 px-4 bg-[#F8FAFC] rounded-2xl border border-dashed border-slate-300 mt-4">
+          <p class="text-slate-700 font-semibold">No se ha encontrado ningún tema con esa búsqueda.</p>
+          <p class="text-slate-500 text-sm mt-1">Prueba con otra palabra clave o borra el filtro para ver los 24 temas.</p>
+          <button
+            id="limpiar-busqueda"
+            type="button"
+            class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-scs-dark text-white text-sm font-semibold hover:bg-scs-main transition-colors"
+          >
+            Mostrar todos los temas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN SIMULACROS DE EXAMEN ==================== -->
+    <section id="simulacros" class="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-accent">Práctica real de oposición</span>
+          <h2 class="mt-1.5 font-display font-bold text-2xl sm:text-3xl text-slate-900">
+            Simulacros de examen para los procesos selectivos extraordinarios de estabilización
+          </h2>
+          <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
+            Entrena con 20 exámenes completos para medir tu ritmo, afianzar conceptos y ganar seguridad el día de la prueba.
+          </p>
+        </div>
+
+        <!-- Bloque cabecera: Imagen original + Tarjeta destacada Simulacro 1 GRATIS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-stretch">
+          <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white shadow-sm">
+            <img
+              src="img/simulacros.jpg"
+              alt="Simulacros de examen TCAE SCS"
+              class="w-full h-full min-h-[220px] object-cover"
+              onerror="this.onerror=null; this.src='img/examen.jpg'"
+            >
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border-2 border-free/40 shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-0"></div>
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wide mb-4">
+                <span class="w-2 h-2 rounded-full bg-free"></span>
+                Prueba gratuita abierta
+              </div>
+              <h3 class="font-display font-bold text-2xl text-slate-900">
+                Simulacro 1 · Acceso Gratis
+              </h3>
+              <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Comprueba el nivel de las preguntas y la comodidad del formato antes de suscribirte. Puedes realizar el Simulacro 1 completo sin coste ni compromiso.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScJpvrPzlB_rHaxUzphahFFlrmEfOUbgQL4SptSk4IgF8ecpA/viewform?usp=sharing&ouid=116189079231090752712"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-free hover:bg-emerald-600 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all"
+              >
+                <span>Hacer Simulacro 1 gratis</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+              <span class="text-xs text-slate-500">Se abre en una pestaña nueva con tu cuenta de Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parrilla de los 20 simulacros (4 cols escritorio, 2 cols móvil) -->
+        <div id="grid-simulacros" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Tarjetas inyectadas por script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DE ACCESO Y CONTACTO (CTA FINAL) ==================== -->
+    <section id="acceso" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-scs-dark via-[#135A84] to-[#0B4669] text-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
+          <!-- Decoración geométrica sutil -->
+          <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-accent/20 pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold uppercase tracking-wider mb-4">
+              Sin cuotas ni suscripciones
+            </span>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight">
+              Acceso completo durante 1 año por un pago único de 25 €
+            </h2>
+
+            <p class="mt-4 text-sky-100 text-sm sm:text-base leading-relaxed">
+              ¿Prefieres probar antes de decidirte? Recuerda que tienes el <strong class="text-white">Tema 1 y el Simulacro 1 totalmente gratis</strong>. Cuando quieras desbloquear los 24 temas y los 20 simulacros, escríbenos y activaremos tu acceso con tu cuenta de Gmail.
+            </p>
+
+            <!-- Botones de contacto -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="mailto:tcaetestonline@gmail.com?subject=Acceso%20Test%20Online%20TCAE%20SCS"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-sky-50 text-scs-dark font-bold px-6 py-3.5 rounded-xl shadow-md transition-all"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Enviar correo para solicitar acceso</span>
+              </a>
+
+              <button
+                id="btn-copiar-correo"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition-all"
+              >
+                <svg id="icono-copiar" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span id="texto-copiar">Copiar correo: tcaetestonline@gmail.com</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-white">Test Online para TCAE SCS</span>
+        <span class="hidden sm:inline text-slate-600">·</span>
+        <span class="text-slate-400">Temario oficial Servicio Canario de la Salud</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+        <a href="#temas" class="hover:text-white transition-colors">Temas</a>
+        <a href="#simulacros" class="hover:text-white transition-colors">Simulacros</a>
+        <a href="mailto:tcaetestonline@gmail.com" class="hover:text-white transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // Datos exactos de los 24 temas del temario oficial SCS
+    const temasData = [
+      {
+        num: "01",
+        gratis: true,
+        titulo: "Prevención de Riesgos Laborales (Ley 31/1995)",
+        epigrafe: "Derechos y obligaciones en la Ley 31/1995, de 8 de noviembre de Prevención de Riesgos Laborales.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfy2Z3UrpyB8CeJMxJ_7aKP8-XF3cGXsGG9X7WWo5FVYhVg0A/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/01.jpg"
+      },
+      {
+        num: "02",
+        gratis: false,
+        titulo: "Funciones del Auxiliar y el paciente hospitalizado",
+        epigrafe: "Funciones y competencias del Auxiliar de Enfermería en Atención Primaria y Atención Especializada. Coordinación entre niveles asistenciales. Concepto de cuidados, necesidades básicas y autocuidados. El hospital y los problemas psicosociales y de adaptación del paciente hospitalizado.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdKnC31LIhawiQd42MSj2t4nxYFz0ldMeiFh3b4Tl-Xj_-fwA/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/02.jpg"
+      },
+      {
+        num: "03",
+        gratis: false,
+        titulo: "Necesidades de higiene y baño asistido",
+        epigrafe: "Necesidades de higiene en el recién nacido y adulto: concepto. Higiene general y parcial. De la piel y capilar. Técnica de higiene del paciente encamado: total y parcial. Técnica de baño asistido.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdhiKS6pkFsMV2Ep9YMqEC-NNJYwKClvjANXCcEgQoOItFlcg/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/03.jpg"
+      },
+      {
+        num: "04",
+        gratis: false,
+        titulo: "Atención al paciente encamado y movilización",
+        epigrafe: "Atención del Auxiliar de Enfermería al paciente encamado: posición anatómica y alineación corporal. Procedimientos de preparación de las camas. Cambios posturales. Drenajes: manipulación y cuidado. Técnicas de deambulación. Técnicas de traslado.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfj-53RE7Tv-kkdVe0TFCi4yPFYTU3FeTA3ctYqJCzMlyZG2w/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/04.jpg"
+      },
+      {
+        num: "05",
+        gratis: false,
+        titulo: "Exploración y atención pre y postoperatoria",
+        epigrafe: "Atención del Auxiliar de Enfermería en la preparación del paciente para la exploración: posiciones anatómicas y materiales médico-quirúrgicos de utilización más común. Atención pre y post operatoria.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScpEtATzhjQ0G5BNoVKrPrTTbRKjiuvLosA4IlSoi0ZLHFCow/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/05.jpg"
+      },
+      {
+        num: "06",
+        gratis: false,
+        titulo: "Constantes vitales y balance hídrico",
+        epigrafe: "Constantes vitales: concepto. Procedimiento de toma de constantes vitales. Gráficas y balance hídrico.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScTRb6YNomTAF97VOhdMmpLmNuY2QHXNOnGPHWGchNLE2Wz7g/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/06.jpg"
+      },
+      {
+        num: "07",
+        gratis: false,
+        titulo: "Vigilancia del enfermo",
+        epigrafe: "Vigilancia del enfermo: estado de conciencia, observación de la piel, temperatura, respiración.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfE7rgIi5dzZ3IYGVw2faGwV8loyHiWf2syfpfTujjLtno1rA/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/07.jpg"
+      },
+      {
+        num: "08",
+        gratis: false,
+        titulo: "Necesidades de eliminación, sondajes y enemas",
+        epigrafe: "Atención del Auxiliar de Enfermería en las necesidades de eliminación: generalidades. Recogida de muestras: tipos, manipulación, características y alteraciones. Sondajes, ostomías, enemas: tipos, manipulación y cuidados.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScjDgHkKizmNCll4J5q3721_JoppS3xrQIzO19L3v2CURfk1w/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/08.jpg"
+      },
+      {
+        num: "09",
+        gratis: false,
+        titulo: "Muestras biológicas y residuos sanitarios",
+        epigrafe: "Procedimientos de recogida y transporte de muestras biológicas. Gestión de residuos sanitarios: clasificación, transporte, eliminación y tratamiento.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfDXWIxwGBlrCtyoSbNTQyCaz00GUOC506yMdksxIn3scyTUQ/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/09.jpg"
+      },
+      {
+        num: "10",
+        gratis: false,
+        titulo: "Alimentación, dietas terapéuticas y nutrición",
+        epigrafe: "Los alimentos: clasificación, higiene y manipulación. Alimentación del lactante. Dietas terapéuticas: concepto y tipos. Vías de alimentación enteral y parenteral: concepto y técnicas de apoyo. Administración de alimentos por sonda nasogástrica.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScYEvVkN4hJb98FuvYMD5VjAgAFVfGWz1jJ_hdazNhP0FR2VQ/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/10.jpg"
+      },
+      {
+        num: "11",
+        gratis: false,
+        titulo: "Administración y conservación de medicamentos",
+        epigrafe: "Vías de administración de los medicamentos: oral, rectal y tópica. Precauciones para su administración. Condiciones de almacenamiento y conservación. Caducidades.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSd2CEHTYrCv6ThIqFoQVhJJeX5mMmam--0KhfT23KtXz9Y6Yg/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/11.jpg"
+      },
+      {
+        num: "12",
+        gratis: false,
+        titulo: "Aplicación local de frío y calor",
+        epigrafe: "Aplicación local de frío y calor: indicaciones. Efectos sobre el organismo. Procedimientos y precauciones.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfuTlXcpB1DCMW2F5I3tF4KnyjGe0Y-qd0ImOQJ0ua-PUYVQQ/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/12.jpg"
+      },
+      {
+        num: "13",
+        gratis: false,
+        titulo: "Paciente con oxigenoterapia",
+        epigrafe: "Atención del Auxiliar de Enfermería al paciente con oxigenoterapia: métodos de administración de oxígeno, precauciones y métodos de limpieza del material.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScME57diwFPKD3Lu506rAxPXGVBCyU-n28SvXhp0XFdmVwI3Q/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/13.jpg"
+      },
+      {
+        num: "14",
+        gratis: false,
+        titulo: "Higiene hospitalaria y aislamiento",
+        epigrafe: "Higiene de los centros sanitarios: medidas de prevención de la infección hospitalaria. Normas de seguridad e higiene. Concepto de aislamiento en el hospital: procedimientos de aislamiento y prevención de enfermedades transmisibles.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScyunXK_o9Cion8-ib8i9gC5C0L_5kg8WcG-TtQe0NnGGgpAA/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/14.jpg"
+      },
+      {
+        num: "15",
+        gratis: false,
+        titulo: "Infección, desinfección y antisepsia",
+        epigrafe: "Concepto: infección, desinfección, asepsia y antisepsia. Desinfectantes y antisépticos: mecanismos de acción de los desinfectantes. Métodos de limpieza y desinfección de material e instrumental sanitario. Cadena epidemiológica de la infección nosocomial. Barreras higiénicas. Consecuencias de las infecciones nosocomiales.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdYP5WAvEVLs6wquwjLChRbTbDw6maMhxxI9iPSaayahIhw2A/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/15.jpg"
+      },
+      {
+        num: "16",
+        gratis: false,
+        titulo: "Esterilización y material estéril",
+        epigrafe: "Esterilización: concepto. Métodos de esterilización según tipos de material. Tipos de controles. Manipulación y conservación del material estéril.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScesOViuJNBAHiKsDqeX9E501bDwzl32wCYGD1KD-ydUjgR5A/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/16.jpg"
+      },
+      {
+        num: "17",
+        gratis: false,
+        titulo: "Cuidados de salud de la mujer gestante",
+        epigrafe: "Cuidados de salud de la mujer gestante. Alimentación. Higiene. Ejercicio y reposo.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSeO8L3R0L6l1AezQ5i84R0O5dH0M-Xo7okkd2YZ4J2u2j7DLw/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/17.jpg"
+      },
+      {
+        num: "18",
+        gratis: false,
+        titulo: "Atención al recién nacido y lactante",
+        epigrafe: "Atención al recién nacido y lactante: conceptos generales. Alimentación.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSedj-GL0YlwE0dR-hLTaUa5jdpCn2bXalZcPJYHJ5OoBDmMQg/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/18.jpg"
+      },
+      {
+        num: "19",
+        gratis: false,
+        titulo: "Atención a pacientes con traumatismos",
+        epigrafe: "Atención a pacientes con traumatismos: conceptos generales.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScNPF822klliuwrxSCFP3nD_4QQ32OwiNlLP4zV2B1hffHxXg/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/19.jpg"
+      },
+      {
+        num: "20",
+        gratis: false,
+        titulo: "Enfermo terminal, Salud Mental y anciano",
+        epigrafe: "Atención del Auxiliar de Enfermería al enfermo terminal. Apoyo al cuidador principal y familia. Cuidados post mortem. Atención a enfermos de toxicomanías: alcoholismo y drogodependencias. Atención y cuidados al paciente de Salud Mental. Atención y cuidados en el anciano.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdd2xjV5lwOpC1xaEjBhEcqMKSM_guToVnfhSIaJsE957UgaQ/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/20.jpg"
+      },
+      {
+        num: "21",
+        gratis: false,
+        titulo: "Úlceras por presión",
+        epigrafe: "Úlceras por presión: concepto. Proceso de formación, zonas y factores de riesgo. Medidas de prevención.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSc2XY6HAkCoXEaGqTDQmwP0XkNBZFjAwMlbQPg22TgGEnVGRA/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/21.jpg"
+      },
+      {
+        num: "22",
+        gratis: false,
+        titulo: "Urgencias, emergencias y RCP básica",
+        epigrafe: "Urgencias y emergencias: concepto. Primeros auxilios en situaciones críticas: politraumatizados, quemados, shock, intoxicación, heridas, hemorragias, asfixias. Reanimación cardiopulmonar básica. Mantenimiento y reposición del material necesario (carro de parada). Inmovilizaciones y traslado de enfermos.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSeXMIz_c4t0Pm6O50-f_Zfpr3-E-oxfxdpZ14jitRgyyAei5Q/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/22.jpg"
+      },
+      {
+        num: "23",
+        gratis: false,
+        titulo: "Salud laboral, riesgo biológico y ergonomía",
+        epigrafe: "Salud laboral: concepto. Condiciones físico-ambientales del trabajo. Accidentes de riesgo biológico: medidas de prevención. Ergonomía: métodos de movilización de enfermos e incapacitados.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdg9-kjtO-whUkh9tX9slg9G892Iu6SCQ6o0OCZai6ypfgZ4A/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/23.jpg"
+      },
+      {
+        num: "24",
+        gratis: false,
+        titulo: "Documentación sanitaria y sistemas de información",
+        epigrafe: "Documentación sanitaria: clínica y no clínica. Sistemas de información utilizados en Atención Primaria y Especializada: generalidades.",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSd_A3WH9jgtFdnW8dIn5yXyC2dICexffMztfiRi_4TcNPH73Q/viewform?usp=sharing&ouid=116189079231090752712",
+        img: "img/24.jpg"
+      }
+    ];
+
+    // Datos exactos de los 20 simulacros
+    const simulacrosData = [
+      { num: 1, gratis: true, url: "https://docs.google.com/forms/d/e/1FAIpQLScJpvrPzlB_rHaxUzphahFFlrmEfOUbgQL4SptSk4IgF8ecpA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 2, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSc1kH9v1nIqMQc1j2Av351MnSkQLelxDsuGaTw245wU_QGHHA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 3, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSfmXjuDp26W2Z5qFSocw3uOFru8LbPphVORC45ynCiqbq7bCg/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 4, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSeJqtaIFMc0dGgmWilhozmrVt9Uvbj6NQ5_sZAFmMJiH8ghrg/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 5, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSelx90xfezFoBCqBSQOwgCL5SSjwqRqB2xGDUa4_rwHWulffA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 6, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSdnI992oV_AhVxXVzRlgoe2ImnqcxT6PyG98GfM4axhahyXsw/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 7, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSe2TALXXWRDzKGqQOra-QAKppHQ4-bgsLjZde6R3ep14NjQxw/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 8, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSe0-Bdw7sg8OxxTnVEOcznpzflt5VhvtBfsLTRPN14iif-eDQ/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 9, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLScw-mr4KVHn-RdJZvSYlWCmTcXr-hCj8uE1uEC-U_7vFLCf6A/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 10, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSe3jitA8gpUhsqhdDpkipMGgidcK2ecWOc8JNh1kFueSNYsBA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 11, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSeQIs9DdWclibqYImvoXfcqQi2u3kbsv8k6whTKOF9bo1vCww/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 12, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLScekTjZymfIcbCzoaVZcEN0s_OMrUyJOt3sYJuHN3EFxmB2Fg/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 13, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSeaTazpoPjfKSSa8J-UIWwbXQ6_PGx4GBJM5M269rHUjZJcZA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 14, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSeIvAPpaDO3DThAIIBqLlVy-tPLETMfzVubDgPL_CZUcHt8Gw/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 15, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSfTfA2Bl2eSkFIprMyqD53KG0c61lIRrUcw6ikkjJYtcV2dzg/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 16, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSecnD_td6vljnZGTYNEhBN2Y0zBq-WkpW0X_2KTU9jh-nNnyA/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 17, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSd_5bMnWfV4XvdZ5ar9C7ZdmwmGNmuef0qgHSOYubKe39LH8A/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 18, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSdfm82Z2LOaVWdmp91UlC935utdbsUWgr1jKQDbmIfztXS00w/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 19, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLScgUzHoXb-uLOnUX8fSyefwt07ZsTHOBaTHauMCfnMa9YHIGQ/viewform?usp=sharing&ouid=116189079231090752712" },
+      { num: 20, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSe8YUbeoiA39El1gwDe8CHn_eppaceMUiUrJ9NolJAlUCkG4w/viewform?usp=sharing&ouid=116189079231090752712" }
+    ];
+
+    // Normaliza texto eliminando tildes y mayúsculas para mejorar la búsqueda
+    function normalizarTexto(texto) {
+      return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Renderizado de tarjetas de temas
+    const gridTemas = document.getElementById("grid-temas");
+    const contadorTemas = document.getElementById("contador-temas");
+    const sinResultados = document.getElementById("sin-resultados");
+    const buscador = document.getElementById("buscador-temas");
+    const btnLimpiar = document.getElementById("limpiar-busqueda");
+
+    function renderTemas(filtro = "") {
+      const termino = normalizarTexto(filtro.trim());
+      const filtrados = temasData.filter((t) => {
+        if (!termino) return true;
+        const cadenaBusqueda = normalizarTexto(`tema ${t.num} ${parseInt(t.num, 10)} ${t.titulo} ${t.epigrafe}`);
+        return cadenaBusqueda.includes(termino);
+      });
+
+      contadorTemas.textContent = `Mostrando ${filtrados.length} de ${temasData.length} temas`;
+
+      if (filtrados.length === 0) {
+        gridTemas.innerHTML = "";
+        sinResultados.classList.remove("hidden");
+        return;
+      }
+
+      sinResultados.classList.add("hidden");
+
+      gridTemas.innerHTML = filtrados.map((tema) => {
+        const bordeTarjeta = tema.gratis
+          ? "border-free/50 ring-1 ring-free/20"
+          : "border-[#E2E8F0]";
+
+        const badgeGratis = tema.gratis
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-free text-white shadow-sm">GRATIS</span>`
+          : "";
+
+        const claseBoton = tema.gratis
+          ? "bg-free hover:bg-emerald-600 text-white"
+          : "bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white";
+
+        return `
+          <article class="bg-white rounded-2xl border ${bordeTarjeta} shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden">
+            <div class="relative aspect-video bg-slate-100 overflow-hidden">
+              <img
+                src="${tema.img}"
+                alt="Tema ${tema.num}: ${tema.titulo}"
+                loading="lazy"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                onerror="this.src='https://placehold.co/640x360/0F5E8C/FFFFFF?text=Tema+${tema.num}'"
+              >
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                  Tema ${tema.num}
+                </span>
+                ${badgeGratis}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-3">
+                ${tema.titulo}
+              </h3>
+
+              <details class="group mb-5 text-sm">
+                <summary class="cursor-pointer select-none inline-flex items-center gap-1.5 text-xs font-semibold text-scs-main hover:text-scs-dark list-none">
+                  <span>Ver epígrafe oficial</span>
+                  <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </summary>
+                <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ${tema.epigrafe}
+                </p>
+              </details>
+
+              <div class="mt-auto pt-2">
+                <a
+                  href="${tema.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 ${claseBoton} font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <span>Hacer test</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Renderizado de la parrilla de 20 simulacros
+    function renderSimulacros() {
+      const gridSimulacros = document.getElementById("grid-simulacros");
+      gridSimulacros.innerHTML = simulacrosData.map((sim) => {
+        if (sim.gratis) {
+          return `
+            <a
+              href="${sim.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative bg-emerald-50/70 hover:bg-free text-slate-900 hover:text-white border-2 border-free rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between"
+            >
+              <div>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-free text-white group-hover:bg-white group-hover:text-emerald-700 mb-1.5 transition-colors">
+                  Gratis
+                </span>
+                <div class="font-display font-bold text-sm sm:text-base">Simulacro ${sim.num}</div>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-white/80 group-hover:bg-white/20 text-emerald-700 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+          `;
+        }
+
+        return `
+          <a
+            href="${sim.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white hover:bg-scs-dark text-slate-800 hover:text-white border border-[#E2E8F0] hover:border-scs-dark rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div>
+              <span class="block text-[11px] font-medium text-slate-400 group-hover:text-sky-200 transition-colors">Examen completo</span>
+              <div class="font-display font-bold text-sm sm:text-base mt-0.5">Simulacro ${sim.num}</div>
+            </div>
+            <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-white/15 text-scs-dark group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // Eventos del buscador
+    buscador.addEventListener("input", (e) => renderTemas(e.target.value));
+    btnLimpiar.addEventListener("click", () => {
+      buscador.value = "";
+      renderTemas("");
+      buscador.focus();
+    });
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconMenu = document.getElementById("icon-menu");
+    const iconClose = document.getElementById("icon-close");
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains("hidden");
+      const shouldOpen = forceClose ? false : isHidden;
+      mobileMenu.classList.toggle("hidden", !shouldOpen);
+      iconMenu.classList.toggle("hidden", shouldOpen);
+      iconClose.classList.toggle("hidden", !shouldOpen);
+      mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => toggleMobileMenu(true));
+    });
+
+    // Copiar correo al portapapeles (compatible con iframes y móviles)
+    const btnCopiar = document.getElementById("btn-copiar-correo");
+    const textoCopiar = document.getElementById("texto-copiar");
+    const emailTexto = "tcaetestonline@gmail.com";
+    let timeoutCopiar = null;
+
+    btnCopiar.addEventListener("click", () => {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = emailTexto;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        textoCopiar.textContent = "¡Correo copiado!";
+        btnCopiar.classList.add("bg-free/90", "border-free");
+        btnCopiar.classList.remove("bg-white/10", "border-white/30");
+
+        if (timeoutCopiar) clearTimeout(timeoutCopiar);
+        timeoutCopiar = setTimeout(() => {
+          textoCopiar.textContent = `Copiar correo: ${emailTexto}`;
+          btnCopiar.classList.remove("bg-free/90", "border-free");
+          btnCopiar.classList.add("bg-white/10", "border-white/30");
+        }, 2000);
+      } catch (err) {
+        textoCopiar.textContent = emailTexto;
+      }
+    });
+
+    // Inicialización
+    renderTemas();
+    renderSimulacros();
+  </script>
+</body>
+</html>
