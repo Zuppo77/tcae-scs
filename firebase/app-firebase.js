@@ -1,0 +1,966 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  deleteDoc,
+  collection,
+  getDocs,
+  Timestamp,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
+
+// Inicializar Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+// Estado global de sesión
+const state = {
+  user: null,
+  isAdmin: false,
+  alumnoActivo: false,
+  caducaFecha: null,
+  testActual: null,
+  modoActual: "estudio",
+  preguntasActivas: [],
+  indice: 0,
+  respuestas: {},
+  dudosas: new Set(),
+  timerInterval: null,
+  segundosRestantes: 0,
+  jsonPendiente: null
+};
+
+// Preguntas de ejemplo para probar la carga en Firestore en 1 clic
+const TEMA_01_EJEMPLO = {
+  id: "tema-01",
+  titulo: "Tema 01 · Prevención de Riesgos Laborales (Ley 31/1995)",
+  descripcion: "Test de demostración cargado en Firebase Firestore (público y gratuito).",
+  gratis: true,
+  totalPreguntas: 5,
+  preguntas: [
+    {
+      id: 1,
+      pregunta: "Según el artículo 14.5 de la Ley 31/1995 de Prevención de Riesgos Laborales, ¿cómo debe asumirse el coste de las medidas relativas a la seguridad y la salud en el trabajo?",
+      opciones: [
+        "Se comparte al 50 % entre la Administración y el trabajador.",
+        "No deberá recaer en modo alguno sobre los trabajadores.",
+        "Solo corre a cargo del trabajador cuando se trate de EPI.",
+        "Depende del tipo de nombramiento del profesional."
+      ],
+      correcta: 1,
+      explicacion: "El art. 14.5 de la Ley 31/1995 establece expresamente que el coste de las medidas relativas a la seguridad y la salud en el trabajo no deberá recaer en modo alguno sobre los trabajadores."
+    },
+    {
+      id: 2,
+      pregunta: "De acuerdo con la Ley 31/1995, ¿cuál de los siguientes es un deber de los trabajadores en materia de prevención de riesgos laborales (art. 29)?",
+      opciones: [
+        "Financiar sus propios equipos de protección individual.",
+        "Utilizar correctamente los medios y equipos de protección facilitados por el empresario, de acuerdo con las instrucciones recibidas.",
+        "Elaborar el plan de prevención del centro sanitario.",
+        "Sustituir al servicio de prevención en la evaluación inicial de riesgos."
+      ],
+      correcta: 1,
+      explicacion: "El art. 29.2 de la Ley 31/1995 obliga al trabajador a usar adecuadamente máquinas, herramientas y equipos de protección conforme a las instrucciones."
+    },
+    {
+      id: 3,
+      pregunta: "Conforme al artículo 22 de la Ley 31/1995, la vigilancia periódica del estado de salud de los trabajadores por parte del empresario tendrá carácter:",
+      opciones: [
+        "Obligatorio en todos los casos sin excepciones.",
+        "Voluntario para el trabajador como regla general, salvo los supuestos expresamente previstos por la ley.",
+        "Exclusivamente voluntario para el empresario.",
+        "Prohibido salvo baja médica previa."
+      ],
+      correcta: 1,
+      explicacion: "Art. 22.1 Ley 31/1995: solo podrá llevarse a cabo cuando el trabajador preste su consentimiento, salvo excepciones tasadas (evaluar efectos de condiciones de trabajo o riesgo para sí mismo o terceros)."
+    },
+    {
+      id: 4,
+      pregunta: "Según el artículo 21 de la Ley 31/1995, ante un riesgo grave e inminente para su vida o su salud, el trabajador tendrá derecho a:",
+      opciones: [
+        "Esperar autorización escrita del Director Médico antes de abandonar el puesto.",
+        "Interrumpir su actividad y abandonar el lugar de trabajo, en caso necesario, cuando considere que dicha actividad entraña un riesgo grave e inminente.",
+        "Continuar trabajando hasta finalizar el turno.",
+        "Solicitar únicamente un cambio de turno la semana siguiente."
+      ],
+      correcta: 1,
+      explicacion: "Art. 21.2 Ley 31/1995: el trabajador tiene derecho a interrumpir su actividad y abandonar el lugar de trabajo en caso de riesgo grave e inminente."
+    },
+    {
+      id: 5,
+      pregunta: "¿Qué principio de la acción preventiva figura en el artículo 15.1 de la Ley 31/1995?",
+      opciones: [
+        "Adoptar medidas que antepongan la protección individual a la colectiva.",
+        "Adoptar medidas que antepongan la protección colectiva a la individual.",
+        "Evaluar los riesgos únicamente tras producirse un accidente laboral.",
+        "Sustituir la formación por carteles informativos."
+      ],
+      correcta: 1,
+      explicacion: "Art. 15.1.h) Ley 31/1995: adoptar medidas que antepongan la protección colectiva a la individual."
+    }
+  ]
+};
+
+// ==================== UTILIDADES ====================
+function formatearFecha(ts) {
+  if (!ts) return "—";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+function mostrarAviso(mensaje, tipo = "info") {
+  const toast = document.getElementById("fb-toast");
+  if (!toast) return;
+  toast.textContent = mensaje;
+  toast.className =
+    "fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl border transition-all " +
+    (tipo === "error"
+      ? "bg-red-50 border-red-200 text-red-900"
+      : tipo === "ok"
+      ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+      : "bg-slate-900 border-slate-700 text-white");
+  toast.classList.remove("hidden");
+  clearTimeout(window.__fbToastTimer);
+  window.__fbToastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+}
+
+// ==================== AUTENTICACIÓN CON GOOGLE ====================
+async function iniciarSesionGoogle() {
+  try {
+    await signInWithPopup(auth, googleProvider);
+    cerrarModalBloqueo();
+  } catch (err) {
+    console.error(err);
+    if (err.code === "auth/unauthorized-domain") {
+      mostrarAviso("Este dominio no está autorizado en Firebase Auth (añádelo en Authentication → Configuración → Dominios autorizados).", "error");
+    } else if (err.code !== "auth/popup-closed-by-user") {
+      mostrarAviso("No se pudo iniciar sesión con Google: " + err.message, "error");
+    }
+  }
+}
+
+async function cerrarSesionGoogle() {
+  await signOut(auth);
+  mostrarAviso("Sesión cerrada correctamente.");
+}
+
+async function verificarEstadoAlumno(user) {
+  state.isAdmin = false;
+  state.alumnoActivo = false;
+  state.caducaFecha = null;
+
+  if (!user || !user.email) return;
+  const email = user.email.toLowerCase();
+
+  if (email === ADMIN_EMAIL.toLowerCase()) {
+    state.isAdmin = true;
+    state.alumnoActivo = true;
+  }
+
+  try {
+    const ref = doc(db, "alumnos", email);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const data = snap.data();
+      const ahora = new Date();
+      const caduca = data.caduca && data.caduca.toDate ? data.caduca.toDate() : null;
+      if (data.activo && caduca && caduca > ahora) {
+        state.alumnoActivo = true;
+        state.caducaFecha = caduca;
+      }
+    }
+  } catch (err) {
+    console.warn("No se pudo leer ficha de alumno:", err.code || err.message);
+  }
+}
+
+function actualizarUIAuth() {
+  const btnLogin = document.getElementById("fb-auth-btn");
+  const userBox = document.getElementById("fb-user-box");
+  const userName = document.getElementById("fb-user-name");
+  const userBadge = document.getElementById("fb-user-badge");
+  const navAdmin = document.getElementById("nav-admin-link");
+  const mobileNavAdmin = document.getElementById("mobile-nav-admin-link");
+
+  if (!state.user) {
+    if (btnLogin) btnLogin.classList.remove("hidden");
+    if (userBox) userBox.classList.add("hidden");
+    if (navAdmin) navAdmin.classList.add("hidden");
+    if (mobileNavAdmin) mobileNavAdmin.classList.add("hidden");
+    return;
+  }
+
+  if (btnLogin) btnLogin.classList.add("hidden");
+  if (userBox) {
+    userBox.classList.remove("hidden");
+    userBox.classList.add("flex");
+  }
+  if (userName) userName.textContent = state.user.email;
+
+  if (userBadge) {
+    if (state.isAdmin) {
+      userBadge.textContent = "Admin";
+      userBadge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase";
+    } else if (state.alumnoActivo) {
+      userBadge.textContent = state.caducaFecha ? `Activo · ${formatearFecha(state.caducaFecha)}` : "Alumno activo";
+      userBadge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold";
+    } else {
+      userBadge.textContent = "Cuenta gratuita";
+      userBadge.className = "px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold";
+    }
+  }
+
+  if (navAdmin) navAdmin.classList.toggle("hidden", !state.isAdmin);
+  if (mobileNavAdmin) mobileNavAdmin.classList.toggle("hidden", !state.isAdmin);
+}
+
+// ==================== PROGRESO EN LA NUBE ====================
+async function cargarProgresoNube() {
+  if (!state.user || !state.user.email) return;
+  try {
+    const snap = await getDoc(doc(db, "progreso", state.user.email.toLowerCase()));
+    if (snap.exists() && typeof window.__sincronizarProgresoDesdeNube === "function") {
+      window.__sincronizarProgresoDesdeNube(snap.data());
+    }
+  } catch (err) {
+    console.warn("Progreso nube:", err.message);
+  }
+}
+
+window.__guardarProgresoEnNube = async function (temasArr, simsArr) {
+  if (!state.user || !state.user.email) return;
+  try {
+    await setDoc(
+      doc(db, "progreso", state.user.email.toLowerCase()),
+      {
+        temas: temasArr,
+        simulacros: simsArr,
+        actualizadoEl: serverTimestamp()
+      },
+      { merge: true }
+    );
+  } catch (err) {
+    console.warn("No se pudo guardar progreso en nube:", err.message);
+  }
+};
+
+// ==================== VISOR DE TESTS INTEGRADO ====================
+function abrirModalBloqueo(tituloTest) {
+  const modal = document.getElementById("fb-modal-bloqueo");
+  const tituloEl = document.getElementById("fb-modal-bloqueo-titulo");
+  const descEl = document.getElementById("fb-modal-bloqueo-desc");
+  const btnGoogle = document.getElementById("fb-modal-btn-google");
+
+  if (tituloEl) tituloEl.textContent = tituloTest || "Contenido exclusivo para alumnos";
+  if (state.user && !state.alumnoActivo) {
+    if (descEl) {
+      descEl.innerHTML = `Has iniciado sesión como <strong>${state.user.email}</strong>, pero tu acceso anual (25 €/año) aún no está activado. Escríbenos para activarlo en menos de 24 h.`;
+    }
+    if (btnGoogle) btnGoogle.classList.add("hidden");
+  } else {
+    if (descEl) {
+      descEl.innerHTML = `Este cuestionario pertenece al acceso completo (24 temas + 20 simulacros por pago único de <strong>25 €/año</strong>). Si ya eres alumno, inicia sesión con tu cuenta de Google.`;
+    }
+    if (btnGoogle) btnGoogle.classList.remove("hidden");
+  }
+  if (modal) modal.classList.remove("hidden");
+}
+
+function cerrarModalBloqueo() {
+  const modal = document.getElementById("fb-modal-bloqueo");
+  if (modal) modal.classList.add("hidden");
+}
+
+window.abrirTestFirebase = async function (testId, tituloFallback, urlGoogleFormFallback) {
+  mostrarAviso("Cargando test desde Firebase...", "info");
+  try {
+    const snap = await getDoc(doc(db, "tests", testId));
+    if (!snap.exists()) {
+      if (state.isAdmin) {
+        mostrarAviso(`"${testId}" aún no está subido a Firestore. Súbelo desde Panel Admin → Importar JSON.`, "info");
+      } else if (urlGoogleFormFallback) {
+        window.open(urlGoogleFormFallback, "_blank", "noopener,noreferrer");
+      } else {
+        mostrarAviso("Este test aún se está preparando en la plataforma.", "info");
+      }
+      return;
+    }
+
+    const data = snap.data();
+    if (!data.preguntas || data.preguntas.length === 0) {
+      mostrarAviso("Este test no contiene preguntas todavía.", "error");
+      return;
+    }
+
+    state.testActual = { id: testId, ...data };
+    abrirSelectorModoVisor(state.testActual);
+  } catch (err) {
+    if (err.code === "permission-denied") {
+      abrirModalBloqueo(tituloFallback);
+    } else {
+      console.error(err);
+      mostrarAviso("Error al cargar el test: " + err.message, "error");
+    }
+  }
+};
+
+function abrirSelectorModoVisor(test) {
+  const overlay = document.getElementById("fb-quiz-overlay");
+  document.getElementById("fb-quiz-mode-screen").classList.remove("hidden");
+  document.getElementById("fb-quiz-play-screen").classList.add("hidden");
+  document.getElementById("fb-quiz-result-screen").classList.add("hidden");
+
+  document.getElementById("fb-mode-title").textContent = test.titulo || test.id;
+  const esSimulacroOficial = (test.preguntas?.length || 0) === 110 || test.esSimulacroOficial;
+  const textoPreg = esSimulacroOficial
+    ? "100 preguntas + 10 de reserva (convocatoria oficial)"
+    : `${test.preguntas.length} preguntas`;
+  document.getElementById("fb-mode-meta").textContent = `${textoPreg} · ${test.gratis ? "Acceso gratuito" : "Acceso alumnos"}`;
+  overlay.classList.remove("hidden");
+  document.body.classList.add("overflow-hidden");
+}
+
+function cerrarVisorTest() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  document.getElementById("fb-quiz-overlay").classList.add("hidden");
+  document.body.classList.remove("overflow-hidden");
+}
+
+function empezarTestVisor(modo, preguntasPersonalizadas = null) {
+  state.modoActual = modo;
+  state.preguntasActivas = preguntasPersonalizadas
+    ? [...preguntasPersonalizadas]
+    : [...state.testActual.preguntas];
+  state.indice = 0;
+  state.respuestas = {};
+  state.dudosas = new Set();
+
+  document.getElementById("fb-quiz-mode-screen").classList.add("hidden");
+  document.getElementById("fb-quiz-result-screen").classList.add("hidden");
+  document.getElementById("fb-quiz-play-screen").classList.remove("hidden");
+
+  const badge = document.getElementById("fb-q-mode-badge");
+  const timerEl = document.getElementById("fb-q-timer");
+
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  if (modo === "examen") {
+    badge.textContent = "Modo Examen Real";
+    badge.className = "px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold";
+    state.segundosRestantes =
+      state.preguntasActivas.length >= 100 ? 120 * 60 : Math.max(300, state.preguntasActivas.length * 60);
+    timerEl.classList.remove("hidden");
+    timerEl.classList.add("inline-flex");
+    actualizarRelojVisor();
+    state.timerInterval = setInterval(() => {
+      state.segundosRestantes--;
+      actualizarRelojVisor();
+      if (state.segundosRestantes <= 0) finalizarTestVisor();
+    }, 1000);
+  } else {
+    badge.textContent = "Modo Estudio";
+    badge.className = "px-3 py-1 rounded-full bg-scs-dark text-white text-xs font-bold";
+    timerEl.classList.add("hidden");
+    timerEl.classList.remove("inline-flex");
+  }
+
+  renderPreguntaVisor();
+}
+
+function actualizarRelojVisor() {
+  const m = String(Math.floor(state.segundosRestantes / 60)).padStart(2, "0");
+  const s = String(state.segundosRestantes % 60).padStart(2, "0");
+  document.getElementById("fb-q-timer").textContent = `⏱️ ${m}:${s}`;
+}
+
+function renderPreguntaVisor() {
+  const p = state.preguntasActivas[state.indice];
+  const key = p.id ?? state.indice;
+  const elegida = state.respuestas[key];
+  const yaRespondida = elegida !== undefined;
+  const esEstudio = state.modoActual === "estudio";
+
+  const esReserva = state.preguntasActivas.length > 100 && state.indice >= 100;
+  document.getElementById("fb-q-topic").textContent = esReserva
+    ? `${state.testActual.titulo || state.testActual.id} · Pregunta de RESERVA ${state.indice - 99}`
+    : state.testActual.titulo || state.testActual.id;
+  document.getElementById("fb-q-counter").textContent = esReserva
+    ? `Reserva ${state.indice - 99} de ${state.preguntasActivas.length - 100}`
+    : `Pregunta ${state.indice + 1} de ${state.preguntasActivas.length > 100 ? 100 : state.preguntasActivas.length}`;
+  document.getElementById("fb-q-text").textContent = p.pregunta;
+
+  const btnFlag = document.getElementById("fb-btn-flag");
+  if (state.dudosas.has(key)) {
+    btnFlag.className = "shrink-0 px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800";
+    btnFlag.textContent = "🚩 Marcada";
+  } else {
+    btnFlag.className = "shrink-0 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 hover:bg-amber-50";
+    btnFlag.textContent = "🚩 Dudosa";
+  }
+
+  // Navegador de bolitas (máx scroll horizontal si son 50 preguntas)
+  document.getElementById("fb-q-dots").innerHTML = state.preguntasActivas
+    .map((item, i) => {
+      const k = item.id ?? i;
+      const r = state.respuestas[k];
+      let color = "bg-slate-200 text-slate-600";
+      if (i === state.indice) {
+        color = "bg-scs-dark text-white ring-2 ring-sky-200";
+      } else if (state.dudosas.has(k)) {
+        color = "bg-amber-400 text-white";
+      } else if (r !== undefined) {
+        color = esEstudio
+          ? r === item.correcta
+            ? "bg-free text-white"
+            : "bg-red-500 text-white"
+          : "bg-sky-500 text-white";
+      }
+      const etiquetaBolita = state.preguntasActivas.length > 100 && i >= 100 ? `R${i - 99}` : `${i + 1}`;
+      return `<button type="button" data-jump="${i}" class="w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 transition-all ${color}">${etiquetaBolita}</button>`;
+    })
+    .join("");
+
+  const letras = ["A", "B", "C", "D", "E"];
+  document.getElementById("fb-q-options").innerHTML = p.opciones
+    .map((texto, idx) => {
+      let claseFila = "border-slate-200 bg-white hover:border-scs-dark hover:bg-scs-soft text-slate-800";
+      let claseLetra = "bg-slate-100 text-slate-700";
+
+      if (esEstudio && yaRespondida) {
+        if (idx === p.correcta) {
+          claseFila = "border-2 border-free bg-emerald-50/70 text-emerald-950 font-semibold";
+          claseLetra = "bg-free text-white";
+        } else if (idx === elegida) {
+          claseFila = "border-2 border-red-400 bg-red-50/70 text-red-900 font-medium";
+          claseLetra = "bg-red-500 text-white";
+        } else {
+          claseFila = "border-slate-100 bg-white text-slate-400 opacity-75";
+        }
+      } else if (!esEstudio && idx === elegida) {
+        claseFila = "border-2 border-scs-dark bg-scs-light/70 text-scs-dark font-semibold";
+        claseLetra = "bg-scs-dark text-white";
+      }
+
+      return `
+        <button
+          type="button"
+          data-opt="${idx}"
+          ${esEstudio && yaRespondida ? "disabled" : ""}
+          class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-start gap-3.5 text-sm sm:text-base ${claseFila}"
+        >
+          <span class="w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 ${claseLetra}">
+            ${letras[idx] || idx + 1}
+          </span>
+          <span class="leading-snug">${texto}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  const expEl = document.getElementById("fb-q-explanation");
+  if (esEstudio && yaRespondida) {
+    const acerto = elegida === p.correcta;
+    expEl.classList.remove("hidden");
+    expEl.className = acerto
+      ? "mt-5 p-4 rounded-2xl text-xs sm:text-sm leading-relaxed border border-emerald-200 bg-emerald-50 text-emerald-950"
+      : "mt-5 p-4 rounded-2xl text-xs sm:text-sm leading-relaxed border border-amber-200 bg-amber-50 text-amber-950";
+    const textoExp = p.explicacion ? " " + p.explicacion : "";
+    expEl.innerHTML = `<strong>${acerto ? "¡Correcto!" : "Respuesta incorrecta."}</strong>${textoExp}`;
+  } else {
+    expEl.classList.add("hidden");
+  }
+
+  const contestadas = Object.keys(state.respuestas).length;
+  if (esEstudio) {
+    const ok = state.preguntasActivas.filter((q, i) => state.respuestas[q.id ?? i] === q.correcta).length;
+    document.getElementById("fb-q-live-status").textContent = `Aciertos actuales: ${ok} de ${contestadas}`;
+  } else {
+    document.getElementById("fb-q-live-status").textContent = `Respondidas: ${contestadas} de ${state.preguntasActivas.length}`;
+  }
+
+  const btnPrev = document.getElementById("fb-btn-prev");
+  btnPrev.disabled = state.indice === 0;
+  btnPrev.classList.toggle("opacity-40", state.indice === 0);
+  document.getElementById("fb-btn-next").textContent =
+    state.indice === state.preguntasActivas.length - 1 ? "Finalizar y corregir →" : "Siguiente →";
+}
+
+function finalizarTestVisor() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  document.getElementById("fb-quiz-play-screen").classList.add("hidden");
+  document.getElementById("fb-quiz-result-screen").classList.remove("hidden");
+
+  const esOficial110 = state.preguntasActivas.length > 100;
+  const titulares = esOficial110 ? state.preguntasActivas.slice(0, 100) : state.preguntasActivas;
+  const reservas = esOficial110 ? state.preguntasActivas.slice(100) : [];
+
+  let ok = 0, err = 0, blank = 0, okReserva = 0;
+  const falladas = [];
+
+  titulares.forEach((p, i) => {
+    const r = state.respuestas[p.id ?? i];
+    if (r === undefined) blank++;
+    else if (r === p.correcta) ok++;
+    else { err++; falladas.push(p); }
+  });
+
+  reservas.forEach((p, idx) => {
+    const r = state.respuestas[p.id ?? (100 + idx)];
+    if (r === p.correcta) okReserva++;
+    else if (r !== undefined) falladas.push(p);
+  });
+
+  const nota = ((ok / titulares.length) * 10).toFixed(1);
+  document.getElementById("fb-res-nota").textContent = nota;
+  document.getElementById("fb-res-ok").textContent = ok;
+  document.getElementById("fb-res-err").textContent = err;
+  document.getElementById("fb-res-blank").textContent = blank;
+  document.getElementById("fb-res-titulo").textContent =
+    esOficial110
+      ? `Nota oficial sobre 100 titulares: ${nota} · (${okReserva}/${reservas.length} en reserva)`
+      : ok === titulares.length
+      ? "¡Pleno perfecto! 10/10"
+      : Number(nota) >= 5
+      ? "¡Test superado! Buen ritmo"
+      : "Toca repasar estos conceptos";
+
+  const btnFallos = document.getElementById("fb-btn-repasar-fallos");
+  btnFallos.classList.toggle("hidden", falladas.length === 0);
+  btnFallos.textContent = `🔁 Repasar solo mis ${falladas.length} fallo${falladas.length > 1 ? "s" : ""}`;
+  btnFallos.onclick = () => empezarTestVisor("estudio", falladas);
+
+  const letras = ["A", "B", "C", "D", "E"];
+  document.getElementById("fb-res-review").innerHTML = state.preguntasActivas
+    .map((p, i) => {
+      const r = state.respuestas[p.id ?? i];
+      const bien = r === p.correcta;
+      return `
+        <div class="p-3.5 rounded-2xl border ${bien ? "border-emerald-200 bg-emerald-50/40" : "border-red-200 bg-red-50/40"} text-xs sm:text-sm space-y-1">
+          <div class="font-bold text-slate-900">${i + 1}. ${p.pregunta}</div>
+          <div class="${bien ? "text-emerald-800" : "text-red-800"} font-semibold">
+            ${bien ? "✓ Correcta: " : r === undefined ? "○ En blanco · Correcta: " : `✗ Marcaste ${letras[r]} · Correcta: `}
+            ${letras[p.correcta]}) ${p.opciones[p.correcta] || ""}
+          </div>
+          ${p.explicacion ? `<p class="text-slate-600 text-xs">${p.explicacion}</p>` : ""}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// ==================== PANEL DE ADMINISTRADOR (SOLO ADMIN) ====================
+async function cargarPanelAdmin() {
+  if (!state.isAdmin) return;
+  await Promise.all([cargarTablaAlumnos(), cargarListaTestsAdmin()]);
+}
+
+async function cargarTablaAlumnos() {
+  const tbody = document.getElementById("admin-alumnos-tbody");
+  const contador = document.getElementById("admin-alumnos-count");
+  if (!tbody) return;
+
+  tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-slate-400">Cargando alumnos...</td></tr>`;
+  try {
+    const snap = await getDocs(collection(db, "alumnos"));
+    const lista = [];
+    snap.forEach((d) => lista.push({ id: d.id, ...d.data() }));
+    lista.sort((a, b) => a.id.localeCompare(b.id));
+
+    const ahora = new Date();
+    const activos = lista.filter((a) => a.activo && a.caduca && a.caduca.toDate() > ahora).length;
+    if (contador) contador.textContent = activos;
+
+    if (lista.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Todavía no has dado de alta ningún alumno. Añade el primero arriba.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = lista
+      .map((a) => {
+        const caducaDate = a.caduca && a.caduca.toDate ? a.caduca.toDate() : null;
+        const vencido = caducaDate ? caducaDate <= ahora : true;
+        const estadoHtml = !a.activo
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Pausado</span>`
+          : vencido
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">Caducado</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Activo</span>`;
+
+        return `
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-800">${a.id}</td>
+            <td class="px-4 py-3">${estadoHtml}</td>
+            <td class="px-4 py-3 text-slate-500">${formatearFecha(a.caduca)}</td>
+            <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+              <button type="button" data-admin-toggle="${a.id}" data-activo="${a.activo ? "1" : "0"}" class="text-xs font-semibold text-scs-dark hover:underline">
+                ${a.activo ? "Pausar" : "Reactivar"}
+              </button>
+              <button type="button" data-admin-renovar="${a.id}" class="text-xs font-semibold text-emerald-700 hover:underline">+1 año</button>
+              <button type="button" data-admin-borrar="${a.id}" class="text-xs font-semibold text-red-600 hover:underline">Borrar</button>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-red-600">Error: ${err.message}</td></tr>`;
+  }
+}
+
+async function cargarListaTestsAdmin() {
+  const cont = document.getElementById("admin-tests-list");
+  if (!cont) return;
+  try {
+    const snap = await getDocs(collection(db, "tests"));
+    const lista = [];
+    snap.forEach((d) => lista.push({ id: d.id, ...d.data() }));
+    lista.sort((a, b) => a.id.localeCompare(b.id, "es", { numeric: true }));
+
+    if (lista.length === 0) {
+      cont.innerHTML = `<p class="text-xs text-slate-500">Aún no hay tests en Firestore. Pulsa <strong>"Cargar Tema 01 de ejemplo"</strong> para probarlo en 3 segundos o importa tu archivo JSON.</p>`;
+      return;
+    }
+
+    cont.innerHTML = lista
+      .map(
+        (t) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <span class="font-bold text-slate-800">${t.id}</span>
+            <span class="text-slate-500 ml-1">(${(t.preguntas || []).length} preg.)</span>
+            ${t.gratis ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-free text-white text-[10px] font-bold">GRATIS</span>' : ""}
+          </div>
+          <button type="button" data-admin-probar-test="${t.id}" class="font-semibold text-scs-dark hover:underline">Probar →</button>
+        </div>
+      `
+      )
+      .join("");
+  } catch (err) {
+    cont.innerHTML = `<p class="text-xs text-red-600">${err.message}</p>`;
+  }
+}
+
+// ==================== EVENTOS DOM ====================
+document.addEventListener("DOMContentLoaded", () => {
+  // Login / Logout
+  document.getElementById("fb-auth-btn")?.addEventListener("click", iniciarSesionGoogle);
+  document.getElementById("fb-logout-btn")?.addEventListener("click", cerrarSesionGoogle);
+  document.getElementById("fb-modal-btn-google")?.addEventListener("click", iniciarSesionGoogle);
+  document.getElementById("fb-modal-btn-cerrar")?.addEventListener("click", cerrarModalBloqueo);
+
+  // Visor de tests
+  document.getElementById("fb-quiz-close")?.addEventListener("click", cerrarVisorTest);
+  document.getElementById("fb-start-estudio")?.addEventListener("click", () => empezarTestVisor("estudio"));
+  document.getElementById("fb-start-examen")?.addEventListener("click", () => empezarTestVisor("examen"));
+  document.getElementById("fb-btn-flag")?.addEventListener("click", () => {
+    const p = state.preguntasActivas[state.indice];
+    const key = p.id ?? state.indice;
+    state.dudosas.has(key) ? state.dudosas.delete(key) : state.dudosas.add(key);
+    renderPreguntaVisor();
+  });
+  document.getElementById("fb-btn-prev")?.addEventListener("click", () => {
+    if (state.indice > 0) { state.indice--; renderPreguntaVisor(); }
+  });
+  document.getElementById("fb-btn-next")?.addEventListener("click", () => {
+    if (state.indice < state.preguntasActivas.length - 1) {
+      state.indice++;
+      renderPreguntaVisor();
+    } else {
+      finalizarTestVisor();
+    }
+  });
+  document.getElementById("fb-btn-repetir")?.addEventListener("click", () => empezarTestVisor(state.modoActual));
+  document.getElementById("fb-btn-volver")?.addEventListener("click", cerrarVisorTest);
+
+  document.getElementById("fb-q-options")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-opt]");
+    if (!btn) return;
+    const p = state.preguntasActivas[state.indice];
+    state.respuestas[p.id ?? state.indice] = Number(btn.getAttribute("data-opt"));
+    renderPreguntaVisor();
+  });
+
+  document.getElementById("fb-q-dots")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-jump]");
+    if (!btn) return;
+    state.indice = Number(btn.getAttribute("data-jump"));
+    renderPreguntaVisor();
+  });
+
+  // Panel Admin: añadir alumno 1 año
+  document.getElementById("admin-form-alumno")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("admin-email-input");
+    const email = input.value.trim().toLowerCase();
+    if (!email) return;
+    const unAno = new Date();
+    unAno.setFullYear(unAno.getFullYear() + 1);
+
+    try {
+      await setDoc(doc(db, "alumnos", email), {
+        email,
+        activo: true,
+        creadoEl: serverTimestamp(),
+        caduca: Timestamp.fromDate(unAno)
+      });
+      input.value = "";
+      mostrarAviso(`Acceso activado para ${email} durante 1 año.`, "ok");
+      cargarTablaAlumnos();
+    } catch (err) {
+      mostrarAviso("Error al activar alumno: " + err.message, "error");
+    }
+  });
+
+  // Panel Admin: acciones sobre alumnos
+  document.getElementById("admin-alumnos-tbody")?.addEventListener("click", async (e) => {
+    const btnToggle = e.target.closest("[data-admin-toggle]");
+    if (btnToggle) {
+      const email = btnToggle.getAttribute("data-admin-toggle");
+      const activoActual = btnToggle.getAttribute("data-activo") === "1";
+      await setDoc(doc(db, "alumnos", email), { activo: !activoActual }, { merge: true });
+      mostrarAviso(`${email} ${activoActual ? "pausado" : "reactivado"}.`, "ok");
+      cargarTablaAlumnos();
+      return;
+    }
+
+    const btnRenovar = e.target.closest("[data-admin-renovar]");
+    if (btnRenovar) {
+      const email = btnRenovar.getAttribute("data-admin-renovar");
+      const unAno = new Date();
+      unAno.setFullYear(unAno.getFullYear() + 1);
+      await setDoc(doc(db, "alumnos", email), { activo: true, caduca: Timestamp.fromDate(unAno) }, { merge: true });
+      mostrarAviso(`Renovado 1 año más para ${email}.`, "ok");
+      cargarTablaAlumnos();
+      return;
+    }
+
+    const btnBorrar = e.target.closest("[data-admin-borrar]");
+    if (btnBorrar) {
+      const email = btnBorrar.getAttribute("data-admin-borrar");
+      if (!confirm(`¿Eliminar el acceso de ${email}?`)) return;
+      await deleteDoc(doc(db, "alumnos", email));
+      mostrarAviso(`Alumno ${email} eliminado.`, "info");
+      cargarTablaAlumnos();
+    }
+  });
+
+  // Panel Admin: cargar Tema 01 de ejemplo en 1 clic
+  document.getElementById("admin-btn-cargar-ejemplo")?.addEventListener("click", async () => {
+    try {
+      await setDoc(doc(db, "tests", "tema-01"), {
+        ...TEMA_01_EJEMPLO,
+        actualizadoEl: serverTimestamp()
+      });
+      mostrarAviso("¡Tema 01 de ejemplo cargado en Firestore! Ya puedes probarlo.", "ok");
+      cargarListaTestsAdmin();
+    } catch (err) {
+      mostrarAviso("Error al subir ejemplo: " + err.message, "error");
+    }
+  });
+
+  // Panel Admin: subir banco oficial de 400 preguntas de Legislación SCS (8 bloques de 50 preg. + banco completo)
+  document.getElementById("admin-btn-subir-legislacion")?.addEventListener("click", async () => {
+    const btn = document.getElementById("admin-btn-subir-legislacion");
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = "Subiendo 8 bloques..."; }
+      const resp = await fetch("firebase/banco-legislacion-scs.json");
+      if (!resp.ok) throw new Error("No se encontró firebase/banco-legislacion-scs.json");
+      const data = await resp.json();
+      const todas = data.preguntas || [];
+      const bloques = data.bloques || [];
+
+      // 1. Subir cada uno de los 8 bloques individuales (50 preguntas por ley)
+      for (const b of bloques) {
+        const pregBloque = todas
+          .filter((p) => p.bloque === b.id)
+          .map((p, idx) => ({
+            id: idx + 1,
+            pregunta: p.pregunta,
+            opciones: p.opciones,
+            correcta: p.correcta,
+            explicacion: p.explicacion || ""
+          }));
+
+        await setDoc(doc(db, "tests", `leg-${b.id}`), {
+          id: `leg-${b.id}`,
+          titulo: `Legislación · ${b.nombre}`,
+          descripcion: `Cuestionario de ${pregBloque.length} preguntas oficiales sobre ${b.nombre} con explicación del BOE.`,
+          gratis: false,
+          totalPreguntas: pregBloque.length,
+          preguntas: pregBloque,
+          actualizadoEl: serverTimestamp()
+        });
+      }
+
+      // 2. Subir también el banco unificado de 400 preguntas para el generador de simulacros
+      await setDoc(doc(db, "tests", "legislacion-oficial"), {
+        id: "legislacion-oficial",
+        titulo: "Banco Oficial de Legislación SCS (400 preguntas)",
+        descripcion: data.descripcion || "400 preguntas oficiales de Legislación SCS.",
+        gratis: false,
+        totalPreguntas: todas.length,
+        preguntas: todas,
+        actualizadoEl: serverTimestamp()
+      });
+
+      mostrarAviso(`¡Subidos los 8 bloques de Legislación (${todas.length} preguntas) a Firestore!`, "ok");
+      cargarListaTestsAdmin();
+    } catch (err) {
+      mostrarAviso("Error al subir legislación: " + err.message, "error");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "⚖️ Subir 400 preg. de Legislación SCS"; }
+    }
+  });
+
+  // Panel Admin: generar Simulacro Oficial (100 preguntas + 10 de reserva mezclando Legislación + TCAE)
+  document.getElementById("admin-form-generar-simulacro")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const numSim = String(document.getElementById("admin-sim-num").value).padStart(2, "0");
+    const numLeg = Math.max(0, Math.min(60, Number(document.getElementById("admin-sim-leg").value) || 20));
+    const simId = `simulacro-${numSim}`;
+
+    try {
+      mostrarAviso(`Generando ${simId} (100 + 10 reserva)...`, "info");
+      const snap = await getDocs(collection(db, "tests"));
+      const poolLeg = [];
+      const poolTcae = [];
+
+      snap.forEach((d) => {
+        const t = d.data();
+        if (!Array.isArray(t.preguntas)) return;
+        if (d.id === "legislacion-oficial" || d.id.includes("legislacion")) {
+          t.preguntas.forEach((p) => poolLeg.push({ ...p, bloque: "Legislación" }));
+        } else if (d.id.startsWith("tema-")) {
+          t.preguntas.forEach((p) => poolTcae.push({ ...p, bloque: t.titulo || d.id }));
+        }
+      });
+
+      const barajar = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      const legMix = barajar(poolLeg);
+      const tcaeMix = barajar(poolTcae);
+
+      const seleccionTitulares = [
+        ...legMix.slice(0, numLeg),
+        ...tcaeMix.slice(0, Math.max(0, 100 - numLeg))
+      ];
+      // Si aún faltan preguntas de TCAE (porque aún no se han subido todos los temas), completar con lo disponible
+      const sobrantesLeg = legMix.slice(numLeg);
+      const sobrantesTcae = tcaeMix.slice(Math.max(0, 100 - numLeg));
+      const seleccionReserva = [
+        ...sobrantesLeg.slice(0, 2),
+        ...sobrantesTcae.slice(0, 8)
+      ];
+
+      const combinadas = [...seleccionTitulares, ...seleccionReserva].map((p, idx) => ({
+        id: idx + 1,
+        pregunta: p.pregunta,
+        opciones: p.opciones,
+        correcta: p.correcta,
+        explicacion: p.explicacion || "",
+        esReserva: idx >= 100
+      }));
+
+      if (combinadas.length === 0) {
+        mostrarAviso("Primero sube el bloque de Legislación y tus Temas JSON a Firestore.", "error");
+        return;
+      }
+
+      await setDoc(doc(db, "tests", simId), {
+        id: simId,
+        titulo: `Simulacro ${Number(numSim)} · Convocatoria Oficial (${seleccionTitulares.length} + ${seleccionReserva.length} reserva)`,
+        descripcion: `Incluye preguntas de Legislación y temario específico TCAE según estructura oficial de examen.`,
+        gratis: numSim === "01",
+        esSimulacroOficial: combinadas.length >= 110,
+        totalPreguntas: combinadas.length,
+        preguntas: combinadas,
+        actualizadoEl: serverTimestamp()
+      });
+
+      mostrarAviso(
+        combinadas.length === 110
+          ? `¡${simId} generado con 100 titulares + 10 reserva!`
+          : `${simId} guardado con ${combinadas.length} preguntas disponibles (sube más temas JSON para llegar a 110).`,
+        "ok"
+      );
+      cargarListaTestsAdmin();
+    } catch (err) {
+      mostrarAviso("Error al generar simulacro: " + err.message, "error");
+    }
+  });
+
+  // Panel Admin: importar JSON generado por exportar-forms-a-json.gs
+  document.getElementById("admin-json-file")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const texto = await file.text();
+      const parsed = JSON.parse(texto);
+      const tests = Array.isArray(parsed) ? parsed : parsed.tests;
+      if (!Array.isArray(tests) || tests.length === 0) {
+        mostrarAviso("El archivo JSON no contiene una lista válida de tests.", "error");
+        return;
+      }
+      state.jsonPendiente = tests;
+      const btnSubir = document.getElementById("admin-btn-subir-json");
+      btnSubir.textContent = `Subir ${tests.length} tests a Firestore`;
+      btnSubir.classList.remove("hidden");
+      mostrarAviso(`Listo para subir ${tests.length} tests del archivo JSON.`, "info");
+    } catch (err) {
+      mostrarAviso("Archivo JSON inválido: " + err.message, "error");
+    }
+  });
+
+  document.getElementById("admin-btn-subir-json")?.addEventListener("click", async () => {
+    if (!state.jsonPendiente) return;
+    const btn = document.getElementById("admin-btn-subir-json");
+    btn.disabled = true;
+    let subidos = 0;
+    try {
+      for (const t of state.jsonPendiente) {
+        await setDoc(doc(db, "tests", t.id), {
+          ...t,
+          actualizadoEl: serverTimestamp()
+        });
+        subidos++;
+        btn.textContent = `Subiendo ${subidos}/${state.jsonPendiente.length}...`;
+      }
+      mostrarAviso(`¡${subidos} tests subidos a Firestore correctamente!`, "ok");
+      state.jsonPendiente = null;
+      btn.classList.add("hidden");
+      cargarListaTestsAdmin();
+    } catch (err) {
+      mostrarAviso("Error al subir JSON: " + err.message, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("admin-tests-list")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-admin-probar-test]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-admin-probar-test");
+    window.abrirTestFirebase(id, id, null);
+  });
+});
+
+// Escuchar cambios de sesión en tiempo real
+onAuthStateChanged(auth, async (user) => {
+  state.user = user;
+  await verificarEstadoAlumno(user);
+  actualizarUIAuth();
+  if (user) {
+    cargarProgresoNube();
+    if (state.isAdmin) cargarPanelAdmin();
+  }
+});

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Online para TCAE SCS · +1.500 Preguntas y 20 Simulacros Oficiales</title>
-  <meta name="description" content="Consigue tu plaza de TCAE en el Servicio Canario de Salud. Más de 1.500 preguntas tipo test, 24 tests por temas y 20 simulacros de examen del temario oficial del SCS. Prueba gratis el Tema 1 y el Simulacro 1.">
+  <title>Test Online para TCAE SCS · +2.500 Preguntas, Legislación y 20 Simulacros Oficiales</title>
+  <meta name="description" content="Consigue tu plaza de TCAE en el Servicio Canario de Salud. Más de 2.500 preguntas tipo test: 24 temas específicos, 8 bloques de Legislación Común (400 preguntas con explicación BOE) y 20 simulacros oficiales (100 + 10 reserva). Prueba gratis el Tema 1 y el Simulacro 1.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F5E8C">
   <link rel="canonical" href="https://www.tcaetestonlinescs.com/">
@@ -16,7 +16,7 @@
   <meta property="og:title" content="Test Online para TCAE SCS · Temario Oficial y Simulacros">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.tcaetestonlinescs.com/">
-  <meta property="og:description" content="Prepara las oposiciones de TCAE en el Servicio Canario de Salud con más de 1.500 preguntas tipo test, 24 temas y 20 simulacros de examen. Prueba gratis ahora.">
+  <meta property="og:description" content="Prepara las oposiciones de TCAE en el Servicio Canario de Salud con más de 2.500 preguntas tipo test: 24 temas, 8 bloques de Legislación Común (400 preguntas) y 20 simulacros oficiales de 100 + 10 reserva.">
   <meta property="og:image" content="https://www.tcaetestonlinescs.com/img/Portada.jpg">
   <meta property="og:locale" content="es_ES">
 
@@ -119,13 +119,13 @@
         "@type": "WebSite",
         "name": "Test Online para TCAE SCS",
         "url": "https://www.tcaetestonlinescs.com/",
-        "description": "Plataforma de preparación de oposiciones de Técnico en Cuidados Auxiliares de Enfermería (TCAE) del Servicio Canario de Salud con más de 1.500 preguntas tipo test, 24 tests por unidades y 20 simulacros.",
+        "description": "Plataforma de preparación de oposiciones de Técnico en Cuidados Auxiliares de Enfermería (TCAE) del Servicio Canario de Salud con más de 2.500 preguntas tipo test, 24 tests por unidades, 8 bloques de Legislación Común (400 preguntas) y 20 simulacros oficiales de 100 + 10 reserva.",
         "inLanguage": "es"
       },
       {
         "@type": "Course",
         "name": "Tests Online y Simulacros Oposiciones TCAE Servicio Canario de Salud (SCS)",
-        "description": "Colección de 24 cuestionarios por unidades de 50 preguntas y 20 simulacros de examen basados en el temario oficial del Servicio Canario de la Salud.",
+        "description": "Colección de 24 cuestionarios por unidades de 50 preguntas, 8 bloques de Legislación Común SCS (400 preguntas con explicación BOE) y 20 simulacros oficiales (100 preguntas + 10 de reserva).",
         "provider": {
           "@type": "Organization",
           "name": "Test Online para TCAE SCS",
@@ -163,7 +163,7 @@
             "name": "¿Puedo repetir los tests y simulacros todas las veces que quiera?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Durante todo el año de acceso puedes realizar y repetir tanto los 24 cuestionarios por temas (50 preguntas cada uno) como los 20 simulacros sin límite de intentos, desde el móvil, tablet u ordenador."
+              "text": "Sí. Durante todo el año de acceso puedes realizar y repetir los 24 cuestionarios por temas (50 preguntas cada uno), los 8 bloques de Legislación Común (400 preguntas con explicación) y los 20 simulacros oficiales (100 + 10 reserva) sin límite de intentos, desde móvil, tablet u ordenador."
             }
           },
           {
@@ -234,12 +234,35 @@
           <a href="#ventajas" data-nav-link="ventajas" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Ventajas</a>
           <a href="#demo" data-nav-link="demo" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Mini-Test</a>
           <a href="#temas" data-nav-link="temas" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">24 Temas</a>
+          <a href="#legislacion" data-nav-link="legislacion" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Legislación</a>
           <a href="#simulacros" data-nav-link="simulacros" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">20 Simulacros</a>
           <a href="#faq" data-nav-link="faq" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Dudas</a>
+          <a id="nav-admin-link" href="#admin" data-nav-link="admin" class="hidden nav-pill px-3.5 py-2 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 font-bold transition-colors">⚙️ Admin</a>
         </nav>
 
-        <!-- Botón CTA derecha + Menú hamburguesa móvil -->
+        <!-- Botón CTA derecha + Login Google + Menú hamburguesa móvil -->
         <div class="flex items-center gap-2.5">
+          <!-- Botón Iniciar sesión con Google -->
+          <button
+            id="fb-auth-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition-all"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.29a12 12 0 0 0 0 10.78l3.99-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>
+            <span class="hidden sm:inline">Entrar con Google</span>
+            <span class="sm:hidden">Entrar</span>
+          </button>
+
+          <!-- Caja de usuario autenticado -->
+          <div id="fb-user-box" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="hidden xl:block text-right leading-tight max-w-[160px]">
+              <div id="fb-user-name" class="font-bold text-slate-800 truncate"></div>
+              <span id="fb-user-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold"></span>
+            </div>
+            <button id="fb-logout-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 font-semibold">
+              Salir
+            </button>
+          </div>
           <!-- Indicador compacto de progreso del alumno (visible si ha marcado temas) -->
           <a
             id="header-progress-pill"
@@ -285,8 +308,10 @@
       <a href="#ventajas" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Ventajas y método</a>
       <a href="#demo" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Mini-Test interactivo</a>
       <a href="#temas" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Tests por temas (24)</a>
+      <a href="#legislacion" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Legislación común (8 bloques · 400 preg.)</a>
       <a href="#simulacros" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Simulacros de examen (20)</a>
       <a href="#faq" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-scs-light hover:text-scs-dark">Preguntas frecuentes</a>
+      <a id="mobile-nav-admin-link" href="#admin" class="hidden mobile-link block px-3.5 py-2.5 rounded-xl text-base font-bold text-amber-800 bg-amber-50 hover:bg-amber-100">⚙️ Panel Administrador</a>
       <div class="pt-2.5 flex flex-col gap-2">
         <a href="#acceso" data-ga-event="clic_solicitar_acceso" data-ga-ubicacion="menu_movil" class="mobile-link block w-full text-center bg-scs-dark hover:bg-scs-darker text-white font-semibold px-4 py-3 rounded-xl shadow-sm transition-colors">
           Solicitar acceso completo · 25 €
@@ -313,15 +338,15 @@
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Entrena desde cualquier dispositivo con una plataforma limpia, sin anuncios y estructurada al 100 % sobre el <strong class="text-slate-800 font-semibold">temario oficial del SCS</strong>: corrección al instante, guardado en la nube e intentos ilimitados.
+              Entrena directamente en esta web con más de <strong class="text-slate-800 font-semibold">2.500 preguntas tipo test</strong> sobre el <strong class="text-slate-800 font-semibold">temario oficial del SCS</strong>: 24 temas específicos, 8 bloques de <strong class="text-slate-800 font-semibold">Legislación Común</strong> (400 preguntas con explicación) y 20 simulacros oficiales (100 + 10 reserva).
             </p>
 
             <!-- Botones de prueba gratuita -->
             <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSfy2Z3UrpyB8CeJMxJ_7aKP8-XF3cGXsGG9X7WWo5FVYhVg0A/viewform?usp=sharing&ouid=116189079231090752712"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#temas"
+                data-firebase-test="tema-01"
+                data-test-titulo="Tema 01 · Prevención de Riesgos Laborales (Ley 31/1995)"
                 data-ga-event="probar_tema_gratis"
                 data-ga-tema="01"
                 data-ga-ubicacion="portada"
@@ -335,9 +360,9 @@
               </a>
 
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLScJpvrPzlB_rHaxUzphahFFlrmEfOUbgQL4SptSk4IgF8ecpA/viewform?usp=sharing&ouid=116189079231090752712"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#simulacros"
+                data-firebase-test="simulacro-01"
+                data-test-titulo="Simulacro 1 · Convocatoria Oficial (100 + 10 reserva)"
                 data-ga-event="probar_simulacro_gratis"
                 data-ga-simulacro="1"
                 data-ga-ubicacion="portada"
@@ -401,21 +426,21 @@
         <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
           <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-card flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-scs-light text-scs-dark flex items-center justify-center shrink-0 font-display font-extrabold text-base">
-              +1.5k
+              +2.5k
             </div>
             <div>
-              <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">+1.500</div>
+              <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">+2.500</div>
               <div class="text-xs sm:text-sm text-slate-500 mt-1">Preguntas tipo test</div>
             </div>
           </div>
 
           <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-card flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-teal-50 text-accent flex items-center justify-center shrink-0 font-display font-extrabold text-base">
-              24
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-accent flex items-center justify-center shrink-0 font-display font-extrabold text-sm">
+              24+8
             </div>
             <div>
-              <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">24 Temas</div>
-              <div class="text-xs sm:text-sm text-slate-500 mt-1">50 preguntas por unidad</div>
+              <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">24 Temas + Leg.</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">50 preg./tema + 400 Legislación</div>
             </div>
           </div>
 
@@ -425,7 +450,7 @@
             </div>
             <div>
               <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">20 Simulacros</div>
-              <div class="text-xs sm:text-sm text-slate-500 mt-1">Preparación de oposiciones SCS</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">100 preg. + 10 reserva (oficial)</div>
             </div>
           </div>
 
@@ -463,9 +488,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tests por unidades</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">24 Temas + 8 de Legislación</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Repasa cada uno de los 24 temas con cuestionarios exhaustivos de 50 preguntas centrados estrictamente en el temario oficial.
+              Repasa los 24 temas específicos TCAE (50 preguntas cada uno) y los 8 bloques de Legislación Común SCS (400 preguntas con explicación legal).
             </p>
           </div>
 
@@ -476,9 +501,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Simulacros de examen</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Simulacros oficiales (100 + 10)</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              20 simulacros completos mezclando preguntas de todo el temario, enfocados a la preparación de oposiciones del SCS.
+              20 simulacros completos según convocatoria oficial: 100 preguntas + 10 de reserva mezclando Legislación y temario específico TCAE.
             </p>
           </div>
 
@@ -502,9 +527,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Más de 1.500 preguntas tipo test</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Más de 2.500 preguntas tipo test</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Incluidas las publicadas por el Servicio Canario de Salud (BOC nº 255, de 29 de diciembre de 2022) y preguntas de repaso exhaustivo.
+              Incluidas las publicadas por el Servicio Canario de Salud (BOC nº 255), 400 preguntas oficiales de Legislación y repaso exhaustivo por bloques.
             </p>
           </div>
 
@@ -580,7 +605,7 @@
                 <div>
                   <h3 class="font-display font-bold text-slate-900 text-base">Pago único de 25 € y activación &lt; 24 h</h3>
                   <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                    Activamos tus permisos en los 24 temas y los 20 simulacros durante <strong class="text-slate-800">12 meses completos</strong> sin límite de intentos.
+                    Activamos tus permisos en los 24 temas, los 8 bloques de Legislación y los 20 simulacros oficiales durante <strong class="text-slate-800">12 meses completos</strong> sin límite de intentos.
                   </p>
                 </div>
               </li>
@@ -646,13 +671,13 @@
                   ¡Excelente repaso!
                 </h3>
                 <p id="quiz-summary-desc" class="text-sm text-slate-600 max-w-md mx-auto">
-                  Así de rápido y claro podrás practicar con más de 1.500 preguntas del temario oficial del SCS.
+                  Así de rápido y claro podrás practicar con más de 2.500 preguntas del temario oficial y Legislación del SCS.
                 </p>
                 <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="https://docs.google.com/forms/d/e/1FAIpQLSfy2Z3UrpyB8CeJMxJ_7aKP8-XF3cGXsGG9X7WWo5FVYhVg0A/viewform?usp=sharing&ouid=116189079231090752712"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#temas"
+                    data-firebase-test="tema-01"
+                    data-test-titulo="Tema 01 · Prevención de Riesgos Laborales (Ley 31/1995)"
                     data-ga-event="probar_tema_gratis"
                     data-ga-tema="01"
                     data-ga-ubicacion="minitest_final"
@@ -796,6 +821,37 @@
       </div>
     </section>
 
+    <!-- ==================== SECCIÓN LEGISLACIÓN COMÚN (8 BLOQUES · 400 PREGUNTAS) ==================== -->
+    <section id="legislacion" data-tab-panel="legislacion" class="hidden py-12 sm:py-16 bg-[#F8FAFC] border-t border-slate-200/80 animate-fade-up">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">Temario Común SCS · 400 preguntas con explicación</span>
+            <h2 class="mt-2.5 font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Tests de Legislación Oficial (8 bloques)
+            </h2>
+            <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
+              Prepara toda la parte legislativa exigida en el Servicio Canario de Salud: 8 cuestionarios específicos de <strong class="text-slate-800">50 preguntas cada uno</strong>, todos con <strong class="text-slate-800">explicación detallada del artículo legal</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm lg:w-80 shrink-0">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-slate-700">Mi progreso en Legislación</span>
+              <span id="progreso-leg-texto" class="text-amber-700">0 de 8 bloques</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="progreso-leg-barra" class="h-full bg-gradient-to-r from-amber-500 to-free rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="grid-legislacion" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tarjetas de los 8 bloques de legislación inyectadas por JS -->
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== SECCIÓN SIMULACROS DE EXAMEN ==================== -->
     <section id="simulacros" data-tab-panel="simulacros" class="hidden py-12 sm:py-16 bg-white border-t border-slate-200/80 animate-fade-up">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -803,10 +859,10 @@
           <div class="max-w-3xl">
             <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-accent text-xs font-bold uppercase tracking-wider">Práctica real de oposición</span>
             <h2 class="mt-2.5 font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-              Simulacros de examen para la preparación de oposiciones SCS
+              Simulacros oficiales de examen (100 preguntas + 10 de reserva)
             </h2>
             <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
-              Entrena con 20 exámenes completos para medir tu ritmo, afianzar conceptos clave y ganar seguridad el día de la prueba oficial.
+              Entrena con 20 simulacros diseñados según la convocatoria oficial: <strong class="text-slate-800">100 preguntas titulares + 10 de reserva</strong>, combinando bloque de <strong class="text-slate-800">Legislación</strong> (Constitución, TREBEP, normativa laboral e igualdad) y <strong class="text-slate-800">temario específico TCAE</strong>.
             </p>
           </div>
 
@@ -851,9 +907,9 @@
 
             <div class="relative z-10 mt-6 flex flex-wrap items-center gap-4">
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLScJpvrPzlB_rHaxUzphahFFlrmEfOUbgQL4SptSk4IgF8ecpA/viewform?usp=sharing&ouid=116189079231090752712"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#simulacros"
+                data-firebase-test="simulacro-01"
+                data-test-titulo="Simulacro 1 · Convocatoria Oficial (100 + 10 reserva)"
                 data-ga-event="probar_simulacro_gratis"
                 data-ga-simulacro="1"
                 data-ga-ubicacion="destacado_simulacros"
@@ -864,7 +920,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                 </svg>
               </a>
-              <span class="text-xs text-slate-500">Se abre en una pestaña nueva con corrección instantánea</span>
+              <span class="text-xs text-slate-500">Se abre directamente aquí · Modo Estudio o Examen Real (100 + 10 reserva)</span>
             </div>
           </div>
         </div>
@@ -931,7 +987,7 @@
               </span>
             </summary>
             <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-              Sí. Durante todo el año de acceso puedes realizar y repetir tanto los 24 cuestionarios por temas (50 preguntas cada uno) como los 20 simulacros sin límite de intentos, desde el móvil, tablet u ordenador.
+              Sí. Durante todo el año de acceso puedes realizar y repetir los 24 cuestionarios por temas (50 preguntas cada uno), los 8 bloques de Legislación Común (400 preguntas con explicación legal) y los 20 simulacros oficiales (100 + 10 reserva) sin límite de intentos, desde el móvil, tablet u ordenador.
             </div>
           </details>
 
@@ -968,6 +1024,100 @@
       </div>
     </section>
 
+    <!-- ==================== PANEL PRIVADO DE ADMINISTRADOR (SOLO ADMIN) ==================== -->
+    <section id="admin" data-tab-panel="admin" class="hidden py-12 sm:py-16 bg-[#F8FAFC] border-t border-slate-200/80 animate-fade-up">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase">Panel Administrador · Firebase Real</span>
+              <h2 class="mt-2 font-display font-extrabold text-2xl text-slate-900">Gestión de alumnos autorizados (25 € / año)</h2>
+              <p class="text-sm text-slate-500 mt-1">Añade el correo Gmail de un alumno y tendrá acceso inmediato durante 12 meses a todos los tests y simulacros.</p>
+            </div>
+            <div class="text-right">
+              <div id="admin-alumnos-count" class="font-display font-extrabold text-3xl text-scs-dark">0</div>
+              <div class="text-xs text-slate-500">alumnos activos</div>
+            </div>
+          </div>
+
+          <form id="admin-form-alumno" class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="admin-email-input"
+              type="email"
+              required
+              placeholder="Correo Gmail del alumno (ej: opositor@gmail.com)"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-scs-main/30"
+            >
+            <button type="submit" class="px-6 py-3 rounded-xl bg-free hover:bg-emerald-600 text-white text-sm font-bold shadow-sm whitespace-nowrap">
+              + Activar acceso 1 año
+            </button>
+          </form>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Correo Gmail</th>
+                  <th class="px-4 py-3">Estado</th>
+                  <th class="px-4 py-3">Caduca el</th>
+                  <th class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-alumnos-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bloque de importación de Tests JSON a Firestore -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-slate-900">Banco de tests en Firestore</h3>
+              <p class="text-sm text-slate-500 mt-1">Sube aquí el archivo <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">tests_tcae_scs_export.json</code> generado con tu script exportador o carga el Tema 01 de ejemplo para probarlo ahora mismo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="admin-btn-cargar-ejemplo" type="button" class="px-4 py-2.5 rounded-xl bg-scs-dark hover:bg-scs-darker text-white text-xs sm:text-sm font-bold shadow-sm">
+                ⚡ Cargar Tema 01 de ejemplo
+              </button>
+              <button id="admin-btn-subir-legislacion" type="button" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                ⚖️ Subir 400 preg. de Legislación SCS
+              </button>
+            </div>
+          </div>
+
+          <!-- Generador de Simulacro Oficial (100 + 10 reserva) -->
+          <form id="admin-form-generar-simulacro" class="p-4 rounded-2xl bg-scs-soft border border-scs-main/20 flex flex-col md:flex-row items-stretch md:items-end gap-3">
+            <div class="flex-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-scs-dark mb-1">🧩 Generador de Simulacro Oficial (100 + 10 reserva)</div>
+              <p class="text-xs text-slate-600">Combina automáticamente preguntas del bloque de Legislación y de tus Temas TCAE subidos en Firestore.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-semibold text-slate-700">
+                Simulacro nº
+                <input id="admin-sim-num" type="number" min="1" max="20" value="1" class="mt-1 block w-20 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
+              </label>
+              <label class="text-xs font-semibold text-slate-700">
+                Preg. Legislación
+                <input id="admin-sim-leg" type="number" min="0" max="60" value="20" class="mt-1 block w-24 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
+              </label>
+              <button type="submit" class="mt-5 px-4 py-2.5 rounded-xl bg-scs-dark hover:bg-scs-darker text-white text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">
+                Generar 100+10
+              </button>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="admin-json-file" type="file" accept=".json" class="text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-scs-light file:text-scs-dark hover:file:bg-sky-100">
+            <button id="admin-btn-subir-json" type="button" class="hidden px-5 py-2.5 rounded-xl bg-free hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm">
+              Subir tests a Firestore
+            </button>
+          </div>
+
+          <div id="admin-tests-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== SECCIÓN DE ACCESO Y CONTACTO (CTA FINAL MEJORADO) ==================== -->
     <section id="acceso" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -989,17 +1139,17 @@
               </h2>
 
               <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
-                ¿Aún no lo has probado? Recuerda que tienes el <strong class="text-white">Tema 1 y el Simulacro 1 totalmente gratis</strong>. Cuando quieras activar los 24 temas y los 20 simulacros, envíanos tu correo de Gmail.
+                ¿Aún no lo has probado? Recuerda que tienes el <strong class="text-white">Tema 1 y el Simulacro 1 totalmente gratis</strong>. Cuando quieras activar los 24 temas, los 8 bloques de Legislación y los 20 simulacros oficiales, envíanos tu correo de Gmail.
               </p>
 
               <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-sky-50 pt-1">
                 <li class="flex items-center gap-2">
                   <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span>24 tests por unidades (1.200 preg.)</span>
+                  <span>24 temas TCAE + 8 bloques Legislación</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span>20 simulacros completos SCS</span>
+                  <span>20 simulacros oficiales (100 + 10 reserva)</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -1081,6 +1231,119 @@
     </section>
   </main>
 
+  <!-- ==================== VISOR INTERACTIVO DE TESTS (FIREBASE) ==================== -->
+  <div id="fb-quiz-overlay" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto my-4 sm:my-8 bg-white rounded-3xl border border-slate-200 shadow-2xl p-5 sm:p-8 relative">
+      <button id="fb-quiz-close" type="button" aria-label="Cerrar visor" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">
+        ✕
+      </button>
+
+      <!-- Pantalla 1: Elegir modo -->
+      <div id="fb-quiz-mode-screen" class="space-y-6 py-4 text-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-scs-light text-scs-dark text-xs font-bold uppercase">Plataforma TCAE SCS</span>
+          <h2 id="fb-mode-title" class="mt-3 font-display font-extrabold text-2xl text-slate-900"></h2>
+          <p id="fb-mode-meta" class="text-sm text-slate-500 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto">
+          <button id="fb-start-estudio" type="button" class="p-5 rounded-2xl border-2 border-scs-dark/25 hover:border-scs-dark bg-scs-soft/60 hover:bg-scs-light/70 transition-all space-y-1.5">
+            <div class="font-display font-extrabold text-base text-scs-dark">📘 Modo Estudio</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Corrige cada pregunta al instante con explicación y sin límite de tiempo.</p>
+          </button>
+
+          <button id="fb-start-examen" type="button" class="p-5 rounded-2xl border-2 border-amber-300/70 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 transition-all space-y-1.5">
+            <div class="font-display font-extrabold text-base text-amber-900">⏱️ Modo Examen Real</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Con temporizador, navegador de preguntas, marcador de dudas y nota final sobre 10.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pantalla 2: Pregunta en curso -->
+      <div id="fb-quiz-play-screen" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 pr-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="fb-q-mode-badge" class="px-3 py-1 rounded-full bg-scs-dark text-white text-xs font-bold">Modo Estudio</span>
+            <span id="fb-q-topic" class="text-xs sm:text-sm font-semibold text-scs-main"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="fb-q-timer" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-mono font-bold"></span>
+            <span id="fb-q-counter" class="text-xs font-bold text-slate-500"></span>
+          </div>
+        </div>
+
+        <!-- Bolitas clicables -->
+        <div id="fb-q-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="fb-q-text" class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-snug"></h3>
+          <button id="fb-btn-flag" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500">🚩 Dudosa</button>
+        </div>
+
+        <div id="fb-q-options" class="space-y-3"></div>
+        <div id="fb-q-explanation" class="hidden"></div>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <span id="fb-q-live-status" class="text-xs font-semibold text-slate-500"></span>
+          <div class="flex items-center gap-2">
+            <button id="fb-btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-semibold">← Anterior</button>
+            <button id="fb-btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-scs-dark hover:bg-scs-darker text-white text-xs sm:text-sm font-bold shadow-sm">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla 3: Resultados -->
+      <div id="fb-quiz-result-screen" class="hidden space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-800 mx-auto flex flex-col items-center justify-center font-display font-extrabold">
+            <span id="fb-res-nota" class="text-2xl leading-none">0.0</span>
+            <span class="text-[10px] font-semibold uppercase mt-0.5">sobre 10</span>
+          </div>
+          <h3 id="fb-res-titulo" class="font-display font-extrabold text-xl text-slate-900"></h3>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><div id="fb-res-ok" class="font-extrabold text-xl text-emerald-700">0</div><div class="text-xs font-semibold text-emerald-800">Aciertos</div></div>
+          <div class="p-3 rounded-2xl bg-red-50 border border-red-200"><div id="fb-res-err" class="font-extrabold text-xl text-red-700">0</div><div class="text-xs font-semibold text-red-800">Fallos</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div id="fb-res-blank" class="font-extrabold text-xl text-slate-700">0</div><div class="text-xs font-semibold text-slate-600">En blanco</div></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="fb-btn-repasar-fallos" type="button" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm">🔁 Repasar fallos</button>
+          <button id="fb-btn-repetir" type="button" class="px-5 py-3 rounded-xl bg-scs-dark text-white text-sm font-bold">Repetir test</button>
+          <button id="fb-btn-volver" type="button" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Cerrar</button>
+        </div>
+
+        <div id="fb-res-review" class="space-y-2.5 pt-4 border-t border-slate-100 max-h-96 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE ACCESO RESTRINGIDO ==================== -->
+  <div id="fb-modal-bloqueo" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-scs-light text-scs-dark flex items-center justify-center text-xl">🔒</div>
+      <div>
+        <h3 id="fb-modal-bloqueo-titulo" class="font-display font-extrabold text-lg text-slate-900">Contenido exclusivo para alumnos</h3>
+        <p id="fb-modal-bloqueo-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button id="fb-modal-btn-google" type="button" class="w-full py-3 rounded-xl bg-scs-dark hover:bg-scs-darker text-white font-bold text-sm shadow-sm">
+          Iniciar sesión con Google
+        </button>
+        <a href="#acceso" onclick="document.getElementById('fb-modal-bloqueo').classList.add('hidden')" class="block w-full text-center py-2.5 rounded-xl bg-scs-light text-scs-dark font-semibold text-sm">
+          Solicitar acceso completo · 25 € / año
+        </a>
+        <button id="fb-modal-btn-cerrar" type="button" class="w-full py-2 rounded-xl text-slate-500 hover:bg-slate-100 text-xs font-semibold">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="fb-toast" class="hidden"></div>
+
   <!-- ==================== BOTÓN VOLVER ARRIBA ==================== -->
   <button
     id="btn-volver-arriba"
@@ -1106,6 +1369,7 @@
           <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
           <a href="#demo" class="hover:text-white transition-colors">Mini-Test</a>
           <a href="#temas" class="hover:text-white transition-colors">Temas</a>
+          <a href="#legislacion" class="hover:text-white transition-colors">Legislación</a>
           <a href="#simulacros" class="hover:text-white transition-colors">Simulacros</a>
           <a href="#faq" class="hover:text-white transition-colors">Preguntas frecuentes</a>
           <a href="mailto:tcaetestonline@gmail.com" data-ga-event="solicitar_acceso_email" data-ga-metodo="mailto" data-ga-ubicacion="pie_pagina" class="hover:text-white transition-colors">Contacto</a>
@@ -1391,6 +1655,18 @@
       { num: 20, gratis: false, url: "https://docs.google.com/forms/d/e/1FAIpQLSe8YUbeoiA39El1gwDe8CHn_eppaceMUiUrJ9NolJAlUCkG4w/viewform?usp=sharing&ouid=116189079231090752712" }
     ];
 
+    // Datos de los 8 bloques oficiales de Legislación SCS (50 preguntas cada uno = 400 preguntas)
+    const legislacionData = [
+      { id: "leg-ce-1978", codigo: "L1", titulo: "Constitución Española de 1978", detalle: "Título Preliminar, derechos fundamentales, protección de la salud, Gobierno, Cortes y organización territorial." },
+      { id: "leg-estatuto-canarias", codigo: "L2", titulo: "Estatuto de Autonomía de Canarias (LO 1/2018)", detalle: "Instituciones canarias, Parlamento, Gobierno de Canarias, Cabildos y competencias en sanidad." },
+      { id: "leg-lgs-1986", codigo: "L3", titulo: "Ley 14/1986, General de Sanidad", detalle: "Principios generales del Sistema Nacional de Salud, derechos y deberes, Áreas de Salud y competencias." },
+      { id: "leg-losc-1994", codigo: "L4", titulo: "Ley 11/1994, de Ordenación Sanitaria de Canarias", detalle: "Estructura del Servicio Canario de la Salud, Zonas Básicas de Salud, Gerencias y Plan de Salud de Canarias." },
+      { id: "leg-estatuto-marco-2003", codigo: "L5", titulo: "Ley 55/2003, del Estatuto Marco", detalle: "Personal estatutario de los servicios de salud: clasificación, derechos, deberes, permisos, situaciones y régimen disciplinario." },
+      { id: "leg-autonomia-paciente-2002", codigo: "L6", titulo: "Ley 41/2002, de Autonomía del Paciente", detalle: "Consentimiento informado, historia clínica, derecho a la información asistencial e instrucciones previas." },
+      { id: "leg-igualdad-violencia", codigo: "L7", titulo: "Igualdad y Violencia de Género", detalle: "LO 3/2007 de Igualdad efectiva, Ley 1/2010 Canaria de Igualdad y LO 1/2004 contra la Violencia de Género." },
+      { id: "leg-prl-proteccion-datos", codigo: "L8", titulo: "PRL (Ley 31/1995) y Protección de Datos", detalle: "Prevención de riesgos laborales y protección de datos personales sanitarios (LO 3/2018 y RGPD)." }
+    ];
+
     // Preguntas del Mini-Test interactivo de demostración
     const demoQuizData = [
       {
@@ -1434,6 +1710,7 @@
     // ==================== GESTIÓN DE PROGRESO EN LOCALSTORAGE ====================
     const STORAGE_KEY_TEMAS = "tcae_scs_temas_hechos_v1";
     const STORAGE_KEY_SIMS = "tcae_scs_sims_hechos_v1";
+    const STORAGE_KEY_LEG = "tcae_scs_leg_hechos_v1";
 
     function cargarSet(clave) {
       try {
@@ -1448,10 +1725,22 @@
       try {
         localStorage.setItem(clave, JSON.stringify([...conjunto]));
       } catch (e) {}
+      if (typeof window.__guardarProgresoEnNube === "function") {
+        window.__guardarProgresoEnNube([...temasCompletados], [...simsCompletados]);
+      }
     }
+
+    window.__sincronizarProgresoDesdeNube = function (datos) {
+      if (Array.isArray(datos.temas)) temasCompletados = new Set(datos.temas);
+      if (Array.isArray(datos.simulacros)) simsCompletados = new Set(datos.simulacros);
+      actualizarBarrasProgreso();
+      renderTemas();
+      renderSimulacros();
+    };
 
     let temasCompletados = cargarSet(STORAGE_KEY_TEMAS);
     let simsCompletados = cargarSet(STORAGE_KEY_SIMS);
+    let legCompletados = cargarSet(STORAGE_KEY_LEG);
 
     function actualizarBarrasProgreso() {
       const numTemas = temasCompletados.size;
@@ -1463,6 +1752,13 @@
       const pctSims = Math.round((numSims / simulacrosData.length) * 100);
       document.getElementById("progreso-sim-texto").textContent = `${numSims} de ${simulacrosData.length} realizados`;
       document.getElementById("progreso-sim-barra").style.width = `${pctSims}%`;
+
+      const numLeg = legCompletados.size;
+      const pctLeg = Math.round((numLeg / legislacionData.length) * 100);
+      const legTxt = document.getElementById("progreso-leg-texto");
+      const legBar = document.getElementById("progreso-leg-barra");
+      if (legTxt) legTxt.textContent = `${numLeg} de ${legislacionData.length} bloques`;
+      if (legBar) legBar.style.width = `${pctLeg}%`;
 
       const totalHechos = numTemas + numSims;
       const btnReset = document.getElementById("btn-reset-progreso");
@@ -1605,6 +1901,8 @@
                   href="${tema.url}"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-firebase-test="tema-${tema.num}"
+                  data-test-titulo="Tema ${tema.num} · ${tema.titulo}"
                   data-ga-event="${tema.gratis ? 'probar_tema_gratis' : 'clic_test_tema'}"
                   data-ga-tema="${tema.num}"
                   data-ga-ubicacion="tarjeta_tema"
@@ -1619,6 +1917,66 @@
         `;
       }).join("");
     }
+
+    // ==================== RENDERIZADO DE LOS 8 BLOQUES DE LEGISLACIÓN ====================
+    const gridLegislacion = document.getElementById("grid-legislacion");
+
+    function renderLegislacion() {
+      if (!gridLegislacion) return;
+      gridLegislacion.innerHTML = legislacionData.map((bloque) => {
+        const hecho = legCompletados.has(bloque.id);
+        return `
+          <article class="bg-white rounded-2xl border ${hecho ? 'border-emerald-300' : 'border-slate-200/90'} shadow-card hover:shadow-card-hover transition-all p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-900">${bloque.codigo}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">50 preg.</span>
+                </div>
+                <button
+                  type="button"
+                  data-toggle-leg="${bloque.id}"
+                  class="px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                    hecho
+                      ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                      : "bg-slate-50 hover:bg-slate-100 text-slate-500 border-slate-200"
+                  }"
+                >
+                  ${hecho ? "✓ Hecho" : "○ Marcar"}
+                </button>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 leading-snug mb-2">
+                ${bloque.titulo}
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ${bloque.detalle}
+              </p>
+            </div>
+
+            <a
+              href="#legislacion"
+              data-firebase-test="${bloque.id}"
+              data-test-titulo="Legislación · ${bloque.titulo}"
+              class="w-full inline-flex items-center justify-center gap-2 bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors"
+            >
+              <span>Hacer test</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    gridLegislacion?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-leg]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-toggle-leg");
+      if (legCompletados.has(id)) legCompletados.delete(id);
+      else legCompletados.add(id);
+      guardarSet(STORAGE_KEY_LEG, legCompletados);
+      actualizarBarrasProgreso();
+      renderLegislacion();
+    });
 
     // ==================== RENDERIZADO DE LA PARRILLA DE 20 SIMULACROS ====================
     const gridSimulacros = document.getElementById("grid-simulacros");
@@ -1655,6 +2013,8 @@
                 href="${sim.url}"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-firebase-test="simulacro-${String(sim.num).padStart(2, '0')}"
+                data-test-titulo="Simulacro ${sim.num}"
                 data-ga-event="probar_simulacro_gratis"
                 data-ga-simulacro="${sim.num}"
                 data-ga-ubicacion="parrilla_simulacros"
@@ -1662,7 +2022,7 @@
               >
                 <div>
                   <div class="font-display font-extrabold text-base">Simulacro ${sim.num}</div>
-                  <span class="text-xs text-emerald-700 font-medium">Acceso libre</span>
+                  <span class="text-xs text-emerald-700 font-medium">100 + 10 reserva · Libre</span>
                 </div>
                 <span class="w-8 h-8 rounded-xl bg-free text-white group-hover:translate-x-0.5 flex items-center justify-center transition-transform shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
@@ -1677,13 +2037,15 @@
         return `
           <div class="bg-white border ${hecho ? 'border-emerald-300' : 'border-slate-200/90'} hover:border-scs-main/50 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-slate-400">Examen completo</span>
+              <span class="text-[11px] font-semibold text-slate-400">100 + 10 reserva</span>
               ${botonCheck}
             </div>
             <a
               href="${sim.url}"
               target="_blank"
               rel="noopener noreferrer"
+              data-firebase-test="simulacro-${String(sim.num).padStart(2, '0')}"
+              data-test-titulo="Simulacro ${sim.num}"
               data-ga-event="clic_test_simulacro"
               data-ga-simulacro="${sim.num}"
               data-ga-ubicacion="parrilla_simulacros"
@@ -1960,8 +2322,10 @@
     ].filter(Boolean);
     const panelesSecundarios = {
       temas: document.getElementById("temas"),
+      legislacion: document.getElementById("legislacion"),
       simulacros: document.getElementById("simulacros"),
-      faq: document.getElementById("faq")
+      faq: document.getElementById("faq"),
+      admin: document.getElementById("admin")
     };
 
     let vistaActiva = "inicio";
@@ -2004,7 +2368,7 @@
 
     function navegarPorHash(hash, hacerScroll = true) {
       const id = (hash || "#inicio").replace(/^#/, "");
-      if (id === "temas" || id === "simulacros" || id === "faq") {
+      if (id === "temas" || id === "legislacion" || id === "simulacros" || id === "faq" || id === "admin") {
         activarVista(id, null, hacerScroll);
       } else if (id === "ventajas" || id === "demo") {
         activarVista("inicio", id, hacerScroll);
@@ -2018,10 +2382,10 @@
       }
     }
 
-    // Interceptar clics en enlaces internos (#inicio, #ventajas, #demo, #temas, #simulacros, #faq, #acceso)
+    // Interceptar clics en enlaces internos (#inicio, #ventajas, #demo, #temas, #legislacion, #simulacros, #faq, #acceso)
     document.addEventListener("click", (e) => {
       const enlace = e.target.closest('a[href^="#"]');
-      if (!enlace) return;
+      if (!enlace || enlace.hasAttribute("data-firebase-test")) return;
       const hash = enlace.getAttribute("href");
       if (!hash || hash === "#") return;
       e.preventDefault();
@@ -2113,11 +2477,25 @@
       registrarEventoGA(nombreEvento, parametros);
     });
 
+    // Interceptar apertura de tests para usar el visor integrado de Firebase
+    document.addEventListener("click", (e) => {
+      const enlaceTest = e.target.closest("[data-firebase-test]");
+      if (!enlaceTest || typeof window.abrirTestFirebase !== "function") return;
+      e.preventDefault();
+      window.abrirTestFirebase(
+        enlaceTest.getAttribute("data-firebase-test"),
+        enlaceTest.getAttribute("data-test-titulo") || "",
+        enlaceTest.getAttribute("href")
+      );
+    });
+
     // Inicialización
     actualizarBarrasProgreso();
     renderQuizQuestion();
     renderTemas();
+    renderLegislacion();
     renderSimulacros();
   </script>
+  <script type="module" src="firebase/app-firebase.js"></script>
 </body>
 </html>
