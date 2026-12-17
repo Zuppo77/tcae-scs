@@ -211,51 +211,50 @@
     <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-scs-dark via-accent to-free transition-[width] duration-100" style="width: 0%;"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-[76px]">
+      <div class="flex items-center justify-between gap-3 h-16 md:h-[74px]">
         <!-- Logo y marca -->
-        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
-          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-scs-dark to-scs-darker flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform relative overflow-hidden">
+        <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-scs-dark to-scs-darker flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform relative overflow-hidden shrink-0">
             <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-sm bg-amber-400"></span>
             <span class="font-display font-extrabold text-white text-sm tracking-tight">SCS</span>
           </div>
-          <div class="leading-tight">
-            <span class="block font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
+          <div class="leading-tight whitespace-nowrap">
+            <span class="block font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">
               Test Online <span class="text-scs-dark">TCAE SCS</span>
             </span>
             <span class="hidden sm:block text-[11px] font-medium text-slate-500">
-              Temario Oficial · Servicio Canario de la Salud
+              Temario Oficial SCS
             </span>
           </div>
         </a>
 
-        <!-- Enlaces de navegación (Escritorio) -->
-        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600" aria-label="Navegación principal">
-          <a href="#inicio" data-nav-link="inicio" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Inicio</a>
-          <a href="#ventajas" data-nav-link="ventajas" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Ventajas</a>
-          <a href="#demo" data-nav-link="demo" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Mini-Test</a>
-          <a href="#temas" data-nav-link="temas" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">24 Temas</a>
-          <a href="#legislacion" data-nav-link="legislacion" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Legislación</a>
-          <a href="#simulacros" data-nav-link="simulacros" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">20 Simulacros</a>
-          <a href="#faq" data-nav-link="faq" class="nav-pill px-3.5 py-2 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors">Dudas</a>
-          <a id="nav-admin-link" href="#admin" data-nav-link="admin" class="hidden nav-pill px-3.5 py-2 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 font-bold transition-colors">⚙️ Admin</a>
+        <!-- Enlaces de navegación (Escritorio en una sola línea) -->
+        <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] font-medium text-slate-600 whitespace-nowrap" aria-label="Navegación principal">
+          <a href="#inicio" data-nav-link="inicio" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Inicio</a>
+          <a href="#ventajas" data-nav-link="ventajas" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Ventajas</a>
+          <a href="#demo" data-nav-link="demo" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Mini-Test</a>
+          <a href="#temas" data-nav-link="temas" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Temas</a>
+          <a href="#legislacion" data-nav-link="legislacion" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Legislación</a>
+          <a href="#simulacros" data-nav-link="simulacros" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Simulacros</a>
+          <a href="#faq" data-nav-link="faq" class="nav-pill px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-scs-dark hover:bg-scs-soft transition-colors whitespace-nowrap">Dudas</a>
+          <a id="nav-admin-link" href="#admin" data-nav-link="admin" class="hidden nav-pill px-2.5 py-1.5 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 font-bold transition-colors whitespace-nowrap">⚙️ Admin</a>
         </nav>
 
         <!-- Botón CTA derecha + Login Google + Menú hamburguesa móvil -->
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
           <!-- Botón Iniciar sesión con Google -->
           <button
             id="fb-auth-btn"
             type="button"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-all whitespace-nowrap"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.29a12 12 0 0 0 0 10.78l3.99-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>
-            <span class="hidden sm:inline">Entrar con Google</span>
-            <span class="sm:hidden">Entrar</span>
+            <span class="hidden sm:inline">Entrar</span>
           </button>
 
           <!-- Caja de usuario autenticado -->
-          <div id="fb-user-box" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div class="hidden xl:block text-right leading-tight max-w-[160px]">
+          <div id="fb-user-box" class="hidden items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="hidden 2xl:block text-right leading-tight max-w-[140px]">
               <div id="fb-user-name" class="font-bold text-slate-800 truncate"></div>
               <span id="fb-user-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold"></span>
             </div>
@@ -263,12 +262,13 @@
               Salir
             </button>
           </div>
+
           <!-- Indicador compacto de progreso del alumno (visible si ha marcado temas) -->
           <a
             id="header-progress-pill"
             href="#temas"
             title="Tu progreso guardado en este dispositivo"
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
+            class="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
           >
             <svg class="w-3.5 h-3.5 text-free" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span id="header-progress-text">0/44 hechos</span>
@@ -278,9 +278,9 @@
             href="#acceso"
             data-ga-event="clic_solicitar_acceso"
             data-ga-ubicacion="barra_superior"
-            class="hidden sm:inline-flex items-center gap-2 bg-scs-dark hover:bg-scs-darker text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all"
+            class="hidden sm:inline-flex items-center gap-1.5 bg-scs-dark hover:bg-scs-darker text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm hover:shadow-md transition-all whitespace-nowrap"
           >
-            <span>Acceso completo · 25 €</span>
+            <span>Acceso · 25 €</span>
           </a>
 
           <!-- Botón menú móvil -->
