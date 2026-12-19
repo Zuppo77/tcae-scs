@@ -395,24 +395,42 @@
               <!-- Halo decorativo trasero -->
               <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-scs-dark/15 via-accent/10 to-amber-400/15 blur-xl -z-10"></div>
 
-              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/90 bg-white">
-                <img
-                  src="img/Portada.jpg"
-                  alt="Profesionales de TCAE frente al edificio del Servicio Canario de la Salud"
-                  decoding="async"
-                  class="w-full h-auto object-cover"
-                  onerror="this.src='https://placehold.co/1280x720/0F5E8C/FFFFFF?text=Test+Online+TCAE+SCS'"
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-950">
+                <video
+                  id="hero-promo-video"
+                  playsinline
+                  preload="metadata"
+                  poster="img/portada-video.jpg"
+                  class="w-full aspect-video object-cover block"
                 >
-                <!-- Gradiente inferior sutil para legibilidad de insignia sobre foto -->
-                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/75 via-slate-900/30 to-transparent pointer-events-none"></div>
+                  <source src="video/promo-tcae-scs.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de vídeo HTML5.
+                </video>
 
-                <!-- Cinta informativa integrada en la base de la imagen -->
-                <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                <!-- Botón central elegante para reproducir el vídeo sobre la portada -->
+                <button
+                  id="hero-play-overlay"
+                  type="button"
+                  aria-label="Reproducir vídeo de presentación (26 segundos)"
+                  class="group absolute inset-0 flex flex-col items-center justify-center bg-slate-950/25 hover:bg-slate-950/35 transition-colors cursor-pointer"
+                >
+                  <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 group-hover:bg-white text-scs-dark shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5.14v14l11-7-11-7z"/>
+                    </svg>
+                  </span>
+                  <span class="mt-3 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs sm:text-sm font-bold shadow-lg border border-white/15">
+                    ▶ Ver presentación (26 s)
+                  </span>
+                </button>
+
+                <!-- Gradiente inferior sutil y cinta informativa (se oculta al reproducir) -->
+                <div id="hero-video-ribbon" class="absolute inset-x-0 bottom-0 pt-10 pb-3 px-3 sm:pb-4 sm:px-4 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-transparent flex flex-wrap items-center justify-between gap-2 text-white pointer-events-none">
                   <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-free"></span>
                     <span>Corrección automática al enviar</span>
                   </div>
-                  <a href="#demo" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-scs-darker text-xs font-bold shadow-md transition-colors">
+                  <a href="#demo" class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-scs-darker text-xs font-bold shadow-md transition-colors">
                     <span>Hacer mini-test de 3 preguntas</span>
                     <span aria-hidden="true">↓</span>
                   </a>
@@ -2321,6 +2339,26 @@
       document.getElementById("ventajas"),
       document.getElementById("demo")
     ].filter(Boolean);
+
+    // Reproductor de vídeo integrado en la portada (Hero)
+    const heroVideo = document.getElementById("hero-promo-video");
+    const heroPlayOverlay = document.getElementById("hero-play-overlay");
+    const heroVideoRibbon = document.getElementById("hero-video-ribbon");
+
+    if (heroVideo && heroPlayOverlay) {
+      heroPlayOverlay.addEventListener("click", () => {
+        heroPlayOverlay.classList.add("hidden");
+        if (heroVideoRibbon) heroVideoRibbon.classList.add("hidden");
+        heroVideo.controls = true;
+        heroVideo.play().catch(() => {});
+      });
+
+      heroVideo.addEventListener("ended", () => {
+        heroVideo.controls = false;
+        heroPlayOverlay.classList.remove("hidden");
+        if (heroVideoRibbon) heroVideoRibbon.classList.remove("hidden");
+      });
+    }
     const panelesSecundarios = {
       temas: document.getElementById("temas"),
       legislacion: document.getElementById("legislacion"),
