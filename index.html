@@ -395,7 +395,7 @@
               <!-- Halo decorativo trasero -->
               <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-scs-dark/15 via-accent/10 to-amber-400/15 blur-xl -z-10"></div>
 
-              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-950">
+              <div id="hero-video-zone" class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-950 cursor-pointer">
                 <video
                   id="hero-promo-video"
                   playsinline
@@ -406,35 +406,6 @@
                   <source src="video/promo-tcae-scs.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de vídeo HTML5.
                 </video>
-
-                <!-- Botón central elegante para reproducir el vídeo sobre la portada -->
-                <button
-                  id="hero-play-overlay"
-                  type="button"
-                  aria-label="Reproducir vídeo de presentación (26 segundos)"
-                  class="group absolute inset-0 flex flex-col items-center justify-center bg-slate-950/25 hover:bg-slate-950/35 transition-colors cursor-pointer"
-                >
-                  <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 group-hover:bg-white text-scs-dark shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5.14v14l11-7-11-7z"/>
-                    </svg>
-                  </span>
-                  <span class="mt-3 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs sm:text-sm font-bold shadow-lg border border-white/15">
-                    ▶ Ver presentación (26 s)
-                  </span>
-                </button>
-
-                <!-- Gradiente inferior sutil y cinta informativa (se oculta al reproducir) -->
-                <div id="hero-video-ribbon" class="absolute inset-x-0 bottom-0 pt-10 pb-3 px-3 sm:pb-4 sm:px-4 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-transparent flex flex-wrap items-center justify-between gap-2 text-white pointer-events-none">
-                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/75 backdrop-blur-md border border-white/15 text-xs font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-free"></span>
-                    <span>Corrección automática al enviar</span>
-                  </div>
-                  <a href="#demo" class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-scs-darker text-xs font-bold shadow-md transition-colors">
-                    <span>Hacer mini-test de 3 preguntas</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -2340,23 +2311,33 @@
       document.getElementById("demo")
     ].filter(Boolean);
 
-    // Reproductor de vídeo integrado en la portada (Hero)
+    // Reproductor limpio en portada: se reproduce UNA sola vez al pasar el ratón por la zona (o tocar en móvil)
+    const heroVideoZone = document.getElementById("hero-video-zone");
     const heroVideo = document.getElementById("hero-promo-video");
-    const heroPlayOverlay = document.getElementById("hero-play-overlay");
-    const heroVideoRibbon = document.getElementById("hero-video-ribbon");
+    let heroVideoReproducido = false;
 
-    if (heroVideo && heroPlayOverlay) {
-      heroPlayOverlay.addEventListener("click", () => {
-        heroPlayOverlay.classList.add("hidden");
-        if (heroVideoRibbon) heroVideoRibbon.classList.add("hidden");
-        heroVideo.controls = true;
+    async function iniciarHeroVideoUnaVez() {
+      if (!heroVideo || heroVideoReproducido) return;
+      heroVideoReproducido = true;
+      heroVideo.controls = true;
+      try {
+        heroVideo.muted = false;
+        await heroVideo.play();
+      } catch (err) {
+        // Si el navegador bloquea sonido antes del primer clic, arranca en silencio y permite activar sonido con un clic
+        heroVideo.muted = true;
         heroVideo.play().catch(() => {});
-      });
+      }
+    }
 
-      heroVideo.addEventListener("ended", () => {
-        heroVideo.controls = false;
-        heroPlayOverlay.classList.remove("hidden");
-        if (heroVideoRibbon) heroVideoRibbon.classList.remove("hidden");
+    if (heroVideoZone && heroVideo) {
+      heroVideoZone.addEventListener("mouseenter", iniciarHeroVideoUnaVez);
+      heroVideoZone.addEventListener("click", () => {
+        if (!heroVideoReproducido) {
+          iniciarHeroVideoUnaVez();
+        } else if (heroVideo.muted) {
+          heroVideo.muted = false;
+        }
       });
     }
     const panelesSecundarios = {
