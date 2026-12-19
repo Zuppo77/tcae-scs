@@ -399,6 +399,7 @@
                 <video
                   id="hero-promo-video"
                   playsinline
+                  webkit-playsinline
                   preload="metadata"
                   poster="img/portada-video.jpg"
                   class="w-full aspect-video object-cover block"
@@ -406,6 +407,13 @@
                   <source src="video/promo-tcae-scs.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de vídeo HTML5.
                 </video>
+                <button
+                  id="hero-unmute-btn"
+                  type="button"
+                  class="hidden absolute top-3 right-3 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white text-xs font-bold shadow-lg backdrop-blur-md border border-white/20 transition-all"
+                >
+                  🔊 Activar sonido
+                </button>
               </div>
             </div>
           </div>
@@ -2311,9 +2319,10 @@
       document.getElementById("demo")
     ].filter(Boolean);
 
-    // Reproductor limpio en portada: se reproduce UNA sola vez al pasar el ratón por la zona (o tocar en móvil)
+    // Reproductor limpio en portada: se reproduce automáticamente UNA sola vez al verse en pantalla (móvil y PC)
     const heroVideoZone = document.getElementById("hero-video-zone");
     const heroVideo = document.getElementById("hero-promo-video");
+    const heroUnmuteBtn = document.getElementById("hero-unmute-btn");
     let heroVideoReproducido = false;
 
     async function iniciarHeroVideoUnaVez() {
@@ -2323,21 +2332,40 @@
       try {
         heroVideo.muted = false;
         await heroVideo.play();
+        if (heroUnmuteBtn) heroUnmuteBtn.classList.add("hidden");
       } catch (err) {
-        // Si el navegador bloquea sonido antes del primer clic, arranca en silencio y permite activar sonido con un clic
+        // En móvil o antes del primer clic, el navegador exige silenciar para autoplay; mostramos botón discreto para activar sonido
         heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
+        heroVideo.play().then(() => {
+          if (heroUnmuteBtn) heroUnmuteBtn.classList.remove("hidden");
+        }).catch(() => {});
       }
     }
 
     if (heroVideoZone && heroVideo) {
-      heroVideoZone.addEventListener("mouseenter", iniciarHeroVideoUnaVez);
-      heroVideoZone.addEventListener("click", () => {
-        if (!heroVideoReproducido) {
-          iniciarHeroVideoUnaVez();
-        } else if (heroVideo.muted) {
-          heroVideo.muted = false;
-        }
+      // Arranca automáticamente en cuanto el vídeo entra en pantalla (tanto en móvil como en ordenador)
+      const observerVideo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !heroVideoReproducido) {
+            iniciarHeroVideoUnaVez();
+            observerVideo.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+      observerVideo.observe(heroVideoZone);
+
+      heroUnmuteBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        heroVideo.muted = false;
+        heroUnmuteBtn.classList.add("hidden");
+      });
+
+      heroVideo.addEventListener("volumechange", () => {
+        if (!heroVideo.muted && heroUnmuteBtn) heroUnmuteBtn.classList.add("hidden");
+      });
+
+      heroVideo.addEventListener("ended", () => {
+        if (heroUnmuteBtn) heroUnmuteBtn.classList.add("hidden");
       });
     }
     const panelesSecundarios = {
