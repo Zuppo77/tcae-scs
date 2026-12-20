@@ -272,7 +272,7 @@ function abrirModalBloqueo(tituloTest) {
     if (btnGoogle) btnGoogle.classList.add("hidden");
   } else {
     if (descEl) {
-      descEl.innerHTML = `Este cuestionario pertenece al acceso completo (24 temas + 20 simulacros por pago único de <strong>25 €/año</strong>). Si ya eres alumno, inicia sesión con tu cuenta de Google.`;
+      descEl.innerHTML = `Este cuestionario pertenece al acceso completo (24 temas + 8 bloques de Legislación + 20 simulacros por pago único de <strong>25 €/año</strong>). Si ya eres alumno, inicia sesión con tu cuenta de Google.`;
     }
     if (btnGoogle) btnGoogle.classList.remove("hidden");
   }
@@ -428,7 +428,7 @@ function renderPreguntaVisor() {
           : "bg-sky-500 text-white";
       }
       const etiquetaBolita = state.preguntasActivas.length > 100 && i >= 100 ? `R${i - 99}` : `${i + 1}`;
-      return `<button type="button" data-jump="${i}" class="w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 transition-all ${color}">${etiquetaBolita}</button>`;
+      return `<button type="button" data-jump="${i}" class="w-full aspect-square max-w-[26px] mx-auto rounded-full text-[10px] font-bold flex items-center justify-center transition-all ${color}">${etiquetaBolita}</button>`;
     })
     .join("");
 

@@ -1282,8 +1282,8 @@
           </div>
         </div>
 
-        <!-- Bolitas clicables -->
-        <div id="fb-q-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+        <!-- Bolitas clicables (25 por fila en escritorio = 2 filas para 50 preg.; 10 por fila en móvil) -->
+        <div id="fb-q-dots" class="grid grid-cols-10 sm:grid-cols-[repeat(25,minmax(0,1fr))] gap-1.5 py-1"></div>
 
         <div class="flex items-start justify-between gap-3">
           <h3 id="fb-q-text" class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-snug"></h3>
