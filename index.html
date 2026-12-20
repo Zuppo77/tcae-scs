@@ -20,13 +20,26 @@
   <meta property="og:image" content="https://www.tcaetestonlinescs.com/img/Portada.jpg">
   <meta property="og:locale" content="es_ES">
 
-  <!-- Google Analytics original (G-VD5NGJ9M2Y) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VD5NGJ9M2Y"></script>
+  <!-- Google Analytics 4 (G-VD5NGJ9M2Y) · Carga condicional solo tras consentimiento de cookies -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-VD5NGJ9M2Y');
+    window.__gaCargado = false;
+    window.cargarGoogleAnalytics = function () {
+      if (window.__gaCargado) return;
+      window.__gaCargado = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-VD5NGJ9M2Y";
+      document.head.appendChild(s);
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-VD5NGJ9M2Y");
+    };
+    try {
+      if (localStorage.getItem("tcae_scs_cookies_v1") === "accepted") {
+        window.cargarGoogleAnalytics();
+      }
+    } catch (e) {}
   </script>
 
   <!-- Tipografía Plus Jakarta Sans e Inter -->
@@ -179,7 +192,7 @@
             "name": "¿El pago de 25 € es una suscripción que se renueva sola?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Es un pago único de 25 € por 12 meses completos de acceso. No pedimos tarjeta ni domiciliación bancaria, por lo que al terminar el año no se te cobrará ninguna renovación automática."
+              "text": "No. Es un pago único de 25 € por 12 meses completos de acceso, sin suscripción. No pedimos tarjeta ni domiciliación bancaria y no guardamos ningún dato de tu medio de pago, por lo que nunca se te cobrará nada más."
             }
           }
         ]
@@ -457,7 +470,7 @@
             </div>
             <div>
               <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none">25 € / año</div>
-              <div class="text-xs sm:text-sm text-slate-500 mt-1">Pago único, sin renovación</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">Pago único, sin suscripción</div>
             </div>
           </div>
         </div>
@@ -552,7 +565,7 @@
             </div>
             <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pago único de 25 €</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Acceso ilimitado durante 1 año completo (solo ~2 € al mes), sin cuotas recurrentes, sin tarjetas guardadas ni renovaciones automáticas.
+              Acceso ilimitado durante 1 año completo (solo ~2 € al mes), sin suscripción y sin guardar ningún dato bancario ni de tu medio de pago.
             </p>
           </div>
         </div>
@@ -1014,7 +1027,7 @@
               </span>
             </summary>
             <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-              No. Es un pago único de 25 € por 12 meses completos de acceso. No pedimos tarjeta ni domiciliación bancaria, por lo que al terminar el año no se te cobrará ninguna renovación automática.
+              No. Es un pago único de 25 € por 12 meses completos de acceso, <strong class="text-slate-800 font-semibold">sin suscripción</strong>. No pedimos tarjeta ni domiciliación bancaria y <strong class="text-slate-800 font-semibold">no guardamos ningún dato de tu medio de pago</strong>, por lo que nunca se te volverá a cobrar automáticamente.
             </div>
           </details>
         </div>
@@ -1341,6 +1354,21 @@
   <!-- Notificación flotante -->
   <div id="fb-toast" class="hidden"></div>
 
+  <!-- ==================== AVISO DISCRETO DE COOKIES (AEPD) ==================== -->
+  <div id="cookie-banner" role="dialog" aria-label="Preferencias de cookies" class="hidden fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-600">
+    <p class="leading-relaxed">
+      <strong class="text-slate-900">Privacidad y cookies:</strong> usamos cookies técnicas necesarias para los tests y, solo si aceptas, cookies analíticas (Google Analytics) para mejorar la web.
+    </p>
+    <div class="mt-3.5 flex items-center gap-2.5">
+      <button id="btn-cookies-rechazar" type="button" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition-colors">
+        Rechazar
+      </button>
+      <button id="btn-cookies-aceptar" type="button" class="flex-1 px-3.5 py-2 rounded-xl bg-scs-dark hover:bg-scs-darker text-white font-semibold shadow-sm transition-colors">
+        Aceptar
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== BOTÓN VOLVER ARRIBA ==================== -->
   <button
     id="btn-volver-arriba"
@@ -1369,6 +1397,7 @@
           <a href="#legislacion" class="hover:text-white transition-colors">Legislación</a>
           <a href="#simulacros" class="hover:text-white transition-colors">Simulacros</a>
           <a href="#faq" class="hover:text-white transition-colors">Preguntas frecuentes</a>
+          <button id="btn-config-cookies" type="button" class="hover:text-white transition-colors">Cookies</button>
           <a href="mailto:tcaetestonline@gmail.com" data-ga-event="solicitar_acceso_email" data-ga-metodo="mailto" data-ga-ubicacion="pie_pagina" class="hover:text-white transition-colors">Contacto</a>
         </div>
       </div>
@@ -2550,6 +2579,31 @@
         enlaceTest.getAttribute("data-test-titulo") || "",
         enlaceTest.getAttribute("href")
       );
+    });
+
+    // ==================== GESTIÓN DE CONSENTIMIENTO DE COOKIES (AEPD) ====================
+    const cookieBanner = document.getElementById("cookie-banner");
+    const COOKIE_KEY = "tcae_scs_cookies_v1";
+
+    try {
+      if (!localStorage.getItem(COOKIE_KEY) && cookieBanner) {
+        cookieBanner.classList.remove("hidden");
+      }
+    } catch (e) {}
+
+    document.getElementById("btn-cookies-aceptar")?.addEventListener("click", () => {
+      try { localStorage.setItem(COOKIE_KEY, "accepted"); } catch (e) {}
+      if (cookieBanner) cookieBanner.classList.add("hidden");
+      if (typeof window.cargarGoogleAnalytics === "function") window.cargarGoogleAnalytics();
+    });
+
+    document.getElementById("btn-cookies-rechazar")?.addEventListener("click", () => {
+      try { localStorage.setItem(COOKIE_KEY, "rejected"); } catch (e) {}
+      if (cookieBanner) cookieBanner.classList.add("hidden");
+    });
+
+    document.getElementById("btn-config-cookies")?.addEventListener("click", () => {
+      if (cookieBanner) cookieBanner.classList.remove("hidden");
     });
 
     // Inicialización
