@@ -2319,15 +2319,25 @@
       document.getElementById("demo")
     ].filter(Boolean);
 
-    // Reproductor limpio en portada: se reproduce automáticamente UNA sola vez al verse en pantalla (móvil y PC)
+    // Reproductor limpio en portada: se reproduce automáticamente solo en la PRIMERA visita del usuario (recordado en localStorage)
     const heroVideoZone = document.getElementById("hero-video-zone");
     const heroVideo = document.getElementById("hero-promo-video");
     const heroUnmuteBtn = document.getElementById("hero-unmute-btn");
-    let heroVideoReproducido = false;
+    const VIDEO_VISTO_KEY = "tcae_scs_hero_video_visto_v1";
+
+    let heroVideoYaVisto = false;
+    try {
+      heroVideoYaVisto = localStorage.getItem(VIDEO_VISTO_KEY) === "1";
+    } catch (e) {}
+
+    let heroVideoReproducido = heroVideoYaVisto;
 
     async function iniciarHeroVideoUnaVez() {
       if (!heroVideo || heroVideoReproducido) return;
       heroVideoReproducido = true;
+      try {
+        localStorage.setItem(VIDEO_VISTO_KEY, "1");
+      } catch (e) {}
       heroVideo.controls = true;
       try {
         heroVideo.muted = false;
@@ -2343,16 +2353,21 @@
     }
 
     if (heroVideoZone && heroVideo) {
-      // Arranca automáticamente en cuanto el vídeo entra en pantalla (tanto en móvil como en ordenador)
-      const observerVideo = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !heroVideoReproducido) {
-            iniciarHeroVideoUnaVez();
-            observerVideo.disconnect();
-          }
-        });
-      }, { threshold: 0.4 });
-      observerVideo.observe(heroVideoZone);
+      if (heroVideoYaVisto) {
+        // En segunda visita o posteriores no se reproduce solo, pero dejamos controles para que pueda darle a Play si quiere
+        heroVideo.controls = true;
+      } else {
+        // Primera visita: arranca automáticamente en cuanto el vídeo entra en pantalla
+        const observerVideo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !heroVideoReproducido) {
+              iniciarHeroVideoUnaVez();
+              observerVideo.disconnect();
+            }
+          });
+        }, { threshold: 0.4 });
+        observerVideo.observe(heroVideoZone);
+      }
 
       heroUnmuteBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
