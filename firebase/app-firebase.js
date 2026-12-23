@@ -235,9 +235,9 @@ function actualizarUIAuth() {
     }
   }
 
-  // Sincronizar tarjeta de alta 48h en la sección #acceso
+  // Sincronizar tarjeta de alta 48h en la sección #acceso (no autorrellenar si es la cuenta Admin)
   const inputGmailAlta = document.getElementById("alta-gmail");
-  if (inputGmailAlta && state.user?.email && !inputGmailAlta.value) {
+  if (inputGmailAlta && state.user?.email && !state.isAdmin && !inputGmailAlta.value) {
     inputGmailAlta.value = state.user.email;
   }
   actualizarCajaAlta48h();
