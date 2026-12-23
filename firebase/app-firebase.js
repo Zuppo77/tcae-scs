@@ -256,7 +256,7 @@ function actualizarCajaAlta48h() {
     formAlta.classList.add("hidden");
     boxActiva.classList.remove("hidden");
     if (state.estadoPago === "pendiente_bizum_24h") {
-      txtActiva.innerHTML = `Tu cuenta <strong>${state.user.email}</strong> ya tiene <strong>todo el temario y los 20 simulacros desbloqueados durante 24 horas</strong> (hasta el ${formatearFecha(state.caducaFecha)}). Te enviaremos a este correo las instrucciones para realizar el Bizum de <strong>25 €</strong> y dejar activado tu año completo.`;
+      txtActiva.innerHTML = `Tu cuenta <strong>${state.user.email}</strong> ya tiene <strong>todo el temario y los 20 simulacros desbloqueados durante 24 horas</strong> (hasta el ${formatearFecha(state.caducaFecha)}). Ya te hemos enviado a tu correo las instrucciones automáticas para realizar el Bizum de <strong>25 €</strong> y dejar activado tu año completo.`;
     } else {
       txtActiva.innerHTML = `Tu cuenta <strong>${state.user.email}</strong> tiene el <strong>acceso anual completo activo</strong> hasta el <strong>${formatearFecha(state.caducaFecha)}</strong>. ¡Mucho ánimo con el estudio!`;
     }
@@ -781,11 +781,21 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       // Si no ha iniciado sesión con Google (o inició con otra cuenta distinta a la escrita), autenticar con Google
       if (!state.user || (emailEscrito && state.user.email.toLowerCase() !== emailEscrito)) {
+        googleProvider.setCustomParameters(
+          emailEscrito ? { prompt: "select_account", login_hint: emailEscrito } : { prompt: "select_account" }
+        );
         const cred = await signInWithPopup(auth, googleProvider);
         state.user = cred.user;
       }
 
       const emailReal = state.user.email.toLowerCase();
+      if (emailReal === ADMIN_EMAIL.toLowerCase()) {
+        await verificarEstadoAlumno(state.user);
+        actualizarUIAuth();
+        mostrarAviso("Has elegido la cuenta de Administrador. Para probar como alumno, selecciona otro Gmail en la ventana de Google.", "error");
+        return;
+      }
+
       const refAlumno = doc(db, "alumnos", emailReal);
       const existente = await getDoc(refAlumno);
 
@@ -811,33 +821,30 @@ document.addEventListener("DOMContentLoaded", () => {
         caduca: Timestamp.fromDate(caduca24h)
       });
 
-      // Enviar aviso automático por correo al administrador (tcaetestonline@gmail.com)
+      // Enviar aviso automático a tcaetestonline@gmail.com + instrucciones Bizum automáticas al alumno (Google Apps Script)
+      if (btn) btn.textContent = "Enviando instrucciones a tu correo...";
       try {
-        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_EMAIL)}`, {
-          method: "POST",
-          keepalive: true,
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `🔔 Nueva alta 24h (Pendiente Bizum): ${nombre} ${apellidos}`,
-            _template: "table",
-            _captcha: "false",
-            name: `${nombre} ${apellidos}`,
-            email: emailReal,
-            Estado: "Acceso provisional 24 h activado · Pendiente Bizum (25 €)",
-            Caduca_24h: caduca24h.toLocaleString("es-ES"),
-            Panel_Admin: "https://www.tcaetestonlinescs.com/"
-          })
-        });
+        await fetch(
+          "https://script.google.com/macros/s/AKfycbxEn50kOR45Rbjw-qGhHeR1cCIy3ZRH_9TXDl7vPu-dhYN4RL5R0WR97wS1yMHYItAd/exec",
+          {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              clave: "tcae-scs-alta-24h",
+              nombre,
+              apellidos,
+              email: emailReal,
+              caduca: caduca24h.toLocaleString("es-ES")
+            })
+          }
+        );
       } catch (mailErr) {
-        console.warn("No se pudo enviar aviso por email:", mailErr);
+        console.warn("No se pudo llamar al script de correo:", mailErr);
       }
 
       await verificarEstadoAlumno(state.user);
       actualizarUIAuth();
-      mostrarAviso("¡Acceso completo activado durante 24 horas! Ya puedes hacer cualquier test.", "ok");
+      mostrarAviso("¡Acceso activado 24 h! Te acabamos de enviar al correo las instrucciones de Bizum.", "ok");
     } catch (err) {
       console.error(err);
       if (err.code === "permission-denied") {
