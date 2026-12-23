@@ -31,6 +31,8 @@ const state = {
   user: null,
   isAdmin: false,
   alumnoActivo: false,
+  estadoPago: null,
+  nombreAlumno: "",
   caducaFecha: null,
   testActual: null,
   modoActual: "estudio",
@@ -160,6 +162,8 @@ async function cerrarSesionGoogle() {
 async function verificarEstadoAlumno(user) {
   state.isAdmin = false;
   state.alumnoActivo = false;
+  state.estadoPago = null;
+  state.nombreAlumno = "";
   state.caducaFecha = null;
 
   if (!user || !user.email) return;
@@ -168,6 +172,7 @@ async function verificarEstadoAlumno(user) {
   if (email === ADMIN_EMAIL.toLowerCase()) {
     state.isAdmin = true;
     state.alumnoActivo = true;
+    state.estadoPago = "admin";
   }
 
   try {
@@ -175,11 +180,15 @@ async function verificarEstadoAlumno(user) {
     const snap = await getDoc(ref);
     if (snap.exists()) {
       const data = snap.data();
+      state.estadoPago = data.estadoPago || "pagado_anual";
+      state.nombreAlumno = [data.nombre, data.apellidos].filter(Boolean).join(" ");
       const ahora = new Date();
       const caduca = data.caduca && data.caduca.toDate ? data.caduca.toDate() : null;
       if (data.activo && caduca && caduca > ahora) {
         state.alumnoActivo = true;
         state.caducaFecha = caduca;
+      } else if (caduca && caduca <= ahora) {
+        state.estadoPago = "caducado_24h";
       }
     }
   } catch (err) {
@@ -214,6 +223,9 @@ function actualizarUIAuth() {
     if (state.isAdmin) {
       userBadge.textContent = "Admin";
       userBadge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase";
+    } else if (state.alumnoActivo && state.estadoPago === "pendiente_bizum_24h") {
+      userBadge.textContent = "Acceso 24 h (pendiente Bizum)";
+      userBadge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold";
     } else if (state.alumnoActivo) {
       userBadge.textContent = state.caducaFecha ? `Activo · ${formatearFecha(state.caducaFecha)}` : "Alumno activo";
       userBadge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold";
@@ -223,8 +235,35 @@ function actualizarUIAuth() {
     }
   }
 
+  // Sincronizar tarjeta de alta 48h en la sección #acceso
+  const inputGmailAlta = document.getElementById("alta-gmail");
+  if (inputGmailAlta && state.user?.email && !inputGmailAlta.value) {
+    inputGmailAlta.value = state.user.email;
+  }
+  actualizarCajaAlta48h();
+
   if (navAdmin) navAdmin.classList.toggle("hidden", !state.isAdmin);
   if (mobileNavAdmin) mobileNavAdmin.classList.toggle("hidden", !state.isAdmin);
+}
+
+function actualizarCajaAlta48h() {
+  const formAlta = document.getElementById("form-alta-48h");
+  const boxActiva = document.getElementById("alta-48h-confirmacion");
+  const txtActiva = document.getElementById("alta-48h-confirmacion-texto");
+  if (!formAlta || !boxActiva) return;
+
+  if (state.user && state.alumnoActivo && !state.isAdmin) {
+    formAlta.classList.add("hidden");
+    boxActiva.classList.remove("hidden");
+    if (state.estadoPago === "pendiente_bizum_24h") {
+      txtActiva.innerHTML = `Tu cuenta <strong>${state.user.email}</strong> ya tiene <strong>todo el temario y los 20 simulacros desbloqueados durante 24 horas</strong> (hasta el ${formatearFecha(state.caducaFecha)}). Te enviaremos a este correo las instrucciones para realizar el Bizum de <strong>25 €</strong> y dejar activado tu año completo.`;
+    } else {
+      txtActiva.innerHTML = `Tu cuenta <strong>${state.user.email}</strong> tiene el <strong>acceso anual completo activo</strong> hasta el <strong>${formatearFecha(state.caducaFecha)}</strong>. ¡Mucho ánimo con el estudio!`;
+    }
+  } else {
+    formAlta.classList.remove("hidden");
+    boxActiva.classList.add("hidden");
+  }
 }
 
 // ==================== PROGRESO EN LA NUBE ====================
@@ -576,14 +615,20 @@ async function cargarTablaAlumnos() {
     const snap = await getDocs(collection(db, "alumnos"));
     const lista = [];
     snap.forEach((d) => lista.push({ id: d.id, ...d.data() }));
-    lista.sort((a, b) => a.id.localeCompare(b.id));
+    // Mostrar primero los pendientes de Bizum 24h para gestionarlos de un vistazo
+    lista.sort((a, b) => {
+      const aPend = a.estadoPago === "pendiente_bizum_24h" ? 0 : 1;
+      const bPend = b.estadoPago === "pendiente_bizum_24h" ? 0 : 1;
+      if (aPend !== bPend) return aPend - bPend;
+      return a.id.localeCompare(b.id);
+    });
 
     const ahora = new Date();
     const activos = lista.filter((a) => a.activo && a.caduca && a.caduca.toDate() > ahora).length;
     if (contador) contador.textContent = activos;
 
     if (lista.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Todavía no has dado de alta ningún alumno. Añade el primero arriba.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Todavía no hay solicitudes ni alumnos dados de alta.</td></tr>`;
       return;
     }
 
@@ -591,18 +636,38 @@ async function cargarTablaAlumnos() {
       .map((a) => {
         const caducaDate = a.caduca && a.caduca.toDate ? a.caduca.toDate() : null;
         const vencido = caducaDate ? caducaDate <= ahora : true;
+        const esPendiente24h = a.estadoPago === "pendiente_bizum_24h";
+        const nombreCompleto = [a.nombre, a.apellidos].filter(Boolean).join(" ");
+
         const estadoHtml = !a.activo
           ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Pausado</span>`
           : vencido
-          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">Caducado</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Activo</span>`;
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">${esPendiente24h ? "24 h vencidas" : "Caducado"}</span>`
+          : esPendiente24h
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">⏳ Pendiente Bizum (24 h)</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Anual pagado</span>`;
+
+        const asuntoBizum = encodeURIComponent("Instrucciones pago Bizum (25 €) · Test Online TCAE SCS");
+        const cuerpoBizum = encodeURIComponent(
+          `Hola${a.nombre ? " " + a.nombre : ""},\n\nYa tienes activado tu acceso completo provisional de 24 horas en Test Online TCAE SCS (${a.id}).\n\nPara dejar activado tu acceso durante los 12 meses completos, puedes realizar el pago único de 25 € mediante Bizum al número: [ESCRIBE AQUÍ TU NÚMERO]\nConcepto: ${nombreCompleto || a.id}\n\nEn cuanto lo recibamos dejamos tu cuenta renovada por 1 año completo.\n¡Mucho ánimo con el estudio!`
+        );
+        const urlGmailRespuesta = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.id)}&su=${asuntoBizum}&body=${cuerpoBizum}`;
+
+        const botonesExtra24h = esPendiente24h
+          ? `<a href="${urlGmailRespuesta}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-1 rounded-lg bg-scs-light text-scs-dark text-xs font-bold hover:bg-sky-100">✉️ Enviar nº Bizum</a>
+             <button type="button" data-admin-confirmar-bizum="${a.id}" class="px-2.5 py-1 rounded-lg bg-free text-white text-xs font-bold hover:bg-emerald-600">✅ Confirmar 1 año</button>`
+          : "";
 
         return `
-          <tr>
-            <td class="px-4 py-3 font-semibold text-slate-800">${a.id}</td>
+          <tr class="${esPendiente24h && !vencido ? "bg-amber-50/40" : ""}">
+            <td class="px-4 py-3">
+              ${nombreCompleto ? `<div class="font-bold text-slate-900">${nombreCompleto}</div>` : ""}
+              <div class="font-medium text-slate-600 text-xs">${a.id}</div>
+            </td>
             <td class="px-4 py-3">${estadoHtml}</td>
-            <td class="px-4 py-3 text-slate-500">${formatearFecha(a.caduca)}</td>
+            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${formatearFecha(a.caduca)}</td>
             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+              ${botonesExtra24h}
               <button type="button" data-admin-toggle="${a.id}" data-activo="${a.activo ? "1" : "0"}" class="text-xs font-semibold text-scs-dark hover:underline">
                 ${a.activo ? "Pausar" : "Reactivar"}
               </button>
@@ -698,6 +763,69 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPreguntaVisor();
   });
 
+  // Formulario público de alta inmediata 48 horas (Nombre + Apellidos + Gmail)
+  document.getElementById("form-alta-48h")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById("alta-nombre")?.value.trim() || "";
+    const apellidos = document.getElementById("alta-apellidos")?.value.trim() || "";
+    const emailEscrito = (document.getElementById("alta-gmail")?.value.trim() || "").toLowerCase();
+
+    if (!nombre || !apellidos) {
+      mostrarAviso("Por favor, escribe tu nombre y apellidos.", "error");
+      return;
+    }
+
+    const btn = document.getElementById("btn-submit-alta-48h");
+    if (btn) { btn.disabled = true; btn.textContent = "Verificando cuenta de Google..."; }
+
+    try {
+      // Si no ha iniciado sesión con Google (o inició con otra cuenta distinta a la escrita), autenticar con Google
+      if (!state.user || (emailEscrito && state.user.email.toLowerCase() !== emailEscrito)) {
+        const cred = await signInWithPopup(auth, googleProvider);
+        state.user = cred.user;
+      }
+
+      const emailReal = state.user.email.toLowerCase();
+      const refAlumno = doc(db, "alumnos", emailReal);
+      const existente = await getDoc(refAlumno);
+
+      if (existente.exists()) {
+        await verificarEstadoAlumno(state.user);
+        actualizarUIAuth();
+        if (state.alumnoActivo) {
+          mostrarAviso("¡Tu cuenta ya tiene el acceso activado!", "ok");
+        } else {
+          mostrarAviso("Tu periodo inicial de 24 h ya fue utilizado. Escríbenos a tcaetestonline@gmail.com para activar tu año completo por Bizum.", "error");
+        }
+        return;
+      }
+
+      const caduca24h = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      await setDoc(refAlumno, {
+        nombre,
+        apellidos,
+        email: emailReal,
+        activo: true,
+        estadoPago: "pendiente_bizum_24h",
+        creadoEl: serverTimestamp(),
+        caduca: Timestamp.fromDate(caduca24h)
+      });
+
+      await verificarEstadoAlumno(state.user);
+      actualizarUIAuth();
+      mostrarAviso("¡Acceso completo activado durante 24 horas! Ya puedes hacer cualquier test.", "ok");
+    } catch (err) {
+      console.error(err);
+      if (err.code === "permission-denied") {
+        mostrarAviso("Falta publicar las nuevas reglas de Firestore (alumnos create 24h) en Firebase Console.", "error");
+      } else if (err.code !== "auth/popup-closed-by-user") {
+        mostrarAviso("No se pudo activar el acceso: " + err.message, "error");
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "⚡ Activar mi acceso ahora (24 h)"; }
+    }
+  });
+
   // Panel Admin: añadir alumno 1 año
   document.getElementById("admin-form-alumno")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -711,9 +839,10 @@ document.addEventListener("DOMContentLoaded", () => {
       await setDoc(doc(db, "alumnos", email), {
         email,
         activo: true,
+        estadoPago: "pagado_anual",
         creadoEl: serverTimestamp(),
         caduca: Timestamp.fromDate(unAno)
-      });
+      }, { merge: true });
       input.value = "";
       mostrarAviso(`Acceso activado para ${email} durante 1 año.`, "ok");
       cargarTablaAlumnos();
@@ -724,6 +853,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Panel Admin: acciones sobre alumnos
   document.getElementById("admin-alumnos-tbody")?.addEventListener("click", async (e) => {
+    const btnConfirmar = e.target.closest("[data-admin-confirmar-bizum]");
+    if (btnConfirmar) {
+      const email = btnConfirmar.getAttribute("data-admin-confirmar-bizum");
+      const unAno = new Date();
+      unAno.setFullYear(unAno.getFullYear() + 1);
+      await setDoc(doc(db, "alumnos", email), {
+        activo: true,
+        estadoPago: "pagado_anual",
+        caduca: Timestamp.fromDate(unAno),
+        confirmadoEl: serverTimestamp()
+      }, { merge: true });
+      mostrarAviso(`¡Bizum confirmado! ${email} tiene ahora 1 año completo de acceso.`, "ok");
+      cargarTablaAlumnos();
+      return;
+    }
+
     const btnToggle = e.target.closest("[data-admin-toggle]");
     if (btnToggle) {
       const email = btnToggle.getAttribute("data-admin-toggle");
