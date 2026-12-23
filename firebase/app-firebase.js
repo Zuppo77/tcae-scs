@@ -811,6 +811,30 @@ document.addEventListener("DOMContentLoaded", () => {
         caduca: Timestamp.fromDate(caduca24h)
       });
 
+      // Enviar aviso automático por correo al administrador (tcaetestonline@gmail.com)
+      try {
+        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_EMAIL)}`, {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `🔔 Nueva alta 24h (Pendiente Bizum): ${nombre} ${apellidos}`,
+            _template: "table",
+            _captcha: "false",
+            name: `${nombre} ${apellidos}`,
+            email: emailReal,
+            Estado: "Acceso provisional 24 h activado · Pendiente Bizum (25 €)",
+            Caduca_24h: caduca24h.toLocaleString("es-ES"),
+            Panel_Admin: "https://www.tcaetestonlinescs.com/"
+          })
+        });
+      } catch (mailErr) {
+        console.warn("No se pudo enviar aviso por email:", mailErr);
+      }
+
       await verificarEstadoAlumno(state.user);
       actualizarUIAuth();
       mostrarAviso("¡Acceso completo activado durante 24 horas! Ya puedes hacer cualquier test.", "ok");
