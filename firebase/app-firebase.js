@@ -26,6 +26,25 @@ const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
+// Endpoint de Google Apps Script (avisos de alta 24h, recordatorio 2h antes, caducidad 24h y confirmación anual)
+const GAS_CORREOS_URL =
+  "https://script.google.com/macros/s/AKfycbxEn50kOR45Rbjw-qGhHeR1cCIy3ZRH_9TXDl7vPu-dhYN4RL5R0WR97wS1yMHYItAd/exec";
+
+async function llamarScriptCorreo(datos) {
+  try {
+    await fetch(GAS_CORREOS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        clave: "tcae-scs-alta-24h",
+        ...datos
+      })
+    });
+  } catch (err) {
+    console.warn("No se pudo comunicar con el script de correo:", err);
+  }
+}
+
 // Estado global de sesión
 const state = {
   user: null,
@@ -655,7 +674,7 @@ async function cargarTablaAlumnos() {
 
         const botonesExtra24h = esPendiente24h
           ? `<a href="${urlGmailRespuesta}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-1 rounded-lg bg-scs-light text-scs-dark text-xs font-bold hover:bg-sky-100">✉️ Enviar nº Bizum</a>
-             <button type="button" data-admin-confirmar-bizum="${a.id}" class="px-2.5 py-1 rounded-lg bg-free text-white text-xs font-bold hover:bg-emerald-600">✅ Confirmar 1 año</button>`
+             <button type="button" data-admin-confirmar-bizum="${a.id}" data-nombre="${(a.nombre || "").replace(/"/g, "&quot;")}" class="px-2.5 py-1 rounded-lg bg-free text-white text-xs font-bold hover:bg-emerald-600">✅ Confirmar 1 año</button>`
           : "";
 
         return `
@@ -671,7 +690,7 @@ async function cargarTablaAlumnos() {
               <button type="button" data-admin-toggle="${a.id}" data-activo="${a.activo ? "1" : "0"}" class="text-xs font-semibold text-scs-dark hover:underline">
                 ${a.activo ? "Pausar" : "Reactivar"}
               </button>
-              <button type="button" data-admin-renovar="${a.id}" class="text-xs font-semibold text-emerald-700 hover:underline">+1 año</button>
+              <button type="button" data-admin-renovar="${a.id}" data-nombre="${(a.nombre || "").replace(/"/g, "&quot;")}" class="text-xs font-semibold text-emerald-700 hover:underline">+1 año</button>
               <button type="button" data-admin-borrar="${a.id}" class="text-xs font-semibold text-red-600 hover:underline">Borrar</button>
             </td>
           </tr>
@@ -821,26 +840,16 @@ document.addEventListener("DOMContentLoaded", () => {
         caduca: Timestamp.fromDate(caduca24h)
       });
 
-      // Enviar aviso automático a tcaetestonline@gmail.com + instrucciones Bizum automáticas al alumno (Google Apps Script)
+      // Enviar aviso inmediato a tcaetestonline@gmail.com + Bizum al alumno + programar recordatorio 2h antes y caducidad 24h
       if (btn) btn.textContent = "Enviando instrucciones a tu correo...";
-      try {
-        await fetch(
-          "https://script.google.com/macros/s/AKfycbxEn50kOR45Rbjw-qGhHeR1cCIy3ZRH_9TXDl7vPu-dhYN4RL5R0WR97wS1yMHYItAd/exec",
-          {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              clave: "tcae-scs-alta-24h",
-              nombre,
-              apellidos,
-              email: emailReal,
-              caduca: caduca24h.toLocaleString("es-ES")
-            })
-          }
-        );
-      } catch (mailErr) {
-        console.warn("No se pudo llamar al script de correo:", mailErr);
-      }
+      await llamarScriptCorreo({
+        accion: "alta_24h",
+        nombre,
+        apellidos,
+        email: emailReal,
+        caduca: caduca24h.toLocaleString("es-ES"),
+        caducaMs: caduca24h.getTime()
+      });
 
       await verificarEstadoAlumno(state.user);
       actualizarUIAuth();
@@ -875,7 +884,12 @@ document.addEventListener("DOMContentLoaded", () => {
         caduca: Timestamp.fromDate(unAno)
       }, { merge: true });
       input.value = "";
-      mostrarAviso(`Acceso activado para ${email} durante 1 año.`, "ok");
+      llamarScriptCorreo({
+        accion: "confirmar_anual",
+        email,
+        caducaAnual: formatearFecha(unAno)
+      });
+      mostrarAviso(`Acceso activado para ${email} durante 1 año (correo de confirmación enviado).`, "ok");
       cargarTablaAlumnos();
     } catch (err) {
       mostrarAviso("Error al activar alumno: " + err.message, "error");
@@ -887,6 +901,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnConfirmar = e.target.closest("[data-admin-confirmar-bizum]");
     if (btnConfirmar) {
       const email = btnConfirmar.getAttribute("data-admin-confirmar-bizum");
+      const nombre = btnConfirmar.getAttribute("data-nombre") || "";
       const unAno = new Date();
       unAno.setFullYear(unAno.getFullYear() + 1);
       await setDoc(doc(db, "alumnos", email), {
@@ -895,7 +910,13 @@ document.addEventListener("DOMContentLoaded", () => {
         caduca: Timestamp.fromDate(unAno),
         confirmadoEl: serverTimestamp()
       }, { merge: true });
-      mostrarAviso(`¡Bizum confirmado! ${email} tiene ahora 1 año completo de acceso.`, "ok");
+      llamarScriptCorreo({
+        accion: "confirmar_anual",
+        email,
+        nombre,
+        caducaAnual: formatearFecha(unAno)
+      });
+      mostrarAviso(`¡Bizum confirmado! ${email} tiene 1 año activo y ha recibido su correo de confirmación.`, "ok");
       cargarTablaAlumnos();
       return;
     }
@@ -913,10 +934,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnRenovar = e.target.closest("[data-admin-renovar]");
     if (btnRenovar) {
       const email = btnRenovar.getAttribute("data-admin-renovar");
+      const nombre = btnRenovar.getAttribute("data-nombre") || "";
       const unAno = new Date();
       unAno.setFullYear(unAno.getFullYear() + 1);
-      await setDoc(doc(db, "alumnos", email), { activo: true, caduca: Timestamp.fromDate(unAno) }, { merge: true });
-      mostrarAviso(`Renovado 1 año más para ${email}.`, "ok");
+      await setDoc(doc(db, "alumnos", email), {
+        activo: true,
+        estadoPago: "pagado_anual",
+        caduca: Timestamp.fromDate(unAno)
+      }, { merge: true });
+      llamarScriptCorreo({
+        accion: "confirmar_anual",
+        email,
+        nombre,
+        caducaAnual: formatearFecha(unAno)
+      });
+      mostrarAviso(`Renovado 1 año para ${email} y enviado correo de confirmación.`, "ok");
       cargarTablaAlumnos();
       return;
     }
@@ -926,6 +958,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = btnBorrar.getAttribute("data-admin-borrar");
       if (!confirm(`¿Eliminar el acceso de ${email}?`)) return;
       await deleteDoc(doc(db, "alumnos", email));
+      llamarScriptCorreo({
+        accion: "cancelar_avisos_24h",
+        email
+      });
       mostrarAviso(`Alumno ${email} eliminado.`, "info");
       cargarTablaAlumnos();
     }
