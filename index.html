@@ -1260,6 +1260,7 @@
 
                 <p class="text-[11px] text-slate-500 leading-relaxed text-center">
                   Se desbloquea toda la web al instante y dispones de <strong>24 h</strong> para abonar los 25 € por Bizum con las instrucciones que recibirás en tu correo.
+                  Al continuar aceptas la <button type="button" data-open-legal="privacidad" class="underline hover:text-scs-dark font-medium">Política de privacidad</button> y las <button type="button" data-open-legal="condiciones" class="underline hover:text-scs-dark font-medium">Condiciones de acceso</button>.
                 </p>
               </form>
 
@@ -1422,6 +1423,149 @@
     </svg>
   </button>
 
+  <!-- ==================== MODAL LEGAL (AVISO LEGAL, PRIVACIDAD RGPD Y CONDICIONES) ==================== -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Cabecera y pestañas legales -->
+      <div class="px-5 sm:px-7 pt-5 pb-4 border-b border-slate-100 bg-slate-50/70 space-y-3.5 shrink-0">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-scs-main">Información y Transparencia</span>
+            <h3 id="legal-modal-title" class="font-display font-extrabold text-lg sm:text-xl text-slate-900">Información Legal y Condiciones</h3>
+          </div>
+          <button id="legal-modal-close" type="button" aria-label="Cerrar ventana legal" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="tablist">
+          <button type="button" data-legal-tab="aviso" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-scs-dark text-white">
+            Aviso legal
+          </button>
+          <button type="button" data-legal-tab="privacidad" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white border border-slate-200 text-slate-600 hover:text-slate-900">
+            Privacidad (RGPD)
+          </button>
+          <button type="button" data-legal-tab="condiciones" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white border border-slate-200 text-slate-600 hover:text-slate-900">
+            Condiciones y desistimiento
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuerpo desplazable -->
+      <div class="p-5 sm:p-7 overflow-y-auto text-xs sm:text-sm text-slate-600 leading-relaxed space-y-4">
+        <!-- Panel 1: Aviso Legal -->
+        <div data-legal-panel="aviso" class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-scs-soft border border-scs-main/20 text-slate-700">
+            <strong class="text-slate-900">Plataforma y contacto oficial:</strong> Test Online para TCAE SCS (<span class="font-medium">www.tcaetestonlinescs.com</span>) · Atención y soporte al alumno: <a href="mailto:tcaetestonline@gmail.com" class="font-bold text-scs-dark underline">tcaetestonline@gmail.com</a> (Islas Canarias, España).
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">1. Independencia institucional</h4>
+            <p>
+              Esta plataforma es un recurso formativo privado e independiente dedicado al entrenamiento mediante cuestionarios tipo test para opositores. <strong>No guarda vinculación orgánica, patrocinio, convenio ni afiliación oficial</strong> con el Servicio Canario de la Salud (SCS), la Consejería de Sanidad ni el Gobierno de Canarias.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">2. Naturaleza del contenido y propiedad intelectual</h4>
+            <p>
+              Las referencias normativas y las preguntas procedentes de cuadernillos públicos publicados en boletines oficiales (BOC / BOE) se reproducen al amparo del artículo 13 de la Ley de Propiedad Intelectual. La recopilación, estructuración pedagógica, explicaciones razonadas, bloques comentados de legislación, simulacros de elaboración propia e interfaz de software son titularidad de la plataforma y se destinan exclusivamente al estudio personal del usuario registrado, quedando prohibida su reventa, extracción automatizada o difusión pública sin autorización.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">3. Actualización y soporte</h4>
+            <p>
+              Los contenidos se revisan conforme al temario vigente publicado en el Boletín Oficial de Canarias (última revisión: diciembre de 2026). Si detectas cualquier errata o cambio normativo en una pregunta, puedes comunicarlo directamente a <a href="mailto:tcaetestonline@gmail.com" class="font-semibold text-scs-dark underline">tcaetestonline@gmail.com</a> para su revisión prioritaria.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Política de Privacidad (RGPD) -->
+        <div data-legal-panel="privacidad" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+            <strong>Compromiso de privacidad:</strong> Solo pedimos los datos mínimos imprescindibles para activar tu cuenta de estudio. <strong>No guardamos tarjetas, cuentas bancarias ni datos de pago</strong>, ni enviamos publicidad ni cedemos tus datos a terceros.
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">1. Responsable y canal de privacidad</h4>
+            <p>
+              Responsable del tratamiento: <strong>Test Online para TCAE SCS</strong>. Correo de contacto para consultas y ejercicio de derechos RGPD / LOPDGDD: <a href="mailto:tcaetestonline@gmail.com" class="font-semibold text-scs-dark underline">tcaetestonline@gmail.com</a>.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">2. Datos tratados y finalidad</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Nombre, apellidos y dirección de Gmail</strong> (autenticada mediante Google Sign-In): utilizados exclusivamente para identificar tu cuenta, activar tu acceso provisional de 24 horas o anual de 12 meses y enviarte las instrucciones de acceso.</li>
+              <li><strong>Progreso de estudio</strong> (tests completados): guardado para que puedas consultar tu avance desde cualquier dispositivo (móvil, tablet u ordenador).</li>
+            </ul>
+            <p class="mt-1.5">
+              La base legal del tratamiento es la ejecución del servicio solicitado por el usuario (art. 6.1.b RGPD) y, en el caso de las cookies analíticas opcionales, su consentimiento expreso (art. 6.1.a RGPD).
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">3. Infraestructura técnica y cookies</h4>
+            <p>
+              La autenticación y la base de datos de progreso utilizan <strong>Google Firebase</strong> (Google Ireland Limited, servidores en la Unión Europea) y el alojamiento web estático se sirve a través de <strong>GitHub Pages</strong>. Solo si pulsas <em>«Aceptar»</em> en el banner de cookies se activa <strong>Google Analytics 4</strong> con fines estadísticos agregados; puedes cambiar tu elección en cualquier momento desde el enlace <em>«Cookies»</em> del pie de página.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">4. Conservación y derechos del alumno</h4>
+            <p>
+              Tus datos se conservan mientras mantengas activa tu cuenta de estudio. Puedes solicitar en cualquier momento el <strong>acceso, rectificación, supresión (borrado total de tu ficha y progreso), limitación u oposición</strong> escribiendo desde tu correo registrado a <a href="mailto:tcaetestonline@gmail.com" class="font-semibold text-scs-dark underline">tcaetestonline@gmail.com</a>. También tienes derecho a reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Condiciones de Acceso, Pago y Desistimiento -->
+        <div data-legal-panel="condiciones" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+            <strong>Resumen claro:</strong> Pago único de <strong>25 € mediante Bizum</strong> por <strong>12 meses completos</strong> de acceso. Sin suscripción, sin renovación automática y con prueba gratuita previa.
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">1. Prueba gratuita y acceso inmediato de 24 horas</h4>
+            <p>
+              Cualquier usuario puede probar gratis y sin registro el Mini-Test, el <strong>Tema 01 completo (50 preguntas)</strong> y el <strong>Simulacro 1 completo (100 + 10 reserva)</strong>. Además, al rellenar el formulario de alta con tu Gmail se desbloquea al instante toda la plataforma durante <strong>24 horas</strong> (una sola vez por cuenta). Si pasadas esas 24 horas decides no realizar el pago, el acceso completo se bloquea automáticamente <strong>sin ningún coste, deuda ni compromiso</strong>.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">2. Precio, forma de pago y duración</h4>
+            <p>
+              El acceso completo a los 24 cuestionarios por temas, 8 bloques de Legislación Común y 20 simulacros tiene un precio único final de <strong>25 €</strong> (impuestos incluidos), abonado mediante <strong>Bizum</strong> siguiendo las instrucciones enviadas a tu correo Gmail. Una vez confirmado el pago, tu cuenta queda activa durante <strong>12 meses naturales (365 días)</strong> con intentos ilimitados. Al finalizar el año el acceso simplemente expira, sin cobros automáticos.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">3. Uso personal de la cuenta</h4>
+            <p>
+              Las credenciales de acceso mediante Google son personales e intransferibles para la preparación individual del titular del correo registrado, no estando permitido el uso compartido simultáneo de una misma cuenta por varias personas.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base mb-1">4. Contenido digital y derecho de desistimiento</h4>
+            <p>
+              Dado que el alumno dispone de tests gratuitos abiertos y de 24 horas de acceso completo previo para evaluar íntegramente la plataforma antes de pagar, la confirmación del pago por Bizum conlleva la puesta a disposición inmediata de la totalidad del contenido digital no prestado en soporte material con consentimiento previo del usuario, por lo que resulta aplicable la excepción al derecho de desistimiento del <strong>artículo 103.m) del Real Decreto Legislativo 1/2007 (TRLGDCU)</strong>. Para cualquier incidencia con tu acceso o soporte técnico, escríbenos a <a href="mailto:tcaetestonline@gmail.com" class="font-semibold text-scs-dark underline">tcaetestonline@gmail.com</a> (tiempo habitual de respuesta inferior a 24 h).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie del modal -->
+      <div class="px-5 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-slate-500">Soporte directo: <strong class="text-slate-700">tcaetestonline@gmail.com</strong></span>
+        <button id="legal-modal-ok" type="button" class="px-4 py-2 rounded-xl bg-scs-dark hover:bg-scs-darker text-white text-xs font-bold">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PIE DE PÁGINA ==================== -->
   <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1438,16 +1582,22 @@
           <a href="#legislacion" class="hover:text-white transition-colors">Legislación</a>
           <a href="#simulacros" class="hover:text-white transition-colors">Simulacros</a>
           <a href="#faq" class="hover:text-white transition-colors">Preguntas frecuentes</a>
-          <button id="btn-config-cookies" type="button" class="hover:text-white transition-colors">Cookies</button>
           <a href="mailto:tcaetestonline@gmail.com" data-ga-event="solicitar_acceso_email" data-ga-metodo="mailto" data-ga-ubicacion="pie_pagina" class="hover:text-white transition-colors">Contacto</a>
         </div>
       </div>
 
-      <!-- Nota legal de independencia -->
-      <div class="mt-6 pt-6 border-t border-slate-800/80 text-center sm:text-left">
-        <p class="text-xs text-slate-400/90 leading-relaxed">
-          <strong class="text-slate-300 font-semibold">Aviso legal:</strong> Esta web es una plataforma privada e independiente de preparación de oposiciones y no guarda vinculación, patrocinio ni afiliación oficial con el Servicio Canario de la Salud (SCS) ni con el Gobierno de Canarias. El material se elabora con fines exclusivamente formativos a partir del temario oficial publicado en el Boletín Oficial de Canarias (BOC).
+      <!-- Nota legal de independencia + Enlaces legales (Paso 2 Auditoría) -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-4 text-center sm:text-left">
+        <p class="text-xs text-slate-400/90 leading-relaxed max-w-3xl">
+          <strong class="text-slate-300 font-semibold">Plataforma independiente:</strong> Esta web es un recurso privado de preparación de oposiciones y no guarda vinculación, patrocinio ni afiliación oficial con el Servicio Canario de la Salud (SCS) ni con el Gobierno de Canarias. Material formativo basado en el temario oficial del BOC.
         </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 shrink-0">
+          <button type="button" data-open-legal="aviso" class="hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors">Aviso legal</button>
+          <button type="button" data-open-legal="privacidad" class="hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors">Privacidad (RGPD)</button>
+          <button type="button" data-open-legal="condiciones" class="hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors">Condiciones de acceso</button>
+          <button id="btn-config-cookies" type="button" class="hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors">Cookies</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -2629,6 +2779,55 @@
       if (cookieBanner) cookieBanner.classList.remove("hidden");
     });
 
+    // ==================== VENTANA MODAL LEGAL (PASO 2 AUDITORÍA) ====================
+    const legalModal = document.getElementById("legal-modal");
+    function activarPestanaLegal(tabId) {
+      document.querySelectorAll("[data-legal-tab]").forEach((btn) => {
+        const activo = btn.getAttribute("data-legal-tab") === tabId;
+        btn.className = activo
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-scs-dark text-white shadow-sm"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white border border-slate-200 text-slate-600 hover:text-slate-900";
+      });
+      document.querySelectorAll("[data-legal-panel]").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.getAttribute("data-legal-panel") !== tabId);
+      });
+    }
+
+    function abrirModalLegal(tabId = "aviso") {
+      if (!legalModal) return;
+      activarPestanaLegal(tabId);
+      legalModal.classList.remove("hidden");
+    }
+
+    function cerrarModalLegal() {
+      if (legalModal) legalModal.classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const btnOpen = e.target.closest("[data-open-legal]");
+      if (btnOpen) {
+        e.preventDefault();
+        abrirModalLegal(btnOpen.getAttribute("data-open-legal") || "aviso");
+        return;
+      }
+      const btnTab = e.target.closest("[data-legal-tab]");
+      if (btnTab) {
+        activarPestanaLegal(btnTab.getAttribute("data-legal-tab"));
+        return;
+      }
+      if (e.target === legalModal) {
+        cerrarModalLegal();
+      }
+    });
+
+    document.getElementById("legal-modal-close")?.addEventListener("click", cerrarModalLegal);
+    document.getElementById("legal-modal-ok")?.addEventListener("click", cerrarModalLegal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && legalModal && !legalModal.classList.contains("hidden")) {
+        cerrarModalLegal();
+      }
+    });
+
     // Inicialización
     actualizarBarrasProgreso();
     renderQuizQuestion();
@@ -2636,6 +2835,6 @@
     renderLegislacion();
     renderSimulacros();
   </script>
-  <script type="module" src="firebase/app-firebase.js?v=20261223-5"></script>
+  <script type="module" src="firebase/app-firebase.js?v=20261225-1"></script>
 </body>
 </html>
