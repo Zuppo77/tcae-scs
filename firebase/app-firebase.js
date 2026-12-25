@@ -51,6 +51,7 @@ const state = {
   isAdmin: false,
   alumnoActivo: false,
   estadoPago: null,
+  primerNombre: "",
   nombreAlumno: "",
   caducaFecha: null,
   testActual: null,
@@ -185,6 +186,7 @@ async function verificarEstadoAlumno(user) {
   state.isAdmin = false;
   state.alumnoActivo = false;
   state.estadoPago = null;
+  state.primerNombre = "";
   state.nombreAlumno = "";
   state.caducaFecha = null;
 
@@ -202,15 +204,19 @@ async function verificarEstadoAlumno(user) {
     const snap = await getDoc(ref);
     if (snap.exists()) {
       const data = snap.data();
-      state.estadoPago = data.estadoPago || "pagado_anual";
+      const tipoPrevio = data.estadoPago || "pagado_anual";
+      state.estadoPago = tipoPrevio;
+      state.primerNombre = (data.nombre || "").trim();
       state.nombreAlumno = [data.nombre, data.apellidos].filter(Boolean).join(" ");
       const ahora = new Date();
       const caduca = data.caduca && data.caduca.toDate ? data.caduca.toDate() : null;
-      if (data.activo && caduca && caduca > ahora) {
+      if (!data.activo) {
+        state.estadoPago = "pausado";
+      } else if (caduca && caduca > ahora) {
         state.alumnoActivo = true;
         state.caducaFecha = caduca;
       } else if (caduca && caduca <= ahora) {
-        state.estadoPago = "caducado_24h";
+        state.estadoPago = tipoPrevio === "pendiente_bizum_24h" ? "caducado_24h" : "caducado_anual";
       }
     }
   } catch (err) {
@@ -353,18 +359,51 @@ function abrirModalBloqueo(tituloTest) {
   const tituloEl = document.getElementById("fb-modal-bloqueo-titulo");
   const descEl = document.getElementById("fb-modal-bloqueo-desc");
   const btnGoogle = document.getElementById("fb-modal-btn-google");
+  const btnAcceso = document.getElementById("fb-modal-btn-acceso");
 
   if (tituloEl) tituloEl.textContent = tituloTest || "Contenido exclusivo para alumnos";
+  const saludo = state.primerNombre ? `¡Hola, <strong>${state.primerNombre}</strong>!` : "¡Hola!";
+
   if (state.user && !state.alumnoActivo) {
-    if (descEl) {
-      descEl.innerHTML = `Has iniciado sesión como <strong>${state.user.email}</strong>, pero tu acceso anual (25 €/año) aún no está activado. Escríbenos para activarlo en menos de 24 h.`;
-    }
     if (btnGoogle) btnGoogle.classList.add("hidden");
+
+    if (state.estadoPago === "caducado_24h") {
+      if (descEl) {
+        descEl.innerHTML = `${saludo} Tu periodo gratuito de prueba de 24 horas con <strong>${state.user.email}</strong> ha finalizado al quedar pendiente el pago de la inscripción anual (<strong>25 €</strong>).<br><br>No te preocupes, <strong>todo tu progreso sigue guardado</strong>. Puedes completar el pago por Bizum con las instrucciones que te enviamos por correo (y si ya lo has realizado, escríbenos para activarte el año completo enseguida).`;
+      }
+      if (btnAcceso) {
+        const asunto = encodeURIComponent("Confirmación Bizum acceso anual · Test Online TCAE SCS");
+        const cuerpo = encodeURIComponent(`Hola,\n\nQuería activar mi acceso anual de 25 € para mi cuenta ${state.user.email}.\n\n¡Gracias!`);
+        btnAcceso.href = `mailto:${ADMIN_EMAIL}?subject=${asunto}&body=${cuerpo}`;
+        btnAcceso.textContent = "✉️ Contactar / Ya he realizado el Bizum";
+      }
+    } else if (state.estadoPago === "caducado_anual" || state.estadoPago === "pausado") {
+      if (descEl) {
+        descEl.innerHTML = `${saludo} El acceso completo de tu cuenta <strong>${state.user.email}</strong> está pendiente de renovación o confirmación de pago (<strong>25 € / año</strong>).<br><br>Tu progreso sigue guardado; escríbenos a <strong>${ADMIN_EMAIL}</strong> y estaremos encantados de reactivártelo.`;
+      }
+      if (btnAcceso) {
+        btnAcceso.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent("Renovar acceso anual · Test Online TCAE SCS")}`;
+        btnAcceso.textContent = "✉️ Escribir para reactivar mi cuenta";
+      }
+    } else {
+      // Ha iniciado sesión con Google arriba pero aún no ha realizado el pago ni activado sus 24 h
+      if (descEl) {
+        descEl.innerHTML = `¡Hola! Has iniciado sesión con <strong>${state.user.email}</strong>, pero este test aún no está disponible porque todavía no se ha realizado el pago del acceso anual (<strong>25 €/año</strong>).<br><br>Si quieres probarlo ahora mismo sin compromiso, puedes <strong>activar 24 horas gratis de acceso completo</strong> en el formulario inferior y decidir después.`;
+      }
+      if (btnAcceso) {
+        btnAcceso.href = "#acceso";
+        btnAcceso.textContent = "⚡ Activar 24 h gratis / Acceso anual (25 €)";
+      }
+    }
   } else {
     if (descEl) {
-      descEl.innerHTML = `Este cuestionario pertenece al acceso completo (24 temas + 8 bloques de Legislación + 20 simulacros por pago único de <strong>25 €/año</strong>). Si ya eres alumno, inicia sesión con tu cuenta de Google.`;
+      descEl.innerHTML = `¡Hola! Este cuestionario forma parte del acceso completo (24 temas + 8 bloques de Legislación + 20 simulacros por un pago único de <strong>25 €/año</strong>).<br><br>Si ya eres alumno/a, inicia sesión con Google; y si aún no tienes cuenta activa, puedes <strong>probar toda la web gratis durante 24 horas</strong> antes de realizar el pago.`;
     }
     if (btnGoogle) btnGoogle.classList.remove("hidden");
+    if (btnAcceso) {
+      btnAcceso.href = "#acceso";
+      btnAcceso.textContent = "⚡ Probar 24 h gratis / Acceso anual (25 €)";
+    }
   }
   if (modal) modal.classList.remove("hidden");
 }
@@ -1043,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (state.alumnoActivo) {
           mostrarAviso("¡Tu cuenta ya tiene el acceso activado!", "ok");
         } else {
-          mostrarAviso("Tu periodo inicial de 24 h ya fue utilizado. Escríbenos a tcaetestonline@gmail.com para activar tu año completo por Bizum.", "error");
+          mostrarAviso("¡Hola! Tu prueba gratuita de 24 h ya finalizó al quedar pendiente el pago de 25 €. Revisa el correo con las instrucciones de Bizum o escríbenos a tcaetestonline@gmail.com.", "error");
         }
         return;
       }
