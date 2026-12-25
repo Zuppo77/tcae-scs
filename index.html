@@ -532,9 +532,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Plataforma sin publicidad</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Modo Estudio, Examen y Autoguardado</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Guarda tu borrador automáticamente en la nube con tu cuenta de Google, pausa cualquier test y retómalo más tarde donde lo dejaste.
+              Sin publicidad: entrena con corrección al instante o con cronómetro real y, si dejas un test a medias, retómalo justo donde lo dejaste en cualquier dispositivo.
             </p>
           </div>
 
@@ -558,9 +558,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Acceso cómodo + Mi Progreso</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Favoritas ⭐, Notas y Repaso de Fallos</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Practica desde móvil, tablet u ordenador con tu cuenta de Gmail y marca en esta misma web los temas y simulacros que ya has superado.
+              Guarda tus preguntas difíciles en Favoritas, repite en 1 clic solo las que has fallado y consulta tu mejor nota e intentos desde móvil, tablet u ordenador.
             </p>
           </div>
 
@@ -811,6 +811,10 @@
               <button type="button" data-estado-filtro="completados" class="filtro-estado-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
                 Completados
               </button>
+              <button type="button" data-abrir-favoritas class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors inline-flex items-center gap-1 shrink-0">
+                <span>⭐ Mis favoritas</span>
+                <span data-fav-count class="px-1.5 py-0.2 rounded-md bg-amber-200/70 text-amber-950 text-[11px]">0</span>
+              </button>
             </div>
 
             <p id="contador-temas" class="text-xs font-medium text-slate-500">
@@ -853,14 +857,20 @@
             </p>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm lg:w-80 shrink-0">
-            <div class="flex items-center justify-between text-xs font-bold mb-2">
-              <span class="text-slate-700">Mi progreso en Legislación</span>
-              <span id="progreso-leg-texto" class="text-amber-700">0 de 8 bloques</span>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm lg:w-80 shrink-0 space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-slate-700">Mi progreso en Legislación</span>
+                <span id="progreso-leg-texto" class="text-amber-700">0 de 8 bloques</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progreso-leg-barra" class="h-full bg-gradient-to-r from-amber-500 to-free rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div id="progreso-leg-barra" class="h-full bg-gradient-to-r from-amber-500 to-free rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
+            <button type="button" data-abrir-favoritas class="w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <span>⭐ Practicar mis favoritas</span>
+              <span data-fav-count class="px-1.5 rounded bg-amber-200/70 text-amber-950 text-[11px]">0</span>
+            </button>
           </div>
         </div>
 
@@ -885,14 +895,20 @@
           </div>
 
           <!-- Progreso en simulacros -->
-          <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200/90 lg:w-80 shrink-0">
-            <div class="flex items-center justify-between text-xs font-bold mb-2">
-              <span class="text-slate-700">Mi progreso en Simulacros</span>
-              <span id="progreso-sim-texto" class="text-accent">0 de 20 realizados</span>
+          <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200/90 lg:w-80 shrink-0 space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-slate-700">Mi progreso en Simulacros</span>
+                <span id="progreso-sim-texto" class="text-accent">0 de 20 realizados</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                <div id="progreso-sim-barra" class="h-full bg-gradient-to-r from-accent to-free rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
-              <div id="progreso-sim-barra" class="h-full bg-gradient-to-r from-accent to-free rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
+            <button type="button" data-abrir-favoritas class="w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <span>⭐ Practicar mis favoritas</span>
+              <span data-fav-count class="px-1.5 rounded bg-amber-200/70 text-amber-950 text-[11px]">0</span>
+            </button>
           </div>
         </div>
 
@@ -1296,6 +1312,23 @@
           <span class="inline-block px-3 py-1 rounded-full bg-scs-light text-scs-dark text-xs font-bold uppercase">Plataforma TCAE SCS</span>
           <h2 id="fb-mode-title" class="mt-3 font-display font-extrabold text-2xl text-slate-900"></h2>
           <p id="fb-mode-meta" class="text-sm text-slate-500 mt-1"></p>
+          <div id="fb-mode-stats" class="hidden mt-2.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"></div>
+        </div>
+
+        <!-- Caja de autoguardado: Continuar donde lo dejé -->
+        <div id="fb-resume-box" class="hidden max-w-xl mx-auto p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 text-left space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-display font-extrabold text-sm sm:text-base text-emerald-950">⏸️ Tienes este test empezado</div>
+              <p id="fb-resume-meta" class="text-xs text-emerald-800 mt-0.5"></p>
+            </div>
+            <button id="fb-discard-draft" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-red-600 underline shrink-0">
+              Descartar
+            </button>
+          </div>
+          <button id="fb-btn-resume" type="button" class="w-full py-3 px-4 rounded-xl bg-free hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+            <span>▶️ Continuar donde lo dejé</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto">
@@ -1329,7 +1362,10 @@
 
         <div class="flex items-start justify-between gap-3">
           <h3 id="fb-q-text" class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-snug"></h3>
-          <button id="fb-btn-flag" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500">🚩 Dudosa</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="fb-btn-fav" type="button" title="Guardar en mis preguntas favoritas" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 hover:bg-amber-50 transition-colors">☆ Favorita</button>
+            <button id="fb-btn-flag" type="button" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500">🚩 Dudosa</button>
+          </div>
         </div>
 
         <div id="fb-q-options" class="space-y-3"></div>
@@ -1924,10 +1960,13 @@
       }
     ];
 
-    // ==================== GESTIÓN DE PROGRESO EN LOCALSTORAGE ====================
+    // ==================== GESTIÓN DE PROGRESO, ESTADÍSTICAS, BORRADORES Y FAVORITAS ====================
     const STORAGE_KEY_TEMAS = "tcae_scs_temas_hechos_v1";
     const STORAGE_KEY_SIMS = "tcae_scs_sims_hechos_v1";
     const STORAGE_KEY_LEG = "tcae_scs_leg_hechos_v1";
+    const STORAGE_KEY_STATS = "tcae_scs_estadisticas_v1";
+    const STORAGE_KEY_DRAFTS = "tcae_scs_borradores_v1";
+    const STORAGE_KEY_FAVS = "tcae_scs_favoritas_v1";
 
     function cargarSet(clave) {
       try {
@@ -1938,26 +1977,223 @@
       }
     }
 
-    function guardarSet(clave, conjunto) {
+    function cargarObjeto(clave) {
       try {
-        localStorage.setItem(clave, JSON.stringify([...conjunto]));
-      } catch (e) {}
-      if (typeof window.__guardarProgresoEnNube === "function") {
-        window.__guardarProgresoEnNube([...temasCompletados], [...simsCompletados]);
+        const guardado = localStorage.getItem(clave);
+        const obj = guardado ? JSON.parse(guardado) : {};
+        return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+      } catch (e) {
+        return {};
       }
     }
 
-    window.__sincronizarProgresoDesdeNube = function (datos) {
-      if (Array.isArray(datos.temas)) temasCompletados = new Set(datos.temas);
-      if (Array.isArray(datos.simulacros)) simsCompletados = new Set(datos.simulacros);
-      actualizarBarrasProgreso();
-      renderTemas();
-      renderSimulacros();
-    };
+    function guardarObjetoLocal(clave, obj) {
+      try {
+        localStorage.setItem(clave, JSON.stringify(obj));
+      } catch (e) {}
+    }
 
     let temasCompletados = cargarSet(STORAGE_KEY_TEMAS);
     let simsCompletados = cargarSet(STORAGE_KEY_SIMS);
     let legCompletados = cargarSet(STORAGE_KEY_LEG);
+    let estadisticasTests = cargarObjeto(STORAGE_KEY_STATS);
+    let borradoresTests = cargarObjeto(STORAGE_KEY_DRAFTS);
+    let preguntasFavoritas = cargarObjeto(STORAGE_KEY_FAVS);
+
+    function sincronizarTodoEnNube() {
+      if (typeof window.__guardarProgresoEnNube === "function") {
+        window.__guardarProgresoEnNube({
+          temas: [...temasCompletados],
+          legislacion: [...legCompletados],
+          simulacros: [...simsCompletados],
+          estadisticas: estadisticasTests,
+          borradores: borradoresTests,
+          favoritas: preguntasFavoritas
+        });
+      }
+    }
+
+    function guardarSet(clave, conjunto) {
+      try {
+        localStorage.setItem(clave, JSON.stringify([...conjunto]));
+      } catch (e) {}
+      sincronizarTodoEnNube();
+    }
+
+    function actualizarContadoresFavoritas() {
+      const totalFavs = Object.keys(preguntasFavoritas).length;
+      document.querySelectorAll("[data-fav-count]").forEach((el) => {
+        el.textContent = String(totalFavs);
+      });
+    }
+
+    function renderizarResumenTarjetaTest(testId) {
+      const borrador = borradoresTests[testId];
+      const numResp = borrador && borrador.respuestas ? Object.keys(borrador.respuestas).length : 0;
+      const stat = estadisticasTests[testId];
+      const partes = [];
+
+      if (borrador && numResp > 0) {
+        const total = borrador.totalPreguntas > 100 ? 100 : (borrador.totalPreguntas || "?");
+        partes.push(
+          `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-scs-dark text-[11px] font-bold">⏸️ En curso (${numResp}/${total})</span>`
+        );
+      }
+
+      if (stat && stat.intentos > 0) {
+        const notaNum = Number(stat.mejorNota || 0);
+        const aprobada = notaNum >= 5;
+        const colorNota = aprobada
+          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+          : "bg-amber-50 border-amber-200 text-amber-900";
+        partes.push(
+          `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border ${colorNota} text-[11px] font-bold">🏆 Mejor: ${notaNum.toFixed(1)}/10 · ${stat.intentos} ${stat.intentos === 1 ? "intento" : "intentos"}</span>`
+        );
+      }
+
+      return partes.length > 0
+        ? `<div class="flex flex-wrap items-center gap-1.5 mb-2.5">${partes.join("")}</div>`
+        : "";
+    }
+
+    function tieneBorradorActivo(testId) {
+      const b = borradoresTests[testId];
+      return Boolean(b && b.respuestas && Object.keys(b.respuestas).length > 0);
+    }
+
+    // API global para que app-firebase.js lea y actualice borradores, notas y favoritas
+    window.__estudioAPI = {
+      obtenerEstadistica: (testId) => estadisticasTests[testId] || null,
+      obtenerBorrador: (testId) => borradoresTests[testId] || null,
+      guardarBorrador: (testId, datosBorrador, subirNube = false) => {
+        if (!testId) return;
+        borradoresTests[testId] = datosBorrador;
+        guardarObjetoLocal(STORAGE_KEY_DRAFTS, borradoresTests);
+        renderTemas();
+        renderLegislacion();
+        renderSimulacros();
+        if (subirNube) sincronizarTodoEnNube();
+      },
+      borrarBorrador: (testId, subirNube = true) => {
+        if (!testId || !borradoresTests[testId]) return;
+        delete borradoresTests[testId];
+        guardarObjetoLocal(STORAGE_KEY_DRAFTS, borradoresTests);
+        renderTemas();
+        renderLegislacion();
+        renderSimulacros();
+        if (subirNube) sincronizarTodoEnNube();
+      },
+      registrarResultadoTest: (testId, notaNum) => {
+        if (!testId) return;
+        const prev = estadisticasTests[testId] || { intentos: 0, mejorNota: 0 };
+        const nota = Number(notaNum);
+        estadisticasTests[testId] = {
+          intentos: (prev.intentos || 0) + 1,
+          mejorNota: Math.max(Number(prev.mejorNota || 0), nota),
+          ultimaNota: nota,
+          fecha: new Date().toISOString()
+        };
+        guardarObjetoLocal(STORAGE_KEY_STATS, estadisticasTests);
+
+        // Descartar borrador al finalizar el test y marcar como completado automáticamente
+        if (borradoresTests[testId]) {
+          delete borradoresTests[testId];
+          guardarObjetoLocal(STORAGE_KEY_DRAFTS, borradoresTests);
+        }
+
+        if (testId.startsWith("tema-")) {
+          const num = testId.replace("tema-", "");
+          temasCompletados.add(num);
+          guardarObjetoLocal(STORAGE_KEY_TEMAS, [...temasCompletados]);
+        } else if (testId.startsWith("leg-")) {
+          legCompletados.add(testId);
+          guardarObjetoLocal(STORAGE_KEY_LEG, [...legCompletados]);
+        } else if (testId.startsWith("simulacro-")) {
+          const numSim = String(parseInt(testId.replace("simulacro-", ""), 10));
+          simsCompletados.add(numSim);
+          guardarObjetoLocal(STORAGE_KEY_SIMS, [...simsCompletados]);
+        }
+
+        actualizarBarrasProgreso();
+        renderTemas();
+        renderLegislacion();
+        renderSimulacros();
+        sincronizarTodoEnNube();
+      },
+      esFavorita: (favKey) => Boolean(preguntasFavoritas[favKey]),
+      toggleFavorita: (favKey, itemFav) => {
+        if (!favKey) return false;
+        let activa = false;
+        if (preguntasFavoritas[favKey]) {
+          delete preguntasFavoritas[favKey];
+        } else {
+          // Limitar a 250 favoritas máximo para mantener ligera la sincronización en Firestore
+          const claves = Object.keys(preguntasFavoritas);
+          if (claves.length >= 250) {
+            claves.sort((a, b) => (preguntasFavoritas[a].guardadoMs || 0) - (preguntasFavoritas[b].guardadoMs || 0));
+            delete preguntasFavoritas[claves[0]];
+          }
+          preguntasFavoritas[favKey] = {
+            ...itemFav,
+            favKey,
+            guardadoMs: Date.now()
+          };
+          activa = true;
+        }
+        guardarObjetoLocal(STORAGE_KEY_FAVS, preguntasFavoritas);
+        actualizarContadoresFavoritas();
+        sincronizarTodoEnNube();
+        return activa;
+      },
+      listarFavoritas: () =>
+        Object.values(preguntasFavoritas).sort((a, b) => (b.guardadoMs || 0) - (a.guardadoMs || 0))
+    };
+
+    window.__sincronizarProgresoDesdeNube = function (datos) {
+      if (!datos) return;
+      if (Array.isArray(datos.temas)) {
+        datos.temas.forEach((t) => temasCompletados.add(t));
+        guardarObjetoLocal(STORAGE_KEY_TEMAS, [...temasCompletados]);
+      }
+      if (Array.isArray(datos.legislacion)) {
+        datos.legislacion.forEach((l) => legCompletados.add(l));
+        guardarObjetoLocal(STORAGE_KEY_LEG, [...legCompletados]);
+      }
+      if (Array.isArray(datos.simulacros)) {
+        datos.simulacros.forEach((s) => simsCompletados.add(String(s)));
+        guardarObjetoLocal(STORAGE_KEY_SIMS, [...simsCompletados]);
+      }
+      if (datos.estadisticas && typeof datos.estadisticas === "object") {
+        Object.entries(datos.estadisticas).forEach(([k, remoto]) => {
+          const local = estadisticasTests[k];
+          if (!local || (remoto.intentos || 0) >= (local.intentos || 0)) {
+            estadisticasTests[k] = {
+              ...remoto,
+              mejorNota: Math.max(Number(local?.mejorNota || 0), Number(remoto?.mejorNota || 0))
+            };
+          }
+        });
+        guardarObjetoLocal(STORAGE_KEY_STATS, estadisticasTests);
+      }
+      if (datos.borradores && typeof datos.borradores === "object") {
+        Object.entries(datos.borradores).forEach(([k, remoto]) => {
+          const local = borradoresTests[k];
+          if (!local || (remoto.actualizadoMs || 0) > (local.actualizadoMs || 0)) {
+            borradoresTests[k] = remoto;
+          }
+        });
+        guardarObjetoLocal(STORAGE_KEY_DRAFTS, borradoresTests);
+      }
+      if (datos.favoritas && typeof datos.favoritas === "object") {
+        preguntasFavoritas = { ...datos.favoritas, ...preguntasFavoritas };
+        guardarObjetoLocal(STORAGE_KEY_FAVS, preguntasFavoritas);
+      }
+      actualizarBarrasProgreso();
+      actualizarContadoresFavoritas();
+      renderTemas();
+      renderLegislacion();
+      renderSimulacros();
+    };
 
     function actualizarBarrasProgreso() {
       const numTemas = temasCompletados.size;
@@ -2055,11 +2291,21 @@
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-free text-white shadow-sm">GRATIS</span>`
           : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/90 text-slate-700 backdrop-blur-sm">50 preg.</span>`;
 
+        const testIdTema = `tema-${tema.num}`;
+        const enCursoTema = tieneBorradorActivo(testIdTema);
+        const resumenTemaHtml = renderizarResumenTarjetaTest(testIdTema);
+
         const claseBoton = tema.gratis
           ? "bg-free hover:bg-emerald-600 text-white shadow-sm"
-          : "bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white";
+          : enCursoTema
+            ? "bg-scs-dark hover:bg-scs-darker text-white shadow-sm"
+            : "bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white";
 
-        const textoBoton = tema.gratis ? "Hacer test gratis" : "Hacer test";
+        const textoBoton = enCursoTema
+          ? "Continuar donde lo dejé"
+          : tema.gratis
+            ? "Hacer test gratis"
+            : "Hacer test";
 
         const claseCheck = hecho
           ? "bg-emerald-100 text-emerald-800 border-emerald-300"
@@ -2098,9 +2344,11 @@
                 ${tema.bloqueNombre}
               </div>
 
-              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-3">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-2.5">
                 ${tema.titulo}
               </h3>
+
+              ${resumenTemaHtml}
 
               <details ${expandirTodosEpigrafes ? "open" : ""} class="epigrafe-details group mb-5 text-sm">
                 <summary class="cursor-pointer select-none inline-flex items-center gap-1.5 text-xs font-semibold text-scs-main hover:text-scs-dark list-none">
@@ -2143,6 +2391,8 @@
       if (!gridLegislacion) return;
       gridLegislacion.innerHTML = legislacionData.map((bloque) => {
         const hecho = legCompletados.has(bloque.id);
+        const enCursoLeg = tieneBorradorActivo(bloque.id);
+        const resumenLegHtml = renderizarResumenTarjetaTest(bloque.id);
         return `
           <article class="bg-white rounded-2xl border ${hecho ? 'border-emerald-300' : 'border-slate-200/90'} shadow-card hover:shadow-card-hover transition-all p-5 flex flex-col justify-between gap-4">
             <div>
@@ -2166,6 +2416,7 @@
               <h3 class="font-display font-bold text-base text-slate-900 leading-snug mb-2">
                 ${bloque.titulo}
               </h3>
+              ${resumenLegHtml}
               <p class="text-xs text-slate-600 leading-relaxed">
                 ${bloque.detalle}
               </p>
@@ -2175,9 +2426,9 @@
               href="#legislacion"
               data-firebase-test="${bloque.id}"
               data-test-titulo="Legislación · ${bloque.titulo}"
-              class="w-full inline-flex items-center justify-center gap-2 bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors"
+              class="w-full inline-flex items-center justify-center gap-2 ${enCursoLeg ? 'bg-scs-dark hover:bg-scs-darker text-white shadow-sm' : 'bg-scs-light hover:bg-scs-dark text-scs-dark hover:text-white'} font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors"
             >
-              <span>Hacer test</span>
+              <span>${enCursoLeg ? 'Continuar test' : 'Hacer test'}</span>
               <span aria-hidden="true">→</span>
             </a>
           </article>
@@ -2202,6 +2453,8 @@
     function renderSimulacros() {
       gridSimulacros.innerHTML = simulacrosData.map((sim) => {
         const hecho = simsCompletados.has(String(sim.num));
+        const testIdSim = `simulacro-${String(sim.num).padStart(2, '0')}`;
+        const resumenSimHtml = renderizarResumenTarjetaTest(testIdSim);
 
         const botonCheck = `
           <button
@@ -2220,18 +2473,19 @@
 
         if (sim.gratis) {
           return `
-            <div class="bg-emerald-50/70 border-2 border-free rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="bg-emerald-50/70 border-2 border-free rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-free text-white">
                   Gratis
                 </span>
                 ${botonCheck}
               </div>
+              ${resumenSimHtml}
               <a
                 href="${sim.url}"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-firebase-test="simulacro-${String(sim.num).padStart(2, '0')}"
+                data-firebase-test="${testIdSim}"
                 data-test-titulo="Simulacro ${sim.num}"
                 data-ga-event="probar_simulacro_gratis"
                 data-ga-simulacro="${sim.num}"
@@ -2253,16 +2507,17 @@
         }
 
         return `
-          <div class="bg-white border ${hecho ? 'border-emerald-300' : 'border-slate-200/90'} hover:border-scs-main/50 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div class="bg-white border ${hecho ? 'border-emerald-300' : 'border-slate-200/90'} hover:border-scs-main/50 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-semibold text-slate-400">100 + 10 reserva</span>
               ${botonCheck}
             </div>
+            ${resumenSimHtml}
             <a
               href="${sim.url}"
               target="_blank"
               rel="noopener noreferrer"
-              data-firebase-test="simulacro-${String(sim.num).padStart(2, '0')}"
+              data-firebase-test="${testIdSim}"
               data-test-titulo="Simulacro ${sim.num}"
               data-ga-event="clic_test_simulacro"
               data-ga-simulacro="${sim.num}"
@@ -2311,12 +2566,16 @@
     });
 
     document.getElementById("btn-reset-progreso").addEventListener("click", () => {
+      if (!confirm("¿Quieres reiniciar las marcas de temas, legislación y simulacros completados?")) return;
       temasCompletados.clear();
+      legCompletados.clear();
       simsCompletados.clear();
       guardarSet(STORAGE_KEY_TEMAS, temasCompletados);
+      guardarSet(STORAGE_KEY_LEG, legCompletados);
       guardarSet(STORAGE_KEY_SIMS, simsCompletados);
       actualizarBarrasProgreso();
       renderTemas();
+      renderLegislacion();
       renderSimulacros();
     });
 
@@ -2830,11 +3089,12 @@
 
     // Inicialización
     actualizarBarrasProgreso();
+    actualizarContadoresFavoritas();
     renderQuizQuestion();
     renderTemas();
     renderLegislacion();
     renderSimulacros();
   </script>
-  <script type="module" src="firebase/app-firebase.js?v=20261225-1"></script>
+  <script type="module" src="firebase/app-firebase.js?v=20261225-2"></script>
 </body>
 </html>
