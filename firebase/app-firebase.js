@@ -54,12 +54,15 @@ const state = {
   nombreAlumno: "",
   caducaFecha: null,
   testActual: null,
+  esSubtest: false,
+  finalizado: false,
   modoActual: "estudio",
   preguntasActivas: [],
   indice: 0,
   respuestas: {},
   dudosas: new Set(),
   timerInterval: null,
+  cloudDraftTimeout: null,
   segundosRestantes: 0,
   jsonPendiente: null
 };
@@ -298,22 +301,51 @@ async function cargarProgresoNube() {
   }
 }
 
-window.__guardarProgresoEnNube = async function (temasArr, simsArr) {
+window.__guardarProgresoEnNube = async function (payloadOrTemas, simsLegacy) {
   if (!state.user || !state.user.email) return;
   try {
-    await setDoc(
-      doc(db, "progreso", state.user.email.toLowerCase()),
-      {
-        temas: temasArr,
-        simulacros: simsArr,
-        actualizadoEl: serverTimestamp()
-      },
-      { merge: true }
-    );
+    const docData =
+      Array.isArray(payloadOrTemas)
+        ? { temas: payloadOrTemas, simulacros: simsLegacy || [], actualizadoEl: serverTimestamp() }
+        : { ...payloadOrTemas, actualizadoEl: serverTimestamp() };
+
+    await setDoc(doc(db, "progreso", state.user.email.toLowerCase()), docData);
   } catch (err) {
     console.warn("No se pudo guardar progreso en nube:", err.message);
   }
 };
+
+// ==================== AUTOGUARDADO Y FAVORITAS ====================
+function obtenerFavKeyPregunta(p, idx) {
+  if (p && p.favKey) return p.favKey;
+  const origenId = (p && p.origenTestId) || state.testActual?.id || "test";
+  return `${origenId}__${p?.id ?? idx}`;
+}
+
+function guardarBorradorEnCurso(subirNubeInmediato = false) {
+  if (state.esSubtest || state.finalizado || !state.testActual?.id || state.testActual?.esEspecial) return;
+  const numResp = Object.keys(state.respuestas || {}).length;
+  if (numResp === 0) return;
+
+  const borrador = {
+    modo: state.modoActual,
+    indice: state.indice,
+    respuestas: { ...state.respuestas },
+    dudosas: [...state.dudosas],
+    segundosRestantes: state.segundosRestantes || 0,
+    totalPreguntas: state.preguntasActivas.length,
+    actualizadoMs: Date.now()
+  };
+
+  window.__estudioAPI?.guardarBorrador(state.testActual.id, borrador, subirNubeInmediato);
+
+  if (!subirNubeInmediato) {
+    if (state.cloudDraftTimeout) clearTimeout(state.cloudDraftTimeout);
+    state.cloudDraftTimeout = setTimeout(() => {
+      window.__estudioAPI?.guardarBorrador(state.testActual.id, borrador, true);
+    }, 4500);
+  }
+}
 
 // ==================== VISOR DE TESTS INTEGRADO ====================
 function abrirModalBloqueo(tituloTest) {
@@ -385,26 +417,78 @@ function abrirSelectorModoVisor(test) {
   const esSimulacroOficial = (test.preguntas?.length || 0) === 110 || test.esSimulacroOficial;
   const textoPreg = esSimulacroOficial
     ? "100 preguntas + 10 de reserva (convocatoria oficial)"
-    : `${test.preguntas.length} preguntas`;
-  document.getElementById("fb-mode-meta").textContent = `${textoPreg} · ${test.gratis ? "Acceso gratuito" : "Acceso alumnos"}`;
+    : `${test.preguntas.length} pregunta${test.preguntas.length === 1 ? "" : "s"}`;
+  document.getElementById("fb-mode-meta").textContent = test.esEspecial
+    ? `${textoPreg} guardadas para repaso personalizado`
+    : `${textoPreg} · ${test.gratis ? "Acceso gratuito" : "Acceso alumnos"}`;
+
+  // Mostrar mejor nota e intentos si existen
+  const statsEl = document.getElementById("fb-mode-stats");
+  const stat = !test.esEspecial ? window.__estudioAPI?.obtenerEstadistica(test.id) : null;
+  if (statsEl) {
+    if (stat && stat.intentos > 0) {
+      statsEl.textContent = `🏆 Mejor nota: ${Number(stat.mejorNota).toFixed(1)} / 10 · ${stat.intentos} ${stat.intentos === 1 ? "intento" : "intentos"} (última: ${Number(stat.ultimaNota).toFixed(1)})`;
+      statsEl.classList.remove("hidden");
+    } else {
+      statsEl.classList.add("hidden");
+    }
+  }
+
+  // Mostrar bloque "Continuar donde lo dejé" si hay un borrador activo
+  const resumeBox = document.getElementById("fb-resume-box");
+  const resumeMeta = document.getElementById("fb-resume-meta");
+  const borrador = !test.esEspecial ? window.__estudioAPI?.obtenerBorrador(test.id) : null;
+  const numRespondidas = borrador && borrador.respuestas ? Object.keys(borrador.respuestas).length : 0;
+
+  if (resumeBox && borrador && numRespondidas > 0) {
+    const modoTxt = borrador.modo === "examen" ? "Modo Examen Real" : "Modo Estudio";
+    let relojTxt = "";
+    if (borrador.modo === "examen" && borrador.segundosRestantes > 0) {
+      const mm = String(Math.floor(borrador.segundosRestantes / 60)).padStart(2, "0");
+      const ss = String(borrador.segundosRestantes % 60).padStart(2, "0");
+      relojTxt = ` · ⏱️ ${mm}:${ss} restantes`;
+    }
+    const totalVis = borrador.totalPreguntas > 100 ? 100 : (borrador.totalPreguntas || test.preguntas.length);
+    if (resumeMeta) {
+      resumeMeta.textContent = `${modoTxt} · Pregunta ${Math.min((borrador.indice || 0) + 1, totalVis)} · ${numRespondidas} de ${totalVis} respondidas${relojTxt}`;
+    }
+    resumeBox.classList.remove("hidden");
+  } else if (resumeBox) {
+    resumeBox.classList.add("hidden");
+  }
+
   overlay.classList.remove("hidden");
   document.body.classList.add("overflow-hidden");
 }
 
 function cerrarVisorTest() {
+  guardarBorradorEnCurso(true);
   if (state.timerInterval) clearInterval(state.timerInterval);
+  if (state.cloudDraftTimeout) clearTimeout(state.cloudDraftTimeout);
   document.getElementById("fb-quiz-overlay").classList.add("hidden");
   document.body.classList.remove("overflow-hidden");
 }
 
-function empezarTestVisor(modo, preguntasPersonalizadas = null) {
+function empezarTestVisor(modo, preguntasPersonalizadas = null, borrador = null) {
   state.modoActual = modo;
+  state.esSubtest = Boolean(preguntasPersonalizadas) || Boolean(state.testActual?.esEspecial);
+  state.finalizado = false;
   state.preguntasActivas = preguntasPersonalizadas
     ? [...preguntasPersonalizadas]
     : [...state.testActual.preguntas];
-  state.indice = 0;
-  state.respuestas = {};
-  state.dudosas = new Set();
+
+  if (borrador) {
+    state.indice = Math.min(Math.max(0, borrador.indice || 0), state.preguntasActivas.length - 1);
+    state.respuestas = { ...(borrador.respuestas || {}) };
+    state.dudosas = new Set(borrador.dudosas || []);
+  } else {
+    state.indice = 0;
+    state.respuestas = {};
+    state.dudosas = new Set();
+    if (!state.esSubtest && state.testActual?.id) {
+      window.__estudioAPI?.borrarBorrador(state.testActual.id, false);
+    }
+  }
 
   document.getElementById("fb-quiz-mode-screen").classList.add("hidden");
   document.getElementById("fb-quiz-result-screen").classList.add("hidden");
@@ -417,8 +501,12 @@ function empezarTestVisor(modo, preguntasPersonalizadas = null) {
   if (modo === "examen") {
     badge.textContent = "Modo Examen Real";
     badge.className = "px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold";
-    state.segundosRestantes =
+    const duracionPorDefecto =
       state.preguntasActivas.length >= 100 ? 120 * 60 : Math.max(300, state.preguntasActivas.length * 60);
+    state.segundosRestantes =
+      borrador && borrador.modo === "examen" && borrador.segundosRestantes > 0
+        ? borrador.segundosRestantes
+        : duracionPorDefecto;
     timerEl.classList.remove("hidden");
     timerEl.classList.add("inline-flex");
     actualizarRelojVisor();
@@ -451,13 +539,27 @@ function renderPreguntaVisor() {
   const esEstudio = state.modoActual === "estudio";
 
   const esReserva = state.preguntasActivas.length > 100 && state.indice >= 100;
+  const subtituloOrigen = state.testActual?.esEspecial && p.testTitulo ? `${p.testTitulo}` : (state.testActual.titulo || state.testActual.id);
   document.getElementById("fb-q-topic").textContent = esReserva
-    ? `${state.testActual.titulo || state.testActual.id} · Pregunta de RESERVA ${state.indice - 99}`
-    : state.testActual.titulo || state.testActual.id;
+    ? `${subtituloOrigen} · Pregunta de RESERVA ${state.indice - 99}`
+    : subtituloOrigen;
   document.getElementById("fb-q-counter").textContent = esReserva
     ? `Reserva ${state.indice - 99} de ${state.preguntasActivas.length - 100}`
     : `Pregunta ${state.indice + 1} de ${state.preguntasActivas.length > 100 ? 100 : state.preguntasActivas.length}`;
   document.getElementById("fb-q-text").textContent = p.pregunta;
+
+  const btnFav = document.getElementById("fb-btn-fav");
+  if (btnFav) {
+    const favKey = obtenerFavKeyPregunta(p, state.indice);
+    const esFav = window.__estudioAPI?.esFavorita(favKey);
+    if (esFav) {
+      btnFav.className = "px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800 transition-colors";
+      btnFav.textContent = "⭐ Favorita";
+    } else {
+      btnFav.className = "px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 hover:bg-amber-50 transition-colors";
+      btnFav.textContent = "☆ Favorita";
+    }
+  }
 
   const btnFlag = document.getElementById("fb-btn-flag");
   if (state.dudosas.has(key)) {
@@ -581,6 +683,12 @@ function finalizarTestVisor() {
   });
 
   const nota = ((ok / titulares.length) * 10).toFixed(1);
+  state.finalizado = true;
+  if (state.cloudDraftTimeout) clearTimeout(state.cloudDraftTimeout);
+  if (!state.esSubtest && state.testActual?.id && !state.testActual?.esEspecial) {
+    window.__estudioAPI?.registrarResultadoTest(state.testActual.id, Number(nota));
+  }
+
   document.getElementById("fb-res-nota").textContent = nota;
   document.getElementById("fb-res-ok").textContent = ok;
   document.getElementById("fb-res-err").textContent = err;
@@ -604,9 +712,24 @@ function finalizarTestVisor() {
     .map((p, i) => {
       const r = state.respuestas[p.id ?? i];
       const bien = r === p.correcta;
+      const favKey = obtenerFavKeyPregunta(p, i);
+      const esFav = window.__estudioAPI?.esFavorita(favKey);
       return `
-        <div class="p-3.5 rounded-2xl border ${bien ? "border-emerald-200 bg-emerald-50/40" : "border-red-200 bg-red-50/40"} text-xs sm:text-sm space-y-1">
-          <div class="font-bold text-slate-900">${i + 1}. ${p.pregunta}</div>
+        <div class="p-3.5 rounded-2xl border ${bien ? "border-emerald-200 bg-emerald-50/40" : "border-red-200 bg-red-50/40"} text-xs sm:text-sm space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-slate-900">${i + 1}. ${p.pregunta}</div>
+            <button
+              type="button"
+              data-review-fav="${i}"
+              class="shrink-0 px-2 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
+                esFav
+                  ? "border-amber-300 bg-amber-50 text-amber-800"
+                  : "border-slate-200 bg-white text-slate-500 hover:bg-amber-50"
+              }"
+            >
+              ${esFav ? "⭐ Favorita" : "☆ Favorita"}
+            </button>
+          </div>
           <div class="${bien ? "text-emerald-800" : "text-red-800"} font-semibold">
             ${bien ? "✓ Correcta: " : r === undefined ? "○ En blanco · Correcta: " : `✗ Marcaste ${letras[r]} · Correcta: `}
             ${letras[p.correcta]}) ${p.opciones[p.correcta] || ""}
@@ -747,18 +870,112 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("fb-quiz-close")?.addEventListener("click", cerrarVisorTest);
   document.getElementById("fb-start-estudio")?.addEventListener("click", () => empezarTestVisor("estudio"));
   document.getElementById("fb-start-examen")?.addEventListener("click", () => empezarTestVisor("examen"));
+  document.getElementById("fb-btn-resume")?.addEventListener("click", () => {
+    const borrador = state.testActual?.id ? window.__estudioAPI?.obtenerBorrador(state.testActual.id) : null;
+    if (borrador) {
+      empezarTestVisor(borrador.modo || "estudio", null, borrador);
+    } else {
+      empezarTestVisor("estudio");
+    }
+  });
+  document.getElementById("fb-discard-draft")?.addEventListener("click", () => {
+    if (state.testActual?.id) {
+      window.__estudioAPI?.borrarBorrador(state.testActual.id, true);
+    }
+    document.getElementById("fb-resume-box")?.classList.add("hidden");
+    mostrarAviso("Borrador descartado.", "info");
+  });
+
+  // Guardar / quitar pregunta favorita durante el test
+  document.getElementById("fb-btn-fav")?.addEventListener("click", () => {
+    const p = state.preguntasActivas[state.indice];
+    if (!p || !window.__estudioAPI) return;
+    const favKey = obtenerFavKeyPregunta(p, state.indice);
+    const guardada = window.__estudioAPI.toggleFavorita(favKey, {
+      origenTestId: p.origenTestId || state.testActual?.id || "test",
+      testTitulo: p.testTitulo || state.testActual?.titulo || state.testActual?.id || "",
+      id: p.id ?? state.indice,
+      pregunta: p.pregunta,
+      opciones: p.opciones,
+      correcta: p.correcta,
+      explicacion: p.explicacion || ""
+    });
+    renderPreguntaVisor();
+    mostrarAviso(guardada ? "⭐ Guardada en tus preguntas favoritas." : "Pregunta quitada de favoritas.", "info");
+  });
+
+  // Guardar / quitar pregunta favorita desde la revisión final de resultados
+  document.getElementById("fb-res-review")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-review-fav]");
+    if (!btn || !window.__estudioAPI) return;
+    const idx = Number(btn.getAttribute("data-review-fav"));
+    const p = state.preguntasActivas[idx];
+    if (!p) return;
+    const favKey = obtenerFavKeyPregunta(p, idx);
+    const guardada = window.__estudioAPI.toggleFavorita(favKey, {
+      origenTestId: p.origenTestId || state.testActual?.id || "test",
+      testTitulo: p.testTitulo || state.testActual?.titulo || state.testActual?.id || "",
+      id: p.id ?? idx,
+      pregunta: p.pregunta,
+      opciones: p.opciones,
+      correcta: p.correcta,
+      explicacion: p.explicacion || ""
+    });
+    btn.className = `shrink-0 px-2 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
+      guardada
+        ? "border-amber-300 bg-amber-50 text-amber-800"
+        : "border-slate-200 bg-white text-slate-500 hover:bg-amber-50"
+    }`;
+    btn.textContent = guardada ? "⭐ Favorita" : "☆ Favorita";
+  });
+
+  // Abrir cuestionario especial con todas las preguntas favoritas del alumno
+  document.addEventListener("click", (e) => {
+    const btnAbrirFavs = e.target.closest("[data-abrir-favoritas]");
+    if (!btnAbrirFavs) return;
+    const listaFavs = window.__estudioAPI?.listarFavoritas() || [];
+    if (listaFavs.length === 0) {
+      mostrarAviso("Aún no tienes preguntas favoritas. Pulsa '☆ Favorita' dentro de cualquier test para guardarlas aquí.", "info");
+      return;
+    }
+    state.testActual = {
+      id: "mis-favoritas",
+      titulo: "⭐ Mis preguntas favoritas",
+      esEspecial: true,
+      gratis: true,
+      preguntas: listaFavs.map((f, idx) => ({ ...f, id: idx + 1 }))
+    };
+    abrirSelectorModoVisor(state.testActual);
+  });
+
+  // Autoguardar al minimizar pestaña o bloquear pantalla en móvil
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      const overlay = document.getElementById("fb-quiz-overlay");
+      if (overlay && !overlay.classList.contains("hidden")) {
+        guardarBorradorEnCurso(true);
+      }
+    }
+  });
+
   document.getElementById("fb-btn-flag")?.addEventListener("click", () => {
     const p = state.preguntasActivas[state.indice];
     const key = p.id ?? state.indice;
     state.dudosas.has(key) ? state.dudosas.delete(key) : state.dudosas.add(key);
+    guardarBorradorEnCurso(false);
     renderPreguntaVisor();
   });
   document.getElementById("fb-btn-prev")?.addEventListener("click", () => {
-    if (state.indice > 0) { state.indice--; renderPreguntaVisor(); }
+    if (state.indice > 0) {
+      state.indice--;
+      guardarBorradorEnCurso(false);
+      renderPreguntaVisor();
+    }
   });
   document.getElementById("fb-btn-next")?.addEventListener("click", () => {
     if (state.indice < state.preguntasActivas.length - 1) {
       state.indice++;
+      guardarBorradorEnCurso(false);
       renderPreguntaVisor();
     } else {
       finalizarTestVisor();
@@ -772,6 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!btn) return;
     const p = state.preguntasActivas[state.indice];
     state.respuestas[p.id ?? state.indice] = Number(btn.getAttribute("data-opt"));
+    guardarBorradorEnCurso(false);
     renderPreguntaVisor();
   });
 
@@ -779,6 +997,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = e.target.closest("[data-jump]");
     if (!btn) return;
     state.indice = Number(btn.getAttribute("data-jump"));
+    guardarBorradorEnCurso(false);
     renderPreguntaVisor();
   });
 
