@@ -830,7 +830,7 @@ async function cargarTablaAlumnos() {
 
         const asuntoBizum = encodeURIComponent("Instrucciones pago Bizum (25 €) · Test Online TCAE SCS");
         const cuerpoBizum = encodeURIComponent(
-          `Hola${a.nombre ? " " + a.nombre : ""},\n\nYa tienes activado tu acceso completo provisional de 24 horas en Test Online TCAE SCS (${a.id}).\n\nPara dejar activado tu acceso durante los 12 meses completos, puedes realizar el pago único de 25 € mediante Bizum al número: 689075773\nConcepto: ${nombreCompleto || a.id}\n\nEn cuanto lo recibamos dejamos tu cuenta renovada por 1 año completo.\n¡Mucho ánimo con el estudio!`
+          `Hola${a.nombre ? " " + a.nombre : ""},\n\nYa tienes activado tu acceso completo provisional de 24 horas en Test Online TCAE SCS (${a.id}).\n\nPara dejar activado tu acceso durante los 12 meses completos, puedes realizar el pago único de 25 € mediante Bizum al número: 689075773\nConcepto: Pon tu nombre y apellidos\n\nEn cuanto lo recibamos dejamos tu cuenta renovada por 1 año completo.\n¡Mucho ánimo con el estudio!`
         );
         const urlGmailRespuesta = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.id)}&su=${asuntoBizum}&body=${cuerpoBizum}`;
 
