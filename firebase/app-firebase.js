@@ -1424,6 +1424,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Cargar bloque ligero de Últimas Novedades TCAE SCS (1 lectura pública en segundo plano)
+async function cargarNoticiasPublicas() {
+  const bloque = document.getElementById("bloque-noticias-scs");
+  const lista = document.getElementById("lista-noticias-scs");
+  if (!bloque || !lista) return;
+  try {
+    const snap = await getDoc(doc(db, "publico", "noticias"));
+    if (!snap.exists()) return;
+    const raw = snap.data()?.itemsJson || "[]";
+    const items = typeof raw === "string" ? JSON.parse(raw) : Array.isArray(raw) ? raw : [];
+    if (!items.length) return;
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    lista.innerHTML = items.slice(0, 4).map((n) => {
+      const linkSeguro = n.enlace && /^https?:\/\//i.test(n.enlace) ? esc(n.enlace) : "";
+      return `
+        <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/70 transition-colors">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              ${n.fecha ? `<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#EBF5FF] text-[#286A9E] shrink-0">${esc(n.fecha)}</span>` : ""}
+              <h3 class="font-bold text-sm text-slate-900">${esc(n.titulo)}</h3>
+            </div>
+            ${n.resumen ? `<p class="text-xs text-slate-600 leading-relaxed">${esc(n.resumen)}</p>` : ""}
+          </div>
+          ${linkSeguro ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-3 py-1.5 rounded-lg bg-[#EBF5FF] hover:bg-[#DCEEFF] text-[#286A9E] text-xs font-bold transition-colors">Leer más ↗</a>` : ""}
+        </div>
+      `;
+    }).join("");
+    bloque.classList.remove("hidden");
+  } catch (err) {
+    console.warn("Noticias públicas no disponibles aún:", err.code || err.message);
+  }
+}
+cargarNoticiasPublicas();
+
 // Escuchar cambios de sesión en tiempo real
 onAuthStateChanged(auth, async (user) => {
   state.user = user;
