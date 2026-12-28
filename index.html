@@ -754,14 +754,27 @@
 
           <form id="admin-form-alumno" class="flex flex-col sm:flex-row gap-2.5">
             <input id="admin-email-input" type="email" required placeholder="Correo Gmail del alumno" class="flex-1 px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm">
+            <select id="admin-procedencia-input" aria-label="Procedencia del alumno" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+              <option value="Privado">Privado</option>
+              <option value="SAE / USAE">SAE / USAE</option>
+              <option value="CCOO">CCOO</option>
+              <option value="CSIF">CSIF</option>
+              <option value="SEPCA">SEPCA</option>
+              <option value="Intersindical Canaria">Intersindical Canaria</option>
+              <option value="UGT">UGT</option>
+              <option value="Otro sindicato">Otro sindicato</option>
+            </select>
             <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#357DB5] hover:bg-[#29689A] text-white text-sm font-bold whitespace-nowrap">+ Activar 1 año</button>
           </form>
+
+          <div id="admin-procedencia-resumen" class="hidden flex-wrap items-center gap-2 text-xs"></div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-lg">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-slate-50 text-slate-500 font-mono uppercase text-[11px] border-b border-slate-200">
                 <tr>
                   <th class="px-4 py-2.5">Alumno / Gmail</th>
+                  <th class="px-4 py-2.5">Procedencia</th>
                   <th class="px-4 py-2.5">Estado</th>
                   <th class="px-4 py-2.5">Caduca</th>
                   <th class="px-4 py-2.5 text-right">Acciones</th>
@@ -1669,6 +1682,6 @@
     const hashInicial = (window.location.hash || "").slice(1);
     if (hashInicial && titulosSeccion[hashInicial]) cambiarPestana(hashInicial);
   </script>
-  <script type="module" src="firebase/app-firebase.js?v=20261227-noticias"></script>
+  <script type="module" src="firebase/app-firebase.js?v=20261228-proc"></script>
 </body>
 </html>
