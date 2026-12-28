@@ -786,12 +786,24 @@ async function cargarPanelAdmin() {
   await Promise.all([cargarTablaAlumnos(), cargarListaTestsAdmin()]);
 }
 
+const PROCEDENCIAS_ADMIN = [
+  "Privado",
+  "SAE / USAE",
+  "CCOO",
+  "CSIF",
+  "SEPCA",
+  "Intersindical Canaria",
+  "UGT",
+  "Otro sindicato"
+];
+
 async function cargarTablaAlumnos() {
   const tbody = document.getElementById("admin-alumnos-tbody");
   const contador = document.getElementById("admin-alumnos-count");
+  const resumenBox = document.getElementById("admin-procedencia-resumen");
   if (!tbody) return;
 
-  tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-slate-400">Cargando alumnos...</td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-center text-slate-400">Cargando alumnos...</td></tr>`;
   try {
     const snap = await getDocs(collection(db, "alumnos"));
     const lista = [];
@@ -808,8 +820,30 @@ async function cargarTablaAlumnos() {
     const activos = lista.filter((a) => a.activo && a.caduca && a.caduca.toDate() > ahora).length;
     if (contador) contador.textContent = activos;
 
+    if (resumenBox) {
+      if (lista.length === 0) {
+        resumenBox.classList.add("hidden");
+        resumenBox.classList.remove("flex");
+      } else {
+        const conteo = {};
+        lista.forEach((a) => {
+          const p = (a.procedencia || "Privado").trim();
+          conteo[p] = (conteo[p] || 0) + 1;
+        });
+        resumenBox.innerHTML = Object.entries(conteo)
+          .sort((a, b) => b[1] - a[1])
+          .map(([k, v]) => {
+            const esSind = k !== "Privado";
+            return `<span class="px-2.5 py-1 rounded-md font-bold ${esSind ? "bg-[#EBF5FF] text-[#286A9E] border border-[#BAE0FD]" : "bg-slate-100 text-slate-700 border border-slate-200"}">${k}: ${v}</span>`;
+          })
+          .join("");
+        resumenBox.classList.remove("hidden");
+        resumenBox.classList.add("flex");
+      }
+    }
+
     if (lista.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Todavía no hay solicitudes ni alumnos dados de alta.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Todavía no hay solicitudes ni alumnos dados de alta.</td></tr>`;
       return;
     }
 
@@ -819,6 +853,9 @@ async function cargarTablaAlumnos() {
         const vencido = caducaDate ? caducaDate <= ahora : true;
         const esPendiente24h = a.estadoPago === "pendiente_bizum_24h";
         const nombreCompleto = [a.nombre, a.apellidos].filter(Boolean).join(" ");
+        const procActual = (a.procedencia || "Privado").trim();
+        const opcionesProc = PROCEDENCIAS_ADMIN.includes(procActual) ? PROCEDENCIAS_ADMIN : [procActual, ...PROCEDENCIAS_ADMIN];
+        const selectProcHtml = `<select data-admin-procedencia="${a.id}" class="px-2 py-1 rounded-md border text-xs font-semibold ${procActual !== "Privado" ? "bg-[#EBF5FF] border-[#BAE0FD] text-[#286A9E]" : "bg-slate-50 border-slate-200 text-slate-700"}">${opcionesProc.map((opt) => `<option value="${opt}" ${opt === procActual ? "selected" : ""}>${opt}</option>`).join("")}</select>`;
 
         const estadoHtml = !a.activo
           ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Pausado</span>`
@@ -845,6 +882,7 @@ async function cargarTablaAlumnos() {
               ${nombreCompleto ? `<div class="font-bold text-slate-900">${nombreCompleto}</div>` : ""}
               <div class="font-medium text-slate-600 text-xs">${a.id}</div>
             </td>
+            <td class="px-4 py-3 whitespace-nowrap">${selectProcHtml}</td>
             <td class="px-4 py-3">${estadoHtml}</td>
             <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${formatearFecha(a.caduca)}</td>
             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
@@ -860,7 +898,7 @@ async function cargarTablaAlumnos() {
       })
       .join("");
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-red-600">Error: ${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-4 text-center text-red-600">Error: ${err.message}</td></tr>`;
   }
 }
 
@@ -1128,7 +1166,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("admin-form-alumno")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("admin-email-input");
+    const procInput = document.getElementById("admin-procedencia-input");
     const email = input.value.trim().toLowerCase();
+    const procedencia = (procInput?.value || "Privado").trim();
     if (!email) return;
     const unAno = new Date();
     unAno.setFullYear(unAno.getFullYear() + 1);
@@ -1138,6 +1178,7 @@ document.addEventListener("DOMContentLoaded", () => {
         email,
         activo: true,
         estadoPago: "pagado_anual",
+        procedencia,
         creadoEl: serverTimestamp(),
         caduca: Timestamp.fromDate(unAno)
       }, { merge: true });
@@ -1147,10 +1188,25 @@ document.addEventListener("DOMContentLoaded", () => {
         email,
         caducaAnual: formatearFecha(unAno)
       });
-      mostrarAviso(`Acceso activado para ${email} durante 1 año (correo de confirmación enviado).`, "ok");
+      mostrarAviso(`Acceso activado para ${email} (${procedencia}) durante 1 año.`, "ok");
       cargarTablaAlumnos();
     } catch (err) {
       mostrarAviso("Error al activar alumno: " + err.message, "error");
+    }
+  });
+
+  // Panel Admin: cambiar procedencia en 1 clic directamente desde la tabla
+  document.getElementById("admin-alumnos-tbody")?.addEventListener("change", async (e) => {
+    const sel = e.target.closest("[data-admin-procedencia]");
+    if (!sel) return;
+    const email = sel.getAttribute("data-admin-procedencia");
+    const procedencia = sel.value;
+    try {
+      await setDoc(doc(db, "alumnos", email), { procedencia }, { merge: true });
+      mostrarAviso(`Procedencia de ${email} guardada: ${procedencia}.`, "ok");
+      cargarTablaAlumnos();
+    } catch (err) {
+      mostrarAviso("Error al guardar procedencia: " + err.message, "error");
     }
   });
 
