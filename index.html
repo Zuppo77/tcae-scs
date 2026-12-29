@@ -137,10 +137,13 @@
     .animate-fade-up { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#F2F9FF] text-slate-900 font-sans antialiased selection:bg-[#357DB5] selection:text-white pb-16 lg:pb-0">
+<body class="bg-[#F2F9FF] text-slate-900 font-sans antialiased selection:bg-[#357DB5] selection:text-white">
 
-  <!-- ==================== BARRA LATERAL FIJA DE CAMPUS (ESCRITORIO) ==================== -->
-  <aside class="hidden lg:flex fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#3B82B8] via-[#2F72A6] to-[#266191] text-white flex-col border-r border-sky-300/30">
+  <!-- Fondo oscuro del menú deslizable en móvil -->
+  <div id="mobile-sidebar-backdrop" class="hidden lg:hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[1px]" aria-hidden="true"></div>
+
+  <!-- ==================== BARRA LATERAL CAMPUS (FIJA EN ESCRITORIO · DESLIZABLE ☰ EN MÓVIL) ==================== -->
+  <aside id="campus-sidebar" class="flex fixed inset-y-0 left-0 z-50 w-64 bg-gradient-to-b from-[#3B82B8] via-[#2F72A6] to-[#266191] text-white flex-col border-r border-sky-300/30 shadow-2xl lg:shadow-none -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
     <!-- Marca -->
     <div class="h-16 px-4 flex items-center justify-between border-b border-white/20 shrink-0">
       <a href="#inicio" class="flex items-center gap-3 group">
@@ -150,6 +153,9 @@
           <div class="font-mono text-[10px] text-[#FEF08A]">CANARIAS · BOC 2026</div>
         </div>
       </a>
+      <button id="btn-close-mobile-menu" type="button" aria-label="Cerrar menú" class="lg:hidden w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex items-center justify-center">
+        ✕
+      </button>
     </div>
 
     <!-- Avance global en la barra lateral -->
@@ -240,7 +246,10 @@
 
     <!-- Barra superior fina de contexto -->
     <header class="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-open-mobile-menu" type="button" aria-label="Abrir menú" aria-controls="campus-sidebar" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-lg bg-[#EBF5FF] hover:bg-[#DCEEFF] text-[#2F72A6] border border-[#BAE0FD] flex items-center justify-center shrink-0 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
         <img src="img/logo-campus.png" alt="Logo Campus TCAE SCS" width="32" height="32" class="lg:hidden w-8 h-8 rounded-lg shadow-sm shrink-0">
         <span id="topbar-section-title" class="font-bold text-sm text-slate-900 truncate">Panel de inicio · Campus TCAE SCS</span>
         <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded border border-slate-200 bg-slate-50 font-mono text-[10px] text-slate-600">
@@ -905,28 +914,6 @@
       </footer>
     </main>
   </div>
-
-  <!-- ==================== BARRA INFERIOR TIPO APP NATIVA (MÓVIL) ==================== -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#2F72A6] border-t border-white/20 grid grid-cols-6 text-[11px] font-semibold text-slate-300" aria-label="Navegación móvil">
-    <a href="#inicio" data-tab-link="inicio" class="py-2.5 flex flex-col items-center justify-center text-[#FEF08A]">
-      <span>Inicio</span>
-    </a>
-    <a href="#temas" data-tab-link="temas" class="py-2.5 flex flex-col items-center justify-center">
-      <span>Temas</span>
-    </a>
-    <a href="#legislacion" data-tab-link="legislacion" class="py-2.5 flex flex-col items-center justify-center">
-      <span>Leyes</span>
-    </a>
-    <a href="#simulacros" data-tab-link="simulacros" class="py-2.5 flex flex-col items-center justify-center">
-      <span>Simul.</span>
-    </a>
-    <a href="#faq" data-tab-link="faq" class="py-2.5 flex flex-col items-center justify-center">
-      <span>Dudas</span>
-    </a>
-    <a href="#acceso" class="py-2.5 flex flex-col items-center justify-center text-emerald-400 font-bold">
-      <span>25 €</span>
-    </a>
-  </nav>
 
   <!-- ==================== VISOR INTERACTIVO DE TESTS (FIREBASE) ==================== -->
   <div id="fb-quiz-overlay" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
@@ -1670,6 +1657,27 @@
       if (el.dataset.gaSimulacro) p.simulacro = el.dataset.gaSimulacro;
       if (el.dataset.gaMetodo) p.metodo = el.dataset.gaMetodo;
       window.gtag("event", el.getAttribute("data-ga-event"), p);
+    });
+
+    // Menú lateral deslizable (☰) en móvil
+    const campusSidebar = document.getElementById("campus-sidebar");
+    const sidebarBackdrop = document.getElementById("mobile-sidebar-backdrop");
+    const btnOpenMenu = document.getElementById("btn-open-mobile-menu");
+    const btnCloseMenu = document.getElementById("btn-close-mobile-menu");
+
+    function setMobileMenu(abierto) {
+      if (!campusSidebar || !sidebarBackdrop) return;
+      campusSidebar.classList.toggle("-translate-x-full", !abierto);
+      sidebarBackdrop.classList.toggle("hidden", !abierto);
+      btnOpenMenu?.setAttribute("aria-expanded", abierto ? "true" : "false");
+    }
+    btnOpenMenu?.addEventListener("click", () => setMobileMenu(true));
+    btnCloseMenu?.addEventListener("click", () => setMobileMenu(false));
+    sidebarBackdrop?.addEventListener("click", () => setMobileMenu(false));
+    campusSidebar?.addEventListener("click", (e) => {
+      if (window.innerWidth < 1024 && e.target.closest("a, button:not(#btn-close-mobile-menu)")) {
+        setMobileMenu(false);
+      }
     });
 
     // Inicialización
