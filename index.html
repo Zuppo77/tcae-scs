@@ -192,9 +192,6 @@
 
       <div class="pt-3 px-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-sky-100/80">Herramientas</div>
 
-      <a href="#ventajas" class="flex items-center justify-between px-3 py-2 rounded-lg font-medium text-sky-50/90 hover:bg-white/15 hover:text-white transition-colors"><span>Ventajas y método</span></a>
-      <a href="#demo" class="flex items-center justify-between px-3 py-2 rounded-lg font-medium text-sky-50/90 hover:bg-white/15 hover:text-white transition-colors"><span>Mini-Test interactivo</span></a>
-
       <button type="button" data-abrir-favoritas class="w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium text-amber-300 hover:bg-amber-500/10 transition-colors text-left">
         <span>⭐ Mis favoritas</span>
         <span data-fav-count class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200">0</span>
@@ -347,12 +344,6 @@
             </div>
           </div>
 
-          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600 font-medium">
-            <span>✓ Sin publicidad ni distracciones</span>
-            <span>✓ Pago único 25 € por Bizum (1 año)</span>
-            <span>✓ Móvil, tablet u ordenador</span>
-          </div>
-
           <!-- Tira de métricas técnicas monoespaciadas -->
           <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-200/80">
@@ -433,125 +424,80 @@
               </div>
             </div>
 
-            <!-- Capacidades PRO en formato técnico compacto -->
-            <div class="bg-white border border-slate-200 rounded-xl p-5">
-              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-3">
-                Herramientas incluidas en el Campus
+            <!-- Cómo funciona en 3 pasos claros y compactos -->
+            <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#286A9E] font-bold">
+                ¿Cómo funciona el acceso?
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                  <div class="font-bold text-slate-900 mb-0.5">📘 Modo Estudio / ⏱️ Examen Real</div>
-                  Corrección inmediata con artículo legal o examen cronometrado sobre 10.
-                </div>
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                  <div class="font-bold text-slate-900 mb-0.5">⏸️ Autoguardado en la nube</div>
-                  Cierra cualquier test largo a medias y retómalo donde lo dejaste.
-                </div>
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                  <div class="font-bold text-slate-900 mb-0.5">🔁 Repaso focalizado de fallos</div>
-                  Al terminar, repite en 1 clic solo las preguntas que has fallado.
-                </div>
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                  <div class="font-bold text-slate-900 mb-0.5">🏆 Mejor nota e intentos</div>
-                  Control real de evolución por cada tema, ley y simulacro en tu cuenta.
-                </div>
-              </div>
+              <ol class="space-y-2.5 text-xs text-slate-600">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                  <div><strong class="text-slate-900">Prueba gratis ahora mismo:</strong> abre el Tema 01 (50 preguntas) y el Simulacro 1 completo sin registrarte.</div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-md bg-[#2F72A6] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                  <div><strong class="text-slate-900">Activa tu acceso al instante (24 h):</strong> rellena tu nombre, apellidos y Gmail en el recuadro y se desbloquean los +2.500 tests al momento.</div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-md bg-amber-500 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                  <div><strong class="text-slate-900">Abona 25 € por Bizum en 24 h:</strong> te enviamos las instrucciones por correo y quedas activo <strong>12 meses completos</strong> sin suscripciones.</div>
+                </li>
+              </ol>
             </div>
           </div>
 
-          <!-- Columna derecha (5 cols): Mini-Test interactivo compacto -->
-          <div id="demo" class="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 bg-[#2F72A6] text-white flex items-center justify-between">
-              <span class="font-bold text-sm">Mini-Test interactivo (3 preguntas)</span>
-              <span id="quiz-progress-label" class="font-mono text-xs text-[#FEF08A]">1 / 3</span>
-            </div>
-
-            <div class="p-5">
-              <div id="quiz-container" class="space-y-4">
-                <div class="flex items-center justify-between text-xs">
-                  <span id="quiz-topic-tag" class="font-mono font-bold text-[#286A9E] bg-[#EBF5FF] px-2 py-0.5 rounded">Tema 01 · PRL</span>
-                  <span id="quiz-score-live" class="font-mono text-slate-500">0/0</span>
-                </div>
-                <h3 id="quiz-question" class="font-bold text-sm sm:text-base text-slate-900 leading-snug"></h3>
-                <div id="quiz-options" class="space-y-2"></div>
-                <div id="quiz-feedback" class="hidden"></div>
-                <div class="pt-2 flex justify-end">
-                  <button id="quiz-next-btn" type="button" class="hidden px-4 py-2 rounded-lg bg-[#2F72A6] hover:bg-[#245B87] text-white text-xs font-bold">
-                    <span>Siguiente →</span>
-                  </button>
-                </div>
+          <!-- Columna derecha (5 cols): Módulo de inscripción 24h / 25€ con contraste alto -->
+          <div id="acceso" class="lg:col-span-5 bg-white border-2 border-[#2F72A6]/30 rounded-xl overflow-hidden shadow-sm">
+            <!-- Cabecera azul canario con líneas y contraste marcados -->
+            <div class="px-5 py-4 bg-[#2F72A6] text-white border-b-2 border-[#FEF08A]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">MATRÍCULA ANUAL · BIZUM</span>
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500 text-white">24 h gratis</span>
               </div>
-
-              <div id="quiz-summary" class="hidden text-center py-4 space-y-3">
-                <div id="quiz-summary-badge" class="inline-block font-mono font-bold text-2xl px-4 py-2 rounded-lg bg-[#EBF5FF] text-[#78350F] border border-[#BAE0FD]">3/3</div>
-                <h3 id="quiz-summary-title" class="font-bold text-base text-slate-900"></h3>
-                <p class="text-xs text-slate-600">Así funciona el Modo Estudio en los +2.500 tests del Campus.</p>
-                <div class="flex flex-wrap justify-center gap-2 pt-1">
-                  <button id="quiz-restart-btn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Repetir</button>
-                  <a href="#acceso" class="px-3.5 py-2 rounded-lg bg-[#357DB5] text-white text-xs font-bold hover:bg-[#29689A]">Activar 24 h gratis</a>
-                </div>
+              <div class="mt-1 flex items-baseline justify-between gap-2">
+                <div class="font-mono font-extrabold text-2xl text-white">25 € <span class="text-xs font-sans font-medium text-sky-100">/ 12 meses</span></div>
+                <span class="text-[11px] text-sky-100 font-medium">Pago único · Sin cuotas</span>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ==================== VENTAJAS (parte del panel de inicio) ==================== -->
-      <section id="ventajas" data-tab-panel="inicio" class="space-y-4 animate-fade-up">
-        <div>
-          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#286A9E]">Todo lo que necesitas para aprobar</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight mt-0.5">¿Qué ponemos a tu disposición?</h2>
-          <p class="text-sm text-slate-600 mt-1 max-w-2xl">Material estructurado, limpio y pensado para aprovechar cada rato libre de estudio sin cuotas mensuales.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">01</span><h3 class="font-bold text-sm text-slate-950">24 Temas + 8 de Legislación</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">Repasa los 24 temas específicos TCAE (50 preguntas cada uno) y los 8 bloques de Legislación Común SCS (400 preguntas con explicación legal).</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">02</span><h3 class="font-bold text-sm text-slate-950">Simulacros formato examen (100 + 10)</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">20 simulacros basados en el temario oficial del SCS con estructura real de prueba: 100 preguntas titulares + 10 de reserva mezclando Legislación y TCAE.</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">03</span><h3 class="font-bold text-sm text-slate-950">Modo Estudio, Examen y Autoguardado</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">Sin publicidad: entrena con corrección al instante o con cronómetro real y, si dejas un test a medias, retómalo justo donde lo dejaste en cualquier dispositivo.</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">04</span><h3 class="font-bold text-sm text-slate-950">Más de 2.500 preguntas actualizadas</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">Combina preguntas publicadas en convocatorias anteriores del SCS (BOC) con cuestionarios propios revisados según el temario y la legislación vigente.</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">05</span><h3 class="font-bold text-sm text-slate-950">Favoritas ⭐, Notas y Repaso de Fallos</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">Guarda tus preguntas difíciles en Favoritas, repite en 1 clic solo las que has fallado y consulta tu mejor nota e intentos desde móvil, tablet u ordenador.</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center gap-2 mb-1.5"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-[#FEF08A]">06</span><h3 class="font-bold text-sm text-slate-950">Pago único de 25 € por Bizum</h3></div>
-            <p class="text-xs text-slate-600 leading-relaxed">Acceso ilimitado durante 1 año completo mediante Bizum (solo ~2 € al mes), sin suscripción y sin guardar ningún dato bancario ni de tu medio de pago.</p>
-          </div>
-        </div>
-      </section>
+            <div class="p-5 space-y-4">
+              <div id="alta-48h-confirmacion" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1.5 text-xs text-emerald-950">
+                <div class="font-bold text-sm text-emerald-800">✅ ¡Acceso completo activado!</div>
+                <p id="alta-48h-confirmacion-texto" class="leading-relaxed"></p>
+              </div>
 
-      <!-- ==================== CÓMO FUNCIONA EL ACCESO (parte del panel de inicio) ==================== -->
-      <section id="metodo" data-tab-panel="inicio" class="space-y-4 animate-fade-up">
-        <div>
-          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#286A9E]">Método sencillo y transparente</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight mt-0.5">¿Cómo funciona el acceso?</h2>
-          <p class="text-sm text-slate-600 mt-1 max-w-2xl">Queremos que compruebes la calidad de las preguntas antes de decidirte. Sin registros complicados ni plataformas lentas.</p>
+              <form id="form-alta-48h" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="alta-nombre" class="block text-xs font-bold text-slate-800 mb-1">Nombre</label>
+                    <input id="alta-nombre" type="text" required placeholder="Tu nombre" class="w-full px-3 py-2 rounded-lg border-2 border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#2F72A6]">
+                  </div>
+                  <div>
+                    <label for="alta-apellidos" class="block text-xs font-bold text-slate-800 mb-1">Apellidos</label>
+                    <input id="alta-apellidos" type="text" required placeholder="Tus apellidos" class="w-full px-3 py-2 rounded-lg border-2 border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#2F72A6]">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="alta-gmail" class="block text-xs font-bold text-slate-800 mb-1">Correo Gmail</label>
+                  <input id="alta-gmail" type="email" required placeholder="Tu correo Gmail" class="w-full px-3 py-2 rounded-lg border-2 border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#2F72A6]">
+                </div>
+
+                <button id="btn-submit-alta-48h" type="submit" data-ga-event="solicitar_acceso_email" data-ga-metodo="alta_inmediata_24h" data-ga-ubicacion="seccion_acceso" class="w-full py-3 px-4 rounded-lg bg-[#2F72A6] hover:bg-[#245B87] text-white font-bold text-sm shadow-sm transition-colors">
+                  ⚡ Activar mi acceso ahora (24 h)
+                </button>
+
+                <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+                  Al continuar aceptas la <button type="button" data-open-legal="privacidad" class="underline hover:text-slate-900">Privacidad</button> y las <button type="button" data-open-legal="condiciones" class="underline hover:text-slate-900">Condiciones</button>.
+                </p>
+              </form>
+
+              <button id="btn-copiar-correo" type="button" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-mono text-xs font-semibold transition-colors">
+                <span id="texto-copiar">Soporte: tcaetestonline@gmail.com</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <ol class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <li class="bg-white border border-slate-200 rounded-xl p-4 flex gap-3">
-            <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">1</span>
-            <div><h3 class="font-bold text-sm text-slate-950">Prueba gratis ahora mismo</h3><p class="text-xs text-slate-600 mt-1 leading-relaxed">Haz el mini-test y abre gratis el <strong class="text-slate-800">Tema 01 (50 preguntas)</strong> y el <strong class="text-slate-800">Simulacro 1</strong>.</p></div>
-          </li>
-          <li class="bg-white border border-slate-200 rounded-xl p-4 flex gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[#2F72A6] text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">2</span>
-            <div><h3 class="font-bold text-sm text-slate-950">Activa tu acceso al instante (24 h)</h3><p class="text-xs text-slate-600 mt-1 leading-relaxed">Completa tu <strong class="text-slate-800">nombre, apellidos y correo de Gmail</strong> en el formulario inferior: toda la plataforma se desbloquea al momento.</p></div>
-          </li>
-          <li class="bg-white border border-slate-200 rounded-xl p-4 flex gap-3">
-            <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">3</span>
-            <div><h3 class="font-bold text-sm text-slate-950">Abona 25 € por Bizum en 24 h</h3><p class="text-xs text-slate-600 mt-1 leading-relaxed">Te enviamos a tu correo las instrucciones para el Bizum y tu acceso queda confirmado durante <strong class="text-slate-800">12 meses completos</strong> sin suscripciones.</p></div>
-          </li>
-        </ol>
       </section>
 
       <!-- ==================== VISTA 2: 24 TEMAS EN TABLA DE CAMPUS (ULTRARRÁPIDA) ==================== -->
@@ -823,79 +769,6 @@
           </form>
 
           <div id="admin-tests-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-        </div>
-      </section>
-
-      <!-- ==================== MÓDULO DE INSCRIPCIÓN 24H (ESTILO INSTITUCIONAL LIMPIO) ==================== -->
-      <section id="acceso" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Izquierda: Condiciones claras -->
-          <div class="lg:col-span-7 p-6 sm:p-8 bg-[#2F72A6] text-sky-50 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
-                MATRÍCULA ANUAL · SIN SUSCRIPCIÓN
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-                Acceso completo al Campus durante 12 meses por 25 €
-              </h2>
-              <p class="text-sm text-sky-50/95 leading-relaxed">
-                Activa ahora mismo tu acceso completo provisional de <strong class="text-white">24 horas</strong> con tu cuenta de Google. Recibirás en tu correo las instrucciones para abonar los 25 € mediante <strong class="text-white">Bizum</strong> (sin tarjetas ni renovaciones automáticas).
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono text-sky-50 pt-2 border-t border-white/20">
-              <div>✓ 24 temas TCAE (1.200 preg.)</div>
-              <div>✓ 8 bloques Legislación (400 preg.)</div>
-              <div>✓ 20 simulacros oficiales 100+10</div>
-              <div>✓ Favoritas, notas y autoguardado</div>
-            </div>
-          </div>
-
-          <!-- Derecha: Formulario directo de alta -->
-          <div class="lg:col-span-5 p-6 sm:p-8 bg-white space-y-4">
-            <div class="flex items-baseline justify-between border-b border-slate-100 pb-3">
-              <div>
-                <div class="font-mono text-[11px] font-bold text-[#286A9E] uppercase">Pago único · Bizum</div>
-                <div class="font-mono font-extrabold text-2xl text-slate-950">25 € <span class="text-xs font-sans font-medium text-slate-500">/ 12 meses</span></div>
-              </div>
-              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">24 h gratis</span>
-            </div>
-
-            <div id="alta-48h-confirmacion" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1.5 text-xs text-emerald-950">
-              <div class="font-bold text-sm text-emerald-800">✅ ¡Acceso completo activado!</div>
-              <p id="alta-48h-confirmacion-texto" class="leading-relaxed"></p>
-            </div>
-
-            <form id="form-alta-48h" class="space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="alta-nombre" class="block text-xs font-semibold text-slate-700 mb-1">Nombre</label>
-                  <input id="alta-nombre" type="text" required placeholder="Tu nombre" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#357DB5]">
-                </div>
-                <div>
-                  <label for="alta-apellidos" class="block text-xs font-semibold text-slate-700 mb-1">Apellidos</label>
-                  <input id="alta-apellidos" type="text" required placeholder="Tus apellidos" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#357DB5]">
-                </div>
-              </div>
-
-              <div>
-                <label for="alta-gmail" class="block text-xs font-semibold text-slate-700 mb-1">Correo Gmail</label>
-                <input id="alta-gmail" type="email" required placeholder="Tu correo Gmail" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-[#357DB5]">
-              </div>
-
-              <button id="btn-submit-alta-48h" type="submit" data-ga-event="solicitar_acceso_email" data-ga-metodo="alta_inmediata_24h" data-ga-ubicacion="seccion_acceso" class="w-full py-3 px-4 rounded-lg bg-[#357DB5] hover:bg-[#29689A] text-white font-bold text-sm transition-colors">
-                ⚡ Activar mi acceso ahora (24 h)
-              </button>
-
-              <p class="text-[11px] text-slate-500 leading-relaxed text-center">
-                Al continuar aceptas la <button type="button" data-open-legal="privacidad" class="underline hover:text-slate-900">Privacidad</button> y las <button type="button" data-open-legal="condiciones" class="underline hover:text-slate-900">Condiciones</button>.
-              </p>
-            </form>
-
-            <button id="btn-copiar-correo" type="button" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-semibold transition-colors">
-              <span id="texto-copiar">Soporte: tcaetestonline@gmail.com</span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -1419,14 +1292,9 @@
       if (!link || link.hasAttribute("data-firebase-test")) return;
       const dest = link.getAttribute("href").slice(1);
       if (dest === "acceso") {
-        document.getElementById("acceso")?.scrollIntoView({ behavior: "smooth" });
-        e.preventDefault();
-        return;
-      }
-      if (dest === "ventajas" || dest === "demo") {
         e.preventDefault();
         cambiarPestana("inicio");
-        setTimeout(() => document.getElementById(dest)?.scrollIntoView({ behavior: "smooth" }), 80);
+        setTimeout(() => document.getElementById("acceso")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
         return;
       }
       if (titulosSeccion[dest]) {
@@ -1497,60 +1365,6 @@
       temasCompletados.clear(); legCompletados.clear(); simsCompletados.clear();
       guardarLocal(STORAGE_KEY_TEMAS, []); guardarLocal(STORAGE_KEY_LEG, []); guardarLocal(STORAGE_KEY_SIMS, []);
       actualizarBarrasProgreso(); renderTemas(); renderLegislacion(); renderSimulacros(); sincronizarTodoEnNube();
-    });
-
-    // Mini-test interactivo
-    let qIdx = 0, qOk = 0;
-    function renderMiniQuiz() {
-      const p = demoQuizData[qIdx];
-      document.getElementById("quiz-progress-label").textContent = `${qIdx + 1} / ${demoQuizData.length}`;
-      document.getElementById("quiz-topic-tag").textContent = p.tag;
-      document.getElementById("quiz-question").textContent = p.pregunta;
-      document.getElementById("quiz-feedback").classList.add("hidden");
-      document.getElementById("quiz-next-btn").classList.add("hidden");
-      document.getElementById("quiz-options").innerHTML = p.opciones.map((txt, i) => `
-        <button type="button" data-demo-opt="${i}" class="w-full text-left p-2.5 rounded-lg border border-slate-200 hover:border-[#357DB5] hover:bg-[#F0F7FF] text-xs sm:text-sm flex items-start gap-2.5">
-          <span class="font-mono font-bold text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${["A","B","C","D"][i]}</span>
-          <span>${txt}</span>
-        </button>
-      `).join("");
-    }
-    document.getElementById("quiz-options").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-demo-opt]");
-      if (!b || b.disabled) return;
-      const p = demoQuizData[qIdx];
-      const idx = Number(b.getAttribute("data-demo-opt"));
-      const bien = idx === p.correcta;
-      if (bien) qOk++;
-      document.querySelectorAll("[data-demo-opt]").forEach((x, i) => {
-        x.disabled = true;
-        if (i === p.correcta) x.className = "w-full text-left p-2.5 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm flex items-start gap-2.5 font-semibold";
-        else if (i === idx) x.className = "w-full text-left p-2.5 rounded-lg border-2 border-red-400 bg-red-50 text-xs sm:text-sm flex items-start gap-2.5";
-        else x.classList.add("opacity-50");
-      });
-      const fb = document.getElementById("quiz-feedback");
-      fb.className = `p-3 rounded-lg text-xs border ${bien ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`;
-      fb.textContent = (bien ? "✓ Correcto: " : "✗ Incorrecto: ") + p.explicacion;
-      fb.classList.remove("hidden");
-      document.getElementById("quiz-score-live").textContent = `${qOk}/${qIdx + 1}`;
-      const nxt = document.getElementById("quiz-next-btn");
-      nxt.classList.remove("hidden");
-      nxt.querySelector("span").textContent = qIdx < demoQuizData.length - 1 ? "Siguiente →" : "Ver nota →";
-    });
-    document.getElementById("quiz-next-btn").addEventListener("click", () => {
-      if (qIdx < demoQuizData.length - 1) { qIdx++; renderMiniQuiz(); }
-      else {
-        document.getElementById("quiz-container").classList.add("hidden");
-        document.getElementById("quiz-summary").classList.remove("hidden");
-        document.getElementById("quiz-summary-badge").textContent = `${qOk}/${demoQuizData.length}`;
-        document.getElementById("quiz-summary-title").textContent = qOk === 3 ? "¡Pleno perfecto!" : `Has acertado ${qOk} de 3`;
-      }
-    });
-    document.getElementById("quiz-restart-btn").addEventListener("click", () => {
-      qIdx = 0; qOk = 0;
-      document.getElementById("quiz-summary").classList.add("hidden");
-      document.getElementById("quiz-container").classList.remove("hidden");
-      renderMiniQuiz();
     });
 
     // Modal legal
@@ -1683,7 +1497,6 @@
     // Inicialización
     actualizarBarrasProgreso();
     actualizarContadoresFavoritas();
-    renderMiniQuiz();
     renderTemas();
     renderLegislacion();
     renderSimulacros();
